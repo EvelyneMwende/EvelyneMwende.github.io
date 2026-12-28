@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Midnight Login | Evelyne Mwende</title>
+<meta name="description" content="An interactive digital forensics case by Evelyne Mwende. Examine the evidence, tag what matters and reach a verdict.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --ground:#1a2832; --panel:#243541; --line:#3f5462; --text:#eaf0f3; --soft:#b3c3cd;
+  --tag:#ffc928; --ink:#17222a; --log:#121d25; --good:#8fd6b4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--text);font:400 17px/1.6 Archivo,system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:var(--tag);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--tag);outline-offset:3px}
+h1,h2,h3{line-height:1.1;margin:0;font-stretch:112%;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:750}
+h3{font-size:1.3rem;font-weight:700}
+p{margin:0;max-width:62ch}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding:22px 0}
+header strong{font-weight:700}
+nav{display:flex;gap:20px}
+.hero{padding:48px 0 56px;display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:end}
+h1{font-size:clamp(2.7rem,8vw,5.6rem);font-weight:800;letter-spacing:-.03em;line-height:.95}
+.hero p{font-size:1.12rem;margin-top:24px}
+.alert{background:var(--tag);color:var(--ink);padding:24px;border-radius:4px}
+.alert b{display:block;font-size:3.6rem;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;font-stretch:112%}
+.alert p{font-size:1rem;margin-top:12px}
+section{padding:52px 0;border-top:1px solid var(--line)}
+section>p{color:var(--soft);margin-top:12px}
+.desk{display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px;margin-top:32px;align-items:start}
+.rail{list-style:none;margin:0;padding:0}
+.rail button{width:100%;display:grid;grid-template-columns:36px 54px 1fr;gap:12px;align-items:center;text-align:left;
+  background:none;border:0;border-radius:4px;padding:10px 12px;min-height:52px;line-height:1.3}
+.rail button:hover{background:#21313c}
+.rail button[aria-current=true]{background:var(--panel)}
+.time{font-variant-numeric:tabular-nums;color:var(--soft)}
+/* numbered markers, like the tents placed beside evidence at a scene */
+.tent{width:34px;height:32px;display:grid;place-items:end center;padding-bottom:3px;font-weight:800;font-size:.95rem;line-height:1;
+  clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);background:var(--line);color:var(--text)}
+.tagged .tent{background:var(--tag);color:var(--ink)}
+.exhibit{background:var(--panel);border-radius:4px;padding:28px;min-height:430px;scroll-margin-top:16px}
+.exhibit .src{color:var(--soft);margin-top:6px}
+pre{background:var(--log);border-radius:4px;padding:18px;margin:20px 0;overflow-x:auto;font:400 14px/1.75 "IBM Plex Mono",ui-monospace,monospace;color:#d6e2e8}
+.act{border:2px solid var(--tag);background:none;color:var(--tag);font-weight:700;padding:11px 20px;border-radius:4px;margin-top:22px}
+.act:hover,.act[aria-pressed=true]{background:var(--tag);color:var(--ink)}
+.map{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px}
+.map li{border:1px dashed var(--line);border-radius:4px;padding:16px;min-height:112px;color:var(--soft)}
+.map li.on{border:1px solid var(--tag);background:var(--tag);color:var(--ink)}
+.map b{display:block;line-height:1.25;margin-bottom:6px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.choices button{background:var(--panel);border:2px solid transparent;border-radius:4px;padding:20px;text-align:left;display:flex;flex-direction:column;justify-content:flex-start}
+.choices button:hover{border-color:var(--line)}
+.choices button[aria-pressed=true]{border-color:var(--tag)}
+.choices b{display:block;font-size:1.12rem;margin-bottom:4px}
+.choices span{color:var(--soft)}
+#result{margin-top:28px}
+#result h3{margin:32px 0 8px}
+#result .right{color:var(--good)}
+#result ul{padding-left:20px;margin:8px 0;max-width:66ch}
+#result li{margin:8px 0}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
+.about p+p{margin-top:16px}
+.about div>h2{margin-bottom:18px}
+dl{margin:0}dt{font-weight:700}dd{margin:2px 0 18px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--soft);font-size:.95rem}
+@media(max-width:820px){
+  .hero,.desk,.about,.choices{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-top:24px;gap:32px}.exhibit{padding:20px;min-height:0}.about{gap:32px}
+  .map li{min-height:0;padding:12px 16px}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;padding:14px}
+}
+@media(prefers-reduced-motion:no-preference){.tent,.map li{transition:background-color .25s,color .25s}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <strong>Evelyne Mwende</strong>
+  <nav><a href="#case">The case</a><a href="#about">About me</a><a href="https://www.linkedin.com/in/evelyne-mwende">LinkedIn</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <h1>The Midnight Login</h1>
+    <p>I am passionate about finding the truth hidden in digital evidence. Here is a fictional case, so you can try the work yourself. You are the investigator.</p>
+  </div>
+  <div class="alert">
+    <b>02:14</b>
+    <p>A finance officer at a logistics firm signs in from a country she has never visited. By morning, payroll data may be gone.</p>
+  </div>
+</div>
+
+<section id="case">
+  <h2>Examine the evidence</h2>
+  <p>Open each exhibit and tag the ones that belong to the attack. Two are ordinary activity.</p>
+  <div class="desk">
+    <ol class="rail" id="rail"></ol>
+    <article class="exhibit" id="exhibit" tabindex="-1" aria-live="polite"></article>
+  </div>
+</section>
+
+<section>
+  <h2>Watch the attack take shape</h2>
+  <p id="mapNote" aria-live="polite"></p>
+  <ul class="map" id="map"></ul>
+</section>
+
+<section id="verdict">
+  <h2>What happened?</h2>
+  <p>Choose the explanation that best fits the evidence.</p>
+  <div class="choices" id="choices"></div>
+  <div id="result" aria-live="polite"></div>
+</section>
+
+<section id="about" class="about">
+  <div>
+    <h2>About me</h2>
+    <p>I am a digital forensics and incident response professional based in Kenya. I lead investigations from first alert to final report, turning scattered artefacts into findings that decision makers can act on.</p>
+    <p>My work brings together forensics, data analytics and fraud risk assessment. I also build Python automation that makes evidence review faster, and I follow closely how AI is changing both attack and defence.</p>
+    <p><a href="https://www.linkedin.com/in/evelyne-mwende">Connect on LinkedIn</a> or <a href="https://github.com/EvelyneMwende">see my GitHub</a>.</p>
+  </div>
+  <dl>
+    <dt>Forensics</dt><dd>EnCase, Forensic Explorer, Velociraptor</dd>
+    <dt>Automation and analysis</dt><dd>Python, SQL, PowerShell</dd>
+    <dt>Visualisation</dt><dd>Power BI, Tableau</dd>
+    <dt>Frameworks</dt><dd>MITRE ATT&amp;CK, ISO 27001, PCI DSS</dd>
+  </dl>
+</section>
+</main>
+<footer>This case is entirely fictional. All people, systems, addresses and logs were invented for it.</footer>
+</div>
+
+<script>
+// Edit the case here. An exhibit with no "tech" is ordinary activity.
+const EVENTS = [
+ {t:"16:42", name:"Invoice email", src:"Mail gateway, Monday afternoon",
+  log:'from:     accounts@supplier-invoices.example\nto:       finance.officer\nsubject:  Overdue invoice, action required today\nspf:      fail\nurl:      supplier-invoices.example/login\nclicked:  yes, 16:47',
+  read:"The sender failed authentication, the message creates urgency, and the link leads to a login page. The recipient clicked five minutes later.",
+  tech:["Phishing: Spearphishing Link","T1566.002"]},
+ {t:"22:00", name:"Large file transfer", src:"File server job log",
+  log:'job:      nightly-backup\nhost:     FIN-SRV-02\ndest:     10.20.0.15 (internal backup server)\nsize:     48 GB\nhistory:  ran at 22:00 on each of the last 90 nights',
+  read:"The volume is striking, but the destination is internal and the job has run at the same time for 90 nights."},
+ {t:"02:14", name:"Remote sign-in", src:"VPN and identity logs",
+  log:'user:     finance.officer\nsource:   203.0.113.77 (first time seen)\ndevice:   unregistered\nmfa:      6 push prompts in 3 minutes\n          5 denied, 1 approved\nresult:   success',
+  read:"Six prompts in three minutes suggest someone who already had the password and kept asking until a tired user tapped Approve.",
+  tech:["MFA Request Generation","T1621"]},
+ {t:"02:21", name:"Desktop session", src:"Windows Security log, FIN-WS-07",
+  log:'EventID:    4624 (successful logon)\nLogonType:  10 (remote interactive)\nAccount:    finance.officer\nSource:     10.8.0.23 (VPN address pool)',
+  read:"Seven minutes after the VPN sign-in, the same account opens a remote desktop session on the finance workstation.",
+  tech:["Remote Desktop Protocol","T1021.001"]},
+ {t:"02:29", name:"PowerShell launched", src:"Process creation log, FIN-WS-07",
+  log:'EventID:  4688 (process created)\nProcess:  powershell.exe\nParent:   explorer.exe\nArgs:     -NoProfile -EncodedCommand [redacted]\nAccount:  finance.officer',
+  read:"An encoded command hides its purpose from a casual reader. It is out of character for a finance user at this hour.",
+  tech:["PowerShell","T1059.001"]},
+ {t:"02:31", name:"System files changed", src:"Windows Update log, FIN-WS-07",
+  log:'service:    Windows Update\nprocess:    svchost.exe\nsignature:  valid, Microsoft\naction:     monthly security update installed\nscope:      same update on 212 other hosts',
+  read:"The timing looks suspicious. The valid signature and identical activity on 212 other machines show a routine update."},
+ {t:"02:38", name:"Archive created", src:"File system timeline, FIN-WS-07",
+  log:'file:      C:\\Users\\Public\\docs.zip\nsize:      412 MB\ncreated:   02:38:10\ncontents:  payroll exports, staff bank schedules',
+  read:"Payroll files are gathered into one archive with a bland name, in a folder that any account can reach.",
+  tech:["Archive Collected Data","T1560"]},
+ {t:"02:52", name:"Outbound upload", src:"Web proxy log",
+  log:'host:      FIN-WS-07\ndest:      files.cloud-drop.example\nmethod:    HTTPS POST\nsent:      418 MB\nreceived:  2 KB',
+  read:"The amount sent closely matches the archive created 14 minutes earlier. This is the likely moment the data left.",
+  tech:["Exfiltration Over Web Service","T1567"]},
+ {t:"03:05", name:"Event log cleared", src:"Windows Security log, FIN-WS-07",
+  log:'EventID:  1102 (audit log was cleared)\nAccount:  finance.officer\nNote:     earlier events recovered from the\n          central log server',
+  read:"Clearing the log was meant to hide the trail. Central copies preserved it, and the clearing itself became evidence.",
+  tech:["Clear Windows Event Logs","T1070.001"]}
+];
+const VERDICTS = [
+ {name:"Insider theft", hint:"The finance officer took the data herself.",
+  text:"Her account was used, but the evidence points away from her. The device was unregistered, the address was new, and five MFA prompts were denied before one was approved."},
+ {name:"Stolen account", hint:"An outsider used her credentials.", right:true,
+  text:"The phishing page captured her password that afternoon. The attacker repeated MFA prompts until one was approved, reached her workstation, packaged payroll data, uploaded it and tried to erase the trail."},
+ {name:"Backup failure", hint:"A misconfigured job sent data outside.",
+  text:"The backup went to an internal server and ran exactly as it had for 90 nights. The outbound upload came from a different machine almost five hours later."}
+];
+const CONTROLS = [
+ ["Stronger MFA","Replace simple push approval with passkeys, or number matching as a first step (ISO 27001 A.8.5)."],
+ ["Data leakage prevention","Alert on large uploads to unapproved services (A.8.12)."],
+ ["Protected central logging","Keep forwarding logs off the host, where an attacker cannot clear them (A.8.15)."],
+ ["Focused awareness","Teach staff to report unexpected MFA prompts immediately (A.6.3)."]
+];
+
+const $ = id => document.getElementById(id);
+const tagged = new Set();
+let current = 0, choice = null;
+const attack = EVENTS.map((e,i)=>i).filter(i=>EVENTS[i].tech);
+
+$("rail").innerHTML = EVENTS.map((e,i)=>`<li><button data-i="${i}"><span class="tent">${i+1}</span><span class="time">${e.t}</span><span>${e.name}</span></button></li>`).join("");
+$("map").innerHTML = attack.map(i=>`<li data-i="${i}"></li>`).join("");
+$("choices").innerHTML = VERDICTS.map((v,i)=>`<button data-i="${i}" aria-pressed="false"><b>${v.name}</b><span>${v.hint}</span></button>`).join("");
+
+function showExhibit(){
+  const e = EVENTS[current];
+  $("exhibit").innerHTML = `<h3>${e.name}, ${e.t}</h3><p class="src">${e.src}</p><pre tabindex="0">${e.log}</pre><p>${e.read}</p><button class="act" id="tagBtn"></button>`;
+  $("tagBtn").onclick = () => { tagged.has(current) ? tagged.delete(current) : tagged.add(current); update(); };
+  update();
+}
+function update(){
+  document.querySelectorAll("#rail button").forEach((b,i)=>{
+    b.classList.toggle("tagged",tagged.has(i));
+    b.setAttribute("aria-current",i===current);
+    b.setAttribute("aria-label",`Exhibit ${i+1}, ${EVENTS[i].t}, ${EVENTS[i].name}${tagged.has(i)?", tagged":""}`);
+  });
+  const on = tagged.has(current);
+  $("tagBtn").textContent = on ? "Remove tag" : "Tag as part of the attack";
+  $("tagBtn").setAttribute("aria-pressed",on);
+  let n = 0;
+  document.querySelectorAll("#map li").forEach(li=>{
+    const i = +li.dataset.i, lit = tagged.has(i); n += lit;
+    li.classList.toggle("on",lit);
+    li.innerHTML = lit ? `<b>${EVENTS[i].tech[0]}</b>${EVENTS[i].tech[1]}, exhibit ${i+1}` : "Not yet identified";
+  });
+  $("mapNote").textContent = `Each correct tag reveals its MITRE ATT&CK technique. ${n} of ${attack.length} identified.`;
+  if(choice!==null) showResult();
+}
+function showResult(){
+  const v = VERDICTS[choice];
+  if(!v.right){ $("result").innerHTML = `<h3>The evidence says otherwise</h3><p>${v.text} Try another explanation.</p>`; return; }
+  const missed = attack.filter(i=>!tagged.has(i)).map(i=>i+1);
+  const extra = [...tagged].filter(i=>!EVENTS[i].tech).map(i=>i+1);
+  let score = !missed.length && !extra.length ? "You tagged every exhibit correctly." : "";
+  if(missed.length) score += `Exhibits still to tag: ${missed.join(", ")}. `;
+  if(extra.length) score += `Ordinary activity you tagged: ${extra.join(", ")}.`;
+  $("result").innerHTML = `<h3 class="right">Case solved</h3><p>${v.text}</p><p style="margin-top:12px">${score}</p>
+   <h3>What I would recommend</h3><ul>${CONTROLS.map(c=>`<li><b>${c[0]}.</b> ${c[1]}</li>`).join("")}</ul>`;
+}
+$("rail").onclick = ev => {
+  const b = ev.target.closest("button"); if(!b) return;
+  current = +b.dataset.i; showExhibit();
+  if(matchMedia("(max-width:820px)").matches) $("exhibit").scrollIntoView();
+};
+$("choices").onclick = ev => {
+  const b = ev.target.closest("button"); if(!b) return;
+  choice = +b.dataset.i;
+  document.querySelectorAll("#choices button").forEach((x,i)=>x.setAttribute("aria-pressed",i===choice));
+  showResult();
+};
+showExhibit();
+</script>
+</body>
+</html>
