@@ -12,7 +12,7 @@
 :root{
   color-scheme:dark;
   --ground:#1a2832; --panel:#243541; --line:#3f5462; --text:#eaf0f3; --soft:#b3c3cd;
-  --tag:#ffc928; --ink:#17222a; --log:#121d25; --good:#8fd6b4;
+  --tag:#ffc928; --ink:#17222a; --log:#121d25; --good:#8fd6b4; --miss:#ffab91;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -38,7 +38,7 @@ section{padding:52px 0;border-top:1px solid var(--line)}
 section>p{color:var(--soft);margin-top:12px}
 .desk{display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px;margin-top:32px;align-items:start}
 .rail{list-style:none;margin:0;padding:0}
-.rail button{width:100%;display:grid;grid-template-columns:36px 54px 1fr;gap:12px;align-items:center;text-align:left;
+.rail button{width:100%;display:grid;grid-template-columns:36px 50px 1fr auto;gap:10px;align-items:center;text-align:left;
   background:none;border:0;border-radius:4px;padding:10px 12px;min-height:52px;line-height:1.3}
 .rail button:hover{background:#21313c}
 .rail button[aria-current=true]{background:var(--panel)}
@@ -50,7 +50,18 @@ section>p{color:var(--soft);margin-top:12px}
 .exhibit{background:var(--panel);border-radius:4px;padding:28px;min-height:430px;scroll-margin-top:16px}
 .exhibit .src{color:var(--soft);margin-top:6px}
 pre{background:var(--log);border-radius:4px;padding:18px;margin:20px 0;overflow-x:auto;font:400 14px/1.75 "IBM Plex Mono",ui-monospace,monospace;color:#d6e2e8}
-.act{border:2px solid var(--tag);background:none;color:var(--tag);font-weight:700;padding:11px 20px;border-radius:4px;margin-top:22px}
+.calls{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+pre span{display:block;padding:0 8px;margin:0 -8px;border-left:3px solid transparent}
+pre .key{background:#4a431f;border-color:var(--tag);color:#fff}
+.mark{font-size:.9rem;font-weight:700;color:var(--good)}
+.mark.no{color:var(--miss)}
+.basis{margin-top:22px}
+.basis b{display:block;font-size:1.12rem;color:var(--good);margin-bottom:4px}
+.basis.no b{color:var(--miss)}
+.key-list{list-style:none;padding:0!important;max-width:none!important;border-top:1px solid var(--line)}
+.key-list li{display:grid;grid-template-columns:36px 210px 1fr;gap:4px 16px;padding:14px 0;margin:0!important;border-bottom:1px solid var(--line)}
+.key-list em{display:block;font-style:normal;color:var(--soft)}
+.act{border:2px solid var(--tag);background:none;color:var(--tag);font-weight:700;padding:11px 20px;border-radius:4px}
 .act:hover,.act[aria-pressed=true]{background:var(--tag);color:var(--ink)}
 .map{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px}
 .map li{border:1px dashed var(--line);border-radius:4px;padding:16px;min-height:112px;color:var(--soft)}
@@ -76,6 +87,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--soft);fo
   .hero,.desk,.about,.choices{grid-template-columns:minmax(0,1fr)}
   .hero{padding-top:24px;gap:32px}.exhibit{padding:20px;min-height:0}.about{gap:32px}
   .map li{min-height:0;padding:12px 16px}
+  .key-list li{grid-template-columns:36px 1fr}.key-list p{grid-column:2}
   pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;padding:14px}
 }
 @media(prefers-reduced-motion:no-preference){.tent,.map li{transition:background-color .25s,color .25s}}
@@ -103,7 +115,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--soft);fo
 
 <section id="case">
   <h2>Examine the evidence</h2>
-  <p>Open each exhibit and tag the ones that belong to the attack. Two are ordinary activity.</p>
+  <p>Read each log and decide whether it belongs to the attack. You will see at once whether you are right, with the entries that prove it highlighted.</p>
   <div class="desk">
     <ol class="rail" id="rail"></ol>
     <article class="exhibit" id="exhibit" tabindex="-1" aria-live="polite"></article>
@@ -144,48 +156,48 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--soft);fo
 <script>
 // Edit the case here. An exhibit with no "tech" is ordinary activity.
 const EVENTS = [
- {t:"16:42", name:"Invoice email", src:"Mail gateway, Monday afternoon",
+ {t:"16:42", name:"Invoice email", key:[2,3,4], src:"Mail gateway, Monday afternoon",
   log:'from:     accounts@supplier-invoices.example\nto:       finance.officer\nsubject:  Overdue invoice, action required today\nspf:      fail\nurl:      supplier-invoices.example/login\nclicked:  yes, 16:47',
   read:"The sender failed authentication, the message creates urgency, and the link leads to a login page. The recipient clicked five minutes later.",
   tech:["Phishing: Spearphishing Link","T1566.002"]},
- {t:"22:00", name:"Large file transfer", src:"File server job log",
+ {t:"22:00", name:"Large file transfer", key:[2,4], src:"File server job log",
   log:'job:      nightly-backup\nhost:     FIN-SRV-02\ndest:     10.20.0.15 (internal backup server)\nsize:     48 GB\nhistory:  ran at 22:00 on each of the last 90 nights',
   read:"The volume is striking, but the destination is internal and the job has run at the same time for 90 nights."},
- {t:"02:14", name:"Remote sign-in", src:"VPN and identity logs",
+ {t:"02:14", name:"Remote sign-in", key:[1,2,3,4], src:"VPN and identity logs",
   log:'user:     finance.officer\nsource:   203.0.113.77 (first time seen)\ndevice:   unregistered\nmfa:      6 push prompts in 3 minutes\n          5 denied, 1 approved\nresult:   success',
   read:"Six prompts in three minutes suggest someone who already had the password and kept asking until a tired user tapped Approve.",
   tech:["MFA Request Generation","T1621"]},
- {t:"02:21", name:"Desktop session", src:"Windows Security log, FIN-WS-07",
+ {t:"02:21", name:"Desktop session", key:[1,3], src:"Windows Security log, FIN-WS-07",
   log:'EventID:    4624 (successful logon)\nLogonType:  10 (remote interactive)\nAccount:    finance.officer\nSource:     10.8.0.23 (VPN address pool)',
   read:"Seven minutes after the VPN sign-in, the same account opens a remote desktop session on the finance workstation.",
   tech:["Remote Desktop Protocol","T1021.001"]},
- {t:"02:29", name:"PowerShell launched", src:"Process creation log, FIN-WS-07",
+ {t:"02:29", name:"PowerShell launched", key:[3], src:"Process creation log, FIN-WS-07",
   log:'EventID:  4688 (process created)\nProcess:  powershell.exe\nParent:   explorer.exe\nArgs:     -NoProfile -EncodedCommand [redacted]\nAccount:  finance.officer',
   read:"An encoded command hides its purpose from a casual reader. It is out of character for a finance user at this hour.",
   tech:["PowerShell","T1059.001"]},
- {t:"02:31", name:"System files changed", src:"Windows Update log, FIN-WS-07",
+ {t:"02:31", name:"System files changed", key:[2,4], src:"Windows Update log, FIN-WS-07",
   log:'service:    Windows Update\nprocess:    svchost.exe\nsignature:  valid, Microsoft\naction:     monthly security update installed\nscope:      same update on 212 other hosts',
   read:"The timing looks suspicious. The valid signature and identical activity on 212 other machines show a routine update."},
- {t:"02:38", name:"Archive created", src:"File system timeline, FIN-WS-07",
+ {t:"02:38", name:"Archive created", key:[0,3], src:"File system timeline, FIN-WS-07",
   log:'file:      C:\\Users\\Public\\docs.zip\nsize:      412 MB\ncreated:   02:38:10\ncontents:  payroll exports, staff bank schedules',
   read:"Payroll files are gathered into one archive with a bland name, in a folder that any account can reach.",
   tech:["Archive Collected Data","T1560"]},
- {t:"02:52", name:"Outbound upload", src:"Web proxy log",
+ {t:"02:52", name:"Outbound upload", key:[1,3], src:"Web proxy log",
   log:'host:      FIN-WS-07\ndest:      files.cloud-drop.example\nmethod:    HTTPS POST\nsent:      418 MB\nreceived:  2 KB',
   read:"The amount sent closely matches the archive created 14 minutes earlier. This is the likely moment the data left.",
   tech:["Exfiltration Over Web Service","T1567"]},
- {t:"03:05", name:"Event log cleared", src:"Windows Security log, FIN-WS-07",
+ {t:"03:05", name:"Event log cleared", key:[0,2,3], src:"Windows Security log, FIN-WS-07",
   log:'EventID:  1102 (audit log was cleared)\nAccount:  finance.officer\nNote:     earlier events recovered from the\n          central log server',
   read:"Clearing the log was meant to hide the trail. Central copies preserved it, and the clearing itself became evidence.",
   tech:["Clear Windows Event Logs","T1070.001"]}
 ];
 const VERDICTS = [
  {name:"Insider theft", hint:"The finance officer took the data herself.",
-  text:"Her account was used, but the evidence points away from her. The device was unregistered, the address was new, and five MFA prompts were denied before one was approved."},
+  text:"Exhibit 3 rules this out. Her account was used, but the evidence points away from her. The device was unregistered, the address was new, and five MFA prompts were denied before one was approved."},
  {name:"Stolen account", hint:"An outsider used her credentials.", right:true,
-  text:"The phishing page captured her password that afternoon. The attacker repeated MFA prompts until one was approved, reached her workstation, packaged payroll data, uploaded it and tried to erase the trail."},
+  text:"The phishing page captured her password that afternoon (exhibit 1). The attacker repeated MFA prompts until one was approved (3), reached her workstation (4), ran a hidden command (5), packaged payroll data (7), uploaded it (8) and tried to erase the trail (9)."},
  {name:"Backup failure", hint:"A misconfigured job sent data outside.",
-  text:"The backup went to an internal server and ran exactly as it had for 90 nights. The outbound upload came from a different machine almost five hours later."}
+  text:"Exhibits 2 and 8 rule this out. The backup went to an internal server and ran exactly as it had for 90 nights. The outbound upload came from a different machine almost five hours later."}
 ];
 const CONTROLS = [
  ["Stronger MFA","Replace simple push approval with passkeys, or number matching as a first step (ISO 27001 A.8.5)."],
@@ -195,49 +207,60 @@ const CONTROLS = [
 ];
 
 const $ = id => document.getElementById(id);
-const tagged = new Set();
+const calls = new Map(); // exhibit index -> true (attack) or false (ordinary)
+const isAttack = i => !!EVENTS[i].tech;
+const isRight = i => calls.has(i) && calls.get(i)===isAttack(i);
 let current = 0, choice = null;
 const attack = EVENTS.map((e,i)=>i).filter(i=>EVENTS[i].tech);
 
-$("rail").innerHTML = EVENTS.map((e,i)=>`<li><button data-i="${i}"><span class="tent">${i+1}</span><span class="time">${e.t}</span><span>${e.name}</span></button></li>`).join("");
+$("rail").innerHTML = EVENTS.map((e,i)=>`<li><button data-i="${i}"><span class="tent">${i+1}</span><span class="time">${e.t}</span><span>${e.name}</span><span class="mark"></span></button></li>`).join("");
 $("map").innerHTML = attack.map(i=>`<li data-i="${i}"></li>`).join("");
 $("choices").innerHTML = VERDICTS.map((v,i)=>`<button data-i="${i}" aria-pressed="false"><b>${v.name}</b><span>${v.hint}</span></button>`).join("");
 
 function showExhibit(){
   const e = EVENTS[current];
-  $("exhibit").innerHTML = `<h3>${e.name}, ${e.t}</h3><p class="src">${e.src}</p><pre tabindex="0">${e.log}</pre><p>${e.read}</p><button class="act" id="tagBtn"></button>`;
-  $("tagBtn").onclick = () => { tagged.has(current) ? tagged.delete(current) : tagged.add(current); update(); };
+  $("exhibit").innerHTML = `<h3>${e.name}, ${e.t}</h3><p class="src">${e.src}</p>
+   <pre tabindex="0">${e.log.split("\n").map(l=>`<span>${l}</span>`).join("")}</pre>
+   <div class="calls"><button class="act" data-call="1">Part of the attack</button><button class="act" data-call="0">Ordinary activity</button></div>
+   <div id="basis" aria-live="polite"></div>`;
   update();
 }
 function update(){
   document.querySelectorAll("#rail button").forEach((b,i)=>{
-    b.classList.toggle("tagged",tagged.has(i));
+    const done = calls.has(i), word = done ? (isRight(i) ? "Right" : "Wrong") : "";
+    b.classList.toggle("tagged",calls.get(i)===true);
     b.setAttribute("aria-current",i===current);
-    b.setAttribute("aria-label",`Exhibit ${i+1}, ${EVENTS[i].t}, ${EVENTS[i].name}${tagged.has(i)?", tagged":""}`);
+    b.querySelector(".mark").textContent = word;
+    b.querySelector(".mark").classList.toggle("no",word==="Wrong");
+    b.setAttribute("aria-label",`Exhibit ${i+1}, ${EVENTS[i].t}, ${EVENTS[i].name}${done?", "+word:""}`);
   });
-  const on = tagged.has(current);
-  $("tagBtn").textContent = on ? "Remove tag" : "Tag as part of the attack";
-  $("tagBtn").setAttribute("aria-pressed",on);
+  const done = calls.has(current), e = EVENTS[current];
+  document.querySelectorAll("#exhibit .act").forEach(b=>b.setAttribute("aria-pressed",done && calls.get(current)===(b.dataset.call==="1")));
+  document.querySelectorAll("#exhibit pre span").forEach((l,i)=>l.classList.toggle("key",done && e.key.includes(i)));
+  $("basis").className = "basis"+(isRight(current)?"":" no");
+  $("basis").innerHTML = done ? `<b>${isRight(current)?"Right":"Not quite"}. This is ${isAttack(current)?"part of the attack":"ordinary activity"}.</b><p>${e.read}</p>` : "";
   let n = 0;
   document.querySelectorAll("#map li").forEach(li=>{
-    const i = +li.dataset.i, lit = tagged.has(i); n += lit;
+    const i = +li.dataset.i, lit = isRight(i); n += lit;
     li.classList.toggle("on",lit);
     li.innerHTML = lit ? `<b>${EVENTS[i].tech[0]}</b>${EVENTS[i].tech[1]}, exhibit ${i+1}` : "Not yet identified";
   });
-  $("mapNote").textContent = `Each correct tag reveals its MITRE ATT&CK technique. ${n} of ${attack.length} identified.`;
+  $("mapNote").textContent = `Each attack exhibit you identify reveals its MITRE ATT&CK technique. ${n} of ${attack.length} identified.`;
   if(choice!==null) showResult();
 }
 function showResult(){
   const v = VERDICTS[choice];
   if(!v.right){ $("result").innerHTML = `<h3>The evidence says otherwise</h3><p>${v.text} Try another explanation.</p>`; return; }
-  const missed = attack.filter(i=>!tagged.has(i)).map(i=>i+1);
-  const extra = [...tagged].filter(i=>!EVENTS[i].tech).map(i=>i+1);
-  let score = !missed.length && !extra.length ? "You tagged every exhibit correctly." : "";
-  if(missed.length) score += `Exhibits still to tag: ${missed.join(", ")}. `;
-  if(extra.length) score += `Ordinary activity you tagged: ${extra.join(", ")}.`;
-  $("result").innerHTML = `<h3 class="right">Case solved</h3><p>${v.text}</p><p style="margin-top:12px">${score}</p>
+  const score = EVENTS.filter((e,i)=>isRight(i)).length;
+  $("result").innerHTML = `<h3 class="right">Right. The account was stolen.</h3><p>${v.text}</p>
+   <h3>Answers and the evidence behind them</h3><p>You judged ${score} of ${EVENTS.length} exhibits correctly.</p>
+   <ul class="key-list">${EVENTS.map((e,i)=>`<li class="${e.tech?"tagged":""}"><span class="tent">${i+1}</span><div><b>${e.name}</b><em>${e.tech?"Attack, "+e.tech[1]:"Ordinary activity"}</em></div><p>${e.read}</p></li>`).join("")}</ul>
    <h3>What I would recommend</h3><ul>${CONTROLS.map(c=>`<li><b>${c[0]}.</b> ${c[1]}</li>`).join("")}</ul>`;
 }
+$("exhibit").onclick = ev => {
+  const b = ev.target.closest("[data-call]"); if(!b) return;
+  calls.set(current,b.dataset.call==="1"); update();
+};
 $("rail").onclick = ev => {
   const b = ev.target.closest("button"); if(!b) return;
   current = +b.dataset.i; showExhibit();
