@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Midnight Login | Evelyne Mwende</title>
-<meta name="description" content="An interactive digital forensics case by Evelyne Mwende. Examine the evidence, tag what matters and reach a verdict.">
+<meta name="description" content="Learn how a cyber attack unfolds against MITRE ATT&amp;CK, then investigate a fictional breach using realistic logs. By Evelyne Mwende.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@ h3{font-size:1.3rem;font-weight:700}
 p{margin:0;max-width:62ch}
 header{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding:22px 0}
 header strong{font-weight:700}
-nav{display:flex;gap:20px}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px}
 .hero{padding:48px 0 56px;display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:end}
 h1{font-size:clamp(2.7rem,8vw,5.6rem);font-weight:800;letter-spacing:-.03em;line-height:.95}
 .hero p{font-size:1.12rem;margin-top:24px}
@@ -49,9 +49,9 @@ section>p{color:var(--soft);margin-top:12px}
 .tagged .tent{background:var(--tag);color:var(--ink)}
 .exhibit{background:var(--panel);border-radius:4px;padding:28px;min-height:430px;scroll-margin-top:16px}
 .exhibit .src{color:var(--soft);margin-top:6px}
-pre{background:var(--log);border-radius:4px;padding:18px;margin:20px 0;overflow-x:auto;font:400 14px/1.75 "IBM Plex Mono",ui-monospace,monospace;color:#d6e2e8}
+pre{background:var(--log);border-radius:4px;padding:16px 18px;margin:18px 0;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13.5px/1.7 "IBM Plex Mono",ui-monospace,monospace;color:#d6e2e8}
 .calls{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-pre span{display:block;padding:0 8px;margin:0 -8px;border-left:3px solid transparent}
+pre span{display:block;min-height:1.7em;padding:0 8px;margin:0 -8px;border-left:3px solid transparent}
 pre .key{background:#4a431f;border-color:var(--tag);color:#fff}
 .mark{font-size:.9rem;font-weight:700;color:var(--good)}
 .mark.no{color:var(--miss)}
@@ -59,7 +59,7 @@ pre .key{background:#4a431f;border-color:var(--tag);color:#fff}
 .basis b{display:block;font-size:1.12rem;color:var(--good);margin-bottom:4px}
 .basis.no b{color:var(--miss)}
 .key-list{list-style:none;padding:0!important;max-width:none!important;border-top:1px solid var(--line)}
-.key-list li{display:grid;grid-template-columns:36px 210px 1fr;gap:4px 16px;padding:14px 0;margin:0!important;border-bottom:1px solid var(--line)}
+.key-list li{display:grid;grid-template-columns:36px 230px 1fr;gap:4px 16px;padding:14px 0;margin:0!important;border-bottom:1px solid var(--line)}
 .key-list em{display:block;font-style:normal;color:var(--soft)}
 .act{border:2px solid var(--tag);background:none;color:var(--tag);font-weight:700;padding:11px 20px;border-radius:4px}
 .act:hover,.act[aria-pressed=true]{background:var(--tag);color:var(--ink)}
@@ -82,13 +82,40 @@ pre .key{background:#4a431f;border-color:var(--tag);color:#fff}
 .about p+p{margin-top:16px}
 .about div>h2{margin-bottom:18px}
 dl{margin:0}dt{font-weight:700}dd{margin:2px 0 18px;color:var(--soft)}
+.lead a.go{display:inline-block;margin:24px 20px 0 0}
+.go.main{background:var(--tag);color:var(--ink);font-weight:700;padding:12px 22px;border-radius:4px;text-decoration:none}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 14px;padding:0;list-style:none}
+.steps button{width:44px;height:40px;border:0;border-radius:4px;background:var(--panel);font-weight:700;font-variant-numeric:tabular-nums}
+.steps button:hover{background:var(--line)}
+.steps .seen{background:var(--line)}
+.steps button[aria-current=true]{background:var(--tag);color:var(--ink)}
+.card{background:var(--panel);border-radius:4px;padding:28px}
+.card h3{font-size:1.6rem}
+.card .src{color:var(--soft);margin-top:6px}
+.tac{display:grid;grid-template-columns:1fr 1fr;gap:22px 40px;margin-top:22px}
+.tac h4,.facts dt{margin:0 0 4px;font-size:1rem;font-weight:700}
+.incase{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+.move{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.act:disabled{opacity:.4;cursor:default;background:none;color:var(--tag)}
+details{margin-top:20px}summary{cursor:pointer;color:var(--tag);font-weight:600;padding:6px 0}
+.all{padding-left:24px;max-width:75ch}.all li{margin:10px 0}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 40px;margin-top:28px}
+.basis ul{padding-left:20px;margin:8px 0 12px;max-width:66ch}.basis li{margin:6px 0}
+.refs h3{margin:34px 0 4px}
+.refs ul,.tools{list-style:none;margin:0;padding:0}
+.refs li,.tools li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:4px 32px;padding:14px 0;border-bottom:1px solid var(--line)}
+.refs li span,.tools li span{color:var(--soft)}
+.tools{margin-top:24px;border-top:1px solid var(--line)}
+code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
 footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--soft);font-size:.95rem}
 @media(max-width:820px){
   .hero,.desk,.about,.choices{grid-template-columns:minmax(0,1fr)}
   .hero{padding-top:24px;gap:32px}.exhibit{padding:20px;min-height:0}.about{gap:32px}
   .map li{min-height:0;padding:12px 16px}
   .key-list li{grid-template-columns:36px 1fr}.key-list p{grid-column:2}
-  pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;padding:14px}
+  pre{font-size:12.5px;padding:12px 14px}
+  .facts,.tac,.refs li,.tools li{grid-template-columns:minmax(0,1fr)!important}
+  .steps button{width:40px}
 }
 @media(prefers-reduced-motion:no-preference){.tent,.map li{transition:background-color .25s,color .25s}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -98,14 +125,15 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--soft);fo
 <div class="wrap">
 <header>
   <strong>Evelyne Mwende</strong>
-  <nav><a href="#case">The case</a><a href="#about">About me</a><a href="https://www.linkedin.com/in/evelyne-mwende">LinkedIn</a></nav>
+  <nav><a href="#attack">How attacks work</a><a href="#case">The case</a><a href="#standards">Standards</a><a href="#toolkit">Toolkit</a><a href="#about">About me</a><a href="https://www.linkedin.com/in/evelyne-mwende">LinkedIn</a></nav>
 </header>
 
 <main>
 <div class="hero">
-  <div>
+  <div class="lead">
     <h1>The Midnight Login</h1>
-    <p>I am passionate about finding the truth hidden in digital evidence. Here is a fictional case, so you can try the work yourself. You are the investigator.</p>
+    <p>I am passionate about finding the truth hidden in digital evidence. First see how a cyber attack unfolds, then investigate a fictional breach yourself.</p>
+    <a class="go main" href="#attack">Start with how attacks work</a><a class="go" href="#case">Go straight to the case</a>
   </div>
   <div class="alert">
     <b>02:14</b>
@@ -113,12 +141,31 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--soft);fo
   </div>
 </div>
 
+<section id="attack">
+  <h2>Part 1. How a cyber attack unfolds</h2>
+  <p>Investigators describe attacks with <a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a>, a public catalogue of how real attackers behave. It groups their goals into 15 tactics, and each tactic holds the techniques used to reach it. Walk through them below. A real attack may skip some, repeat others or change the order.</p>
+  <ol class="steps" id="steps"></ol>
+  <article class="card" id="tactic" aria-live="polite"></article>
+  <details><summary>Read all 15 tactics as a list</summary><ol class="all" id="allTactics"></ol></details>
+  <p style="margin-top:20px">Explore further: <a href="https://attack.mitre.org/matrices/enterprise/">the full Enterprise matrix</a>, <a href="https://attack.mitre.org/resources/">MITRE&rsquo;s getting started resources</a> and <a href="https://mitre-attack.github.io/attack-navigator/">ATT&amp;CK Navigator</a>, for mapping your own cases.</p>
+</section>
+
 <section id="case">
-  <h2>Examine the evidence</h2>
-  <p>Read each log and decide whether it belongs to the attack. You will see at once whether you are right, with the entries that prove it highlighted.</p>
+  <h2>Part 2. Investigate the case</h2>
+  <p>On Tuesday 6 January 2026, a logistics firm notices that a finance account was active overnight. You have been called in. These are the facts you start with.</p>
+  <dl class="facts">
+    <div><dt>The account</dt><dd>CORP\j.wambua, finance officer, local administrator on her own workstation</dd></div>
+    <div><dt>Her workstation</dt><dd>FIN-WS-07, 10.20.1.14</dd></div>
+    <div><dt>The file server</dt><dd>FIN-SRV-02, 10.20.1.5, holds the restricted share Payroll$</dd></div>
+    <div><dt>VPN address pool</dt><dd>10.8.0.0/24</dd></div>
+    <div><dt>Time zone</dt><dd>Headings use East Africa Time (UTC+3). Many logs record UTC, so 23:14Z is 02:14 the next morning.</dd></div>
+    <div><dt>Your task</dt><dd>Judge 12 exhibits. Three are ordinary activity.</dd></div>
+  </dl>
+  <h3 style="margin-top:20px">Examine the evidence</h3>
+  <p style="color:var(--soft);margin-top:8px">Read each log and decide whether it belongs to the attack. You will see at once whether you are right, with the entries that prove it highlighted.</p>
   <div class="desk">
     <ol class="rail" id="rail"></ol>
-    <article class="exhibit" id="exhibit" tabindex="-1" aria-live="polite"></article>
+    <article class="exhibit" id="exhibit" aria-live="polite"></article>
   </div>
 </section>
 
@@ -133,6 +180,48 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--soft);fo
   <p>Choose the explanation that best fits the evidence.</p>
   <div class="choices" id="choices"></div>
   <div id="result" aria-live="polite"></div>
+</section>
+
+<section id="standards" class="refs">
+  <h2>Standards and references</h2>
+  <p>The documents I would keep within reach during a case like this one. ISO standards are sold by ISO, and the rest are free to read.</p>
+  <h3>Handling digital evidence</h3>
+  <ul>
+    <li><a href="https://www.iso.org/standard/44381.html">ISO/IEC 27037:2012</a><span>Identifying, collecting, acquiring and preserving digital evidence</span></li>
+    <li><a href="https://www.iso.org/standard/44406.html">ISO/IEC 27042:2015</a><span>Analysing and interpreting digital evidence so that others can repeat the work</span></li>
+    <li><a href="https://csrc.nist.gov/pubs/sp/800/86/final">NIST SP 800-86</a><span>Building forensic techniques into incident response</span></li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc3227">RFC 3227</a><span>Which evidence to collect first, starting with the most volatile</span></li>
+    <li><a href="https://www.swgde.org/documents/published-complete-listing/">SWGDE published documents</a><span>Practical guidance from a working group of digital evidence specialists</span></li>
+  </ul>
+  <h3>Responding to incidents</h3>
+  <ul>
+    <li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Revision 3</a><span>Incident response recommendations, aligned with CSF 2.0 (2025)</span></li>
+    <li><a href="https://www.iso.org/standard/78973.html">ISO/IEC 27035-1:2023</a><span>Principles and process for managing security incidents</span></li>
+    <li><a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework 2.0</a><span>A common structure for managing cyber risk across an organisation</span></li>
+  </ul>
+  <h3>Security controls</h3>
+  <ul>
+    <li><a href="https://www.iso.org/standard/27001">ISO/IEC 27001:2022</a><span>Requirements for an information security management system. Annex A lists the controls cited in this case.</span></li>
+    <li><a href="https://www.pcisecuritystandards.org/document_library/">PCI DSS v4.0.1</a><span>Applies where payment card data is involved. Requirement 12.10 covers incident response.</span></li>
+  </ul>
+  <h3>Kenyan law</h3>
+  <ul>
+    <li><a href="https://kenyalaw.org/akn/ke/act/2019/24/">Data Protection Act, 2019</a><span>Section 43 covers breach notification: to the Data Commissioner within 72 hours where there is a real risk of harm</span></li>
+    <li><a href="https://kenyalaw.org/akn/ke/act/2018/5/">Computer Misuse and Cybercrimes Act, 2018</a><span>Defines computer offences. Section 40 covers reporting cyber threats, within 24 hours.</span></li>
+  </ul>
+  <p style="margin-top:18px;color:var(--soft)">Laws and standards change. Check the current text, and take legal advice, before relying on them in a real case.</p>
+</section>
+
+<section id="toolkit">
+  <h2>Try the tools on this case</h2>
+  <p>My <a href="https://github.com/EvelyneMwende/dfir-python-toolkit">DFIR Python toolkit</a> is free and open source. Copy text from the exhibits into a file and run the scripts yourself.</p>
+  <ul class="tools">
+    <li><a href="https://github.com/EvelyneMwende/dfir-python-toolkit/blob/main/ioc_extractor.py"><code>ioc_extractor.py</code></a><span>Pull the addresses, domains and links out of exhibit 1</span></li>
+    <li><a href="https://github.com/EvelyneMwende/dfir-python-toolkit/blob/main/powershell_decoder.py"><code>powershell_decoder.py</code></a><span>Reveal the hidden command in exhibit 7</span></li>
+    <li><a href="https://github.com/EvelyneMwende/dfir-python-toolkit/blob/main/timestamp_decoder.py"><code>timestamp_decoder.py</code></a><span>Turn the raw file time in exhibit 10 into a date</span></li>
+    <li><a href="https://github.com/EvelyneMwende/dfir-python-toolkit/blob/main/logon_triage.py"><code>logon_triage.py</code></a><span>Find a sign-in pattern like exhibit 5 in a logon export. Sample data is included.</span></li>
+    <li><a href="https://github.com/EvelyneMwende/dfir-python-toolkit/blob/main/evidence_hash.py"><code>evidence_hash.py</code></a><span>Prove that the evidence you collected has not changed</span></li>
+  </ul>
 </section>
 
 <section id="about" class="about">
@@ -154,59 +243,264 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--soft);fo
 </div>
 
 <script>
-// Edit the case here. An exhibit with no "tech" is ordinary activity.
+// PART 1. Tactics follow the order in MITRE ATT&CK v20.2.
+// [id, name, what the attacker wants, [example id, example name], where investigators look, in this case]
+const TACTICS = [
+ ["TA0043","Reconnaissance","Learn about the target: who works there, how they write email addresses and what technology they use.",["T1589.002","Email Addresses"],"Often outside your view. Check web server logs and what the organisation publishes about its staff.","Not seen directly. The attacker knew whom to target in finance."],
+ ["TA0042","Resource Development","Prepare the tools: buy a domain, build a fake page, set up servers.",["T1583.001","Domains"],"Domain registration dates and certificate records.","The sending domain was registered three days before the email. See exhibit 1."],
+ ["TA0001","Initial Access","Get through the door, often with a convincing email or a stolen password.",["T1566.002","Spearphishing Link"],"Email headers, mail gateway logs, VPN and identity logs.","A phishing email, then a VPN sign-in. See exhibits 1 and 5."],
+ ["TA0002","Execution","Run commands or malicious code on a system.",["T1059.001","PowerShell"],"Process creation events (4688) and PowerShell script logs (4104).","A clicked link, then a PowerShell command. See exhibits 2 and 7."],
+ ["TA0003","Persistence","Keep access even after a restart or a password change.",["T1053.005","Scheduled Task"],"New scheduled tasks, services, accounts and startup entries.","None found. An investigator still checks before declaring the incident over."],
+ ["TA0004","Privilege Escalation","Gain stronger rights than the first account had.",["T1548.002","Bypass User Account Control"],"Special privilege logons (4672) and changes to administrator groups.","Not needed. The account was already a local administrator on the workstation."],
+ ["TA0005","Stealth","Blend in with normal activity so that nobody looks twice.",["T1027.010","Command Obfuscation"],"Encoded commands, misleading file names and activity at odd hours.","The PowerShell command was encoded and its window hidden. See exhibit 7."],
+ ["TA0112","Defense Impairment","Switch off or damage the controls and logs that defenders rely on.",["T1685.005","Clear Windows Event Logs"],"Cleared logs (1102), stopped security services and gaps in the record.","The Security log was cleared. See exhibit 12."],
+ ["TA0006","Credential Access","Steal passwords or trick someone into approving a sign-in.",["T1621","Multi-Factor Authentication Request Generation"],"Repeated MFA prompts, failed logons and access to password stores.","Six MFA prompts in three minutes. See exhibit 5."],
+ ["TA0007","Discovery","Work out where they are and what is worth taking.",["T1069.002","Domain Groups"],"Bursts of commands that list users, groups, computers and shares.","The attacker listed the finance group and the payroll folder. See exhibit 7."],
+ ["TA0008","Lateral Movement","Move from the first foothold to more useful systems.",["T1021.001","Remote Desktop Protocol"],"Remote logons (4624, type 10) and connections between internal machines.","A remote desktop session from the VPN to the workstation. See exhibit 6."],
+ ["TA0009","Collection","Gather the data they came for.",["T1560.001","Archive via Utility"],"Mass file access, new archives and files in unusual folders.","Payroll files were copied and packed into one archive. See exhibits 9 and 10."],
+ ["TA0011","Command and Control","Send instructions to systems they have compromised.",["T1071.001","Web Protocols"],"Regular connections to unfamiliar addresses in proxy and DNS logs.","None found. The attacker worked by hand through the VPN session."],
+ ["TA0010","Exfiltration","Move the stolen data out.",["T1567.002","Exfiltration to Cloud Storage"],"Large uploads in proxy and firewall logs, compared with normal volumes.","The archive was uploaded to a file-sharing site. See exhibit 11."],
+ ["TA0040","Impact","Disrupt, encrypt or destroy systems and data.",["T1486","Data Encrypted for Impact"],"Mass file changes, ransom notes and deleted backups.","None found. This attack was about theft, not disruption."]
+];
+
+// PART 2. Edit the case here. An exhibit with no "tech" is ordinary activity.
+// In a log, a line that starts with ">>" is highlighted once the visitor has answered.
 const EVENTS = [
- {t:"16:42", name:"Invoice email", key:[2,3,4], src:"Mail gateway, Monday afternoon",
-  log:'from:     accounts@supplier-invoices.example\nto:       finance.officer\nsubject:  Overdue invoice, action required today\nspf:      fail\nurl:      supplier-invoices.example/login\nclicked:  yes, 16:47',
-  read:"The sender failed authentication, the message creates urgency, and the link leads to a login page. The recipient clicked five minutes later.",
-  tech:["Phishing: Spearphishing Link","T1566.002"]},
- {t:"22:00", name:"Large file transfer", key:[2,4], src:"File server job log",
-  log:'job:      nightly-backup\nhost:     FIN-SRV-02\ndest:     10.20.0.15 (internal backup server)\nsize:     48 GB\nhistory:  ran at 22:00 on each of the last 90 nights',
-  read:"The volume is striking, but the destination is internal and the job has run at the same time for 90 nights."},
- {t:"02:14", name:"Remote sign-in", key:[1,2,3,4], src:"VPN and identity logs",
-  log:'user:     finance.officer\nsource:   203.0.113.77 (first time seen)\ndevice:   unregistered\nmfa:      6 push prompts in 3 minutes\n          5 denied, 1 approved\nresult:   success',
-  read:"Six prompts in three minutes suggest someone who already had the password and kept asking until a tired user tapped Approve.",
-  tech:["MFA Request Generation","T1621"]},
- {t:"02:21", name:"Desktop session", key:[1,3], src:"Windows Security log, FIN-WS-07",
-  log:'EventID:    4624 (successful logon)\nLogonType:  10 (remote interactive)\nAccount:    finance.officer\nSource:     10.8.0.23 (VPN address pool)',
-  read:"Seven minutes after the VPN sign-in, the same account opens a remote desktop session on the finance workstation.",
+ {t:"16:42", name:"Invoice email", src:"Mail gateway, message headers, Monday 5 January",
+  what:"The hidden header of an email. Each mail server adds lines to it as the message travels.",
+  log:String.raw`Return-Path: <accounts@supplier-invoices.example>
+Received: from mail.supplier-invoices.example ([203.0.113.140])
+    by mx01.corp.example with ESMTPS id 4dkR7x2Lq9z3vB
+    for <j.wambua@corp.example>; Mon, 05 Jan 2026 16:42:08 +0300
+>>Authentication-Results: mx01.corp.example;
+>>    spf=softfail smtp.mailfrom=supplier-invoices.example;
+>>    dkim=none; dmarc=fail header.from=supplier-invoices.example
+From: "Accounts Receivable" <accounts@supplier-invoices.example>
+To: j.wambua@corp.example
+>>Subject: Overdue invoice INV-20418, action required today
+Date: Mon, 05 Jan 2026 16:42:05 +0300
+Message-ID: <20260105134205.7F31A2@mail.supplier-invoices.example>
+Content-Type: text/html; charset="UTF-8"
+
+[link in body]
+>>https://supplier-invoices.example/corp/login?id=INV-20418
+[domain lookup]
+>>supplier-invoices.example   created 2026-01-02`,
+  why:["SPF, DKIM and DMARC, the checks that show whether a sender is genuine, all failed or were missing.","The domain was three days old.","The subject creates urgency, and an invoice link should not lead to a login page."],
+  tech:["Spearphishing Link","T1566.002"]},
+ {t:"16:47", name:"Web page visited", src:"Web proxy log, times in UTC",
+  what:"A record of the pages opened from the finance workstation. GET loads a page and POST sends data to it.",
+  log:String.raw`#Fields: date time c-ip cs-username cs-method cs-host cs-uri-path sc-status cs-bytes sc-bytes
+2026-01-05 13:47:42 10.20.1.14 CORP\j.wambua GET supplier-invoices.example /corp/login 200 1184 18422
+2026-01-05 13:47:43 10.20.1.14 CORP\j.wambua GET supplier-invoices.example /corp/logo.png 200 902 7310
+>>2026-01-05 13:48:19 10.20.1.14 CORP\j.wambua POST supplier-invoices.example /corp/session 302 1467 488
+>>2026-01-05 13:48:20 10.20.1.14 CORP\j.wambua GET intranet.corp.example / 200 1120 40216`,
+  why:["The link from exhibit 1 was opened five minutes after the email arrived.","The POST shows that a form was submitted 37 seconds after the page loaded, which fits someone typing a password.","She was then sent to the real intranet, so nothing seemed wrong."],
+  tech:["Malicious Link","T1204.001"]},
+ {t:"22:00", name:"Large file transfer", src:"Backup server job log, local time",
+  what:"The job history of a server that copies large amounts of data every evening.",
+  log:String.raw`2026-01-05 22:00:01 INFO  Job "FIN-SRV-02 nightly" started, run 1184
+2026-01-05 22:00:03 INFO  Service account: CORP\svc-backup
+2026-01-05 22:00:04 INFO  Source: \\FIN-SRV-02\D$
+>>2026-01-05 22:00:04 INFO  Target: 10.20.0.15:/vault02 (internal)
+2026-01-05 22:39:52 INFO  Transferred 48.2 GB, 20,417 files
+2026-01-05 22:41:17 INFO  Verification passed, job finished
+>>History, last 90 runs: start 22:00, average 47.6 GB, 90 of 90 succeeded`,
+  why:["The data went to an internal backup server, not outside.","The time and volume match the previous 90 runs.","It ran under the backup service account, not the finance account."]},
+ {t:"01:00", name:"Blocked connections", src:"Internal firewall log, local time, Tuesday 6 January",
+  what:"A burst of connection attempts that the firewall refused.",
+  log:String.raw`Jan  6 01:00:12 fw01 action=deny proto=tcp src=10.20.0.40 spt=40112 dst=10.20.1.14 dpt=22
+Jan  6 01:00:12 fw01 action=deny proto=tcp src=10.20.0.40 spt=40113 dst=10.20.1.14 dpt=23
+Jan  6 01:00:12 fw01 action=deny proto=tcp src=10.20.0.40 spt=40114 dst=10.20.1.14 dpt=445
+Jan  6 01:00:13 fw01 action=deny proto=tcp src=10.20.0.40 spt=40115 dst=10.20.1.14 dpt=3389
+[summary] 3,412 denied, 215 destination hosts, 01:00 to 01:46
+
+[asset register]
+>>10.20.0.40   vuln-scan01   owner: IT Security
+[change calendar]
+>>CHG-4471     weekly vulnerability scan, Tuesdays 01:00 to 02:00, approved`,
+  why:["Scanning can be a sign of attack, but this source is the firm's own vulnerability scanner.","An approved change covers the same time every Tuesday.","It touched every host equally rather than singling out finance."]},
+ {t:"02:14", name:"Remote sign-in", src:"VPN and identity provider log, times in UTC",
+  what:"Every attempt to sign in to the firm's network from outside, including the approval prompts sent to her phone.",
+  log:String.raw`2026-01-05T23:10:49Z auth  user=j.wambua src=203.0.113.77 factor=password result=ok
+>>2026-01-05T23:10:52Z mfa   user=j.wambua method=push result=denied
+>>2026-01-05T23:11:24Z mfa   user=j.wambua method=push result=denied
+>>2026-01-05T23:11:58Z mfa   user=j.wambua method=push result=timeout
+>>2026-01-05T23:12:37Z mfa   user=j.wambua method=push result=denied
+>>2026-01-05T23:13:15Z mfa   user=j.wambua method=push result=denied
+>>2026-01-05T23:13:58Z mfa   user=j.wambua method=push result=approved
+2026-01-05T23:14:06Z vpn   user=j.wambua action=connect assigned=10.8.0.23
+>>                           device=DESKTOP-7Q2LK9M posture=unregistered
+[sources used by this account, last 90 days]
+>>10.20.1.14 (office), 192.0.2.61 (home broadband)`,
+  why:["The password was right first time, which fits the theft in exhibit 2.","Six prompts arrived in just over three minutes. Five were refused or ignored before one was approved.","Neither the address nor the device had been used by this account before."],
+  tech:["Multi-Factor Authentication Request Generation","T1621"]},
+ {t:"02:21", name:"Desktop session", src:"Windows Security log, FIN-WS-07, event 4624",
+  what:"Windows records each successful logon, with the type of logon and where it came from.",
+  log:String.raw`TimeCreated:  2026-01-05T23:21:33.4182210Z
+EventID:      4624   An account was successfully logged on.
+Computer:     FIN-WS-07.corp.example
+
+Logon Information:
+>>    Logon Type:              10
+    Elevated Token:          No
+New Logon:
+    Security ID:             S-1-5-21-3623811015-3361044348-30300820-1147
+    Account Name:            j.wambua
+    Account Domain:          CORP
+>>    Logon ID:                0x5E3A91C
+>>    Linked Logon ID:         0x5E3A8F7
+Network Information:
+    Workstation Name:        FIN-WS-07
+>>    Source Network Address:  10.8.0.23
+Detailed Authentication Information:
+    Logon Process:           User32
+    Authentication Package:  Negotiate`,
+  why:["Logon type 10 means a remote desktop session.","10.8.0.23 is the address the VPN gave the intruder seven minutes earlier.","The two logon IDs label this session. They let you tie later events to the same intruder."],
   tech:["Remote Desktop Protocol","T1021.001"]},
- {t:"02:29", name:"PowerShell launched", key:[3], src:"Process creation log, FIN-WS-07",
-  log:'EventID:  4688 (process created)\nProcess:  powershell.exe\nParent:   explorer.exe\nArgs:     -NoProfile -EncodedCommand [redacted]\nAccount:  finance.officer',
-  read:"An encoded command hides its purpose from a casual reader. It is out of character for a finance user at this hour.",
+ {t:"02:29", name:"PowerShell launched", src:"Windows Security log, FIN-WS-07, event 4688",
+  what:"Windows can record each program that starts, along with the exact command used.",
+  log:String.raw`TimeCreated:  2026-01-05T23:29:10.0937714Z
+EventID:      4688   A new process has been created.
+Computer:     FIN-WS-07.corp.example
+
+Creator Subject:
+    Account Name:            j.wambua
+>>    Logon ID:                0x5E3A91C
+Process Information:
+    New Process ID:          0x1f4c
+    New Process Name:        C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    Creator Process Name:    C:\Windows\explorer.exe
+>>    Process Command Line:    powershell.exe -NoP -W Hidden -Enc dwBoAG8AYQBtAGkAIAAvAGcAcgBvAHUAcABzADsAIABuAGUAdAAgAGcAcgBvAHUAcAAgACIARgBpAG4AYQBuAGMAZQAiACAALwBkAG8AbQBhAGkAbgA7ACAARwBlAHQALQBDAGgAaQBsAGQASQB0AGUAbQAgAFwAXABGAEkATgAtAFMAUgBWAC0AMAAyAFwAUABhAHkAcgBvAGwAbAAkACAALQBSAGUAYwB1AHIAcwBlACAAfAAgAFMAZQBsAGUAYwB0AC0ATwBiAGoAZQBjAHQAIABGAHUAbABsAE4AYQBtAGUALABMAGUAbgBnAHQAaAA=`,
+  why:["The logon ID matches the remote session in exhibit 6.","The window was hidden and the command encoded, which is unusual for a finance user at 02:29.","Decoded, it lists her group memberships, the members of the Finance group and every file in the payroll share."],
   tech:["PowerShell","T1059.001"]},
- {t:"02:31", name:"System files changed", key:[2,4], src:"Windows Update log, FIN-WS-07",
-  log:'service:    Windows Update\nprocess:    svchost.exe\nsignature:  valid, Microsoft\naction:     monthly security update installed\nscope:      same update on 212 other hosts',
-  read:"The timing looks suspicious. The valid signature and identical activity on 212 other machines show a routine update."},
- {t:"02:38", name:"Archive created", key:[0,3], src:"File system timeline, FIN-WS-07",
-  log:'file:      C:\\Users\\Public\\docs.zip\nsize:      412 MB\ncreated:   02:38:10\ncontents:  payroll exports, staff bank schedules',
-  read:"Payroll files are gathered into one archive with a bland name, in a folder that any account can reach.",
-  tech:["Archive Collected Data","T1560"]},
- {t:"02:52", name:"Outbound upload", key:[1,3], src:"Web proxy log",
-  log:'host:      FIN-WS-07\ndest:      files.cloud-drop.example\nmethod:    HTTPS POST\nsent:      418 MB\nreceived:  2 KB',
-  read:"The amount sent closely matches the archive created 14 minutes earlier. This is the likely moment the data left.",
-  tech:["Exfiltration Over Web Service","T1567"]},
- {t:"03:05", name:"Event log cleared", key:[0,2,3], src:"Windows Security log, FIN-WS-07",
-  log:'EventID:  1102 (audit log was cleared)\nAccount:  finance.officer\nNote:     earlier events recovered from the\n          central log server',
-  read:"Clearing the log was meant to hide the trail. Central copies preserved it, and the clearing itself became evidence.",
-  tech:["Clear Windows Event Logs","T1070.001"]}
+ {t:"02:31", name:"Software installed", src:"Windows System log, FIN-WS-07, event 19",
+  what:"A record of new software being installed, two minutes after the PowerShell command.",
+  log:String.raw`TimeCreated:  2026-01-05T23:31:02.7710388Z
+>>Provider:     Microsoft-Windows-WindowsUpdateClient
+EventID:      19
+Computer:     FIN-WS-07.corp.example
+>>User:         S-1-5-18 (SYSTEM)
+
+Installation Successful: Windows successfully installed the following update:
+Security Intelligence Update for Microsoft Defender Antivirus - KB2267602
+
+[same update across the fleet, 02:00 to 03:00 local time]
+>>213 of 215 hosts`,
+  why:["Windows Update installed a routine antivirus definition update.","It ran as the system account, not in the intruder's session.","Almost every computer in the firm received it in the same hour. The timing is a coincidence."]},
+ {t:"02:34", name:"Payroll share opened", src:"Windows Security log, FIN-SRV-02, event 5145",
+  what:"The file server records who opens files in shared folders, and from which computer.",
+  log:String.raw`TimeCreated:  2026-01-05T23:34:07.5520163Z
+EventID:      5145   A network share object was checked to see whether
+                     client can be granted desired access.
+Computer:     FIN-SRV-02.corp.example
+
+Subject:
+    Account Name:            j.wambua
+Network Information:
+>>    Source Address:          10.20.1.14
+Share Information:
+>>    Share Name:              \\*\Payroll$
+>>    Relative Target Name:    2025\Q4\Staff_Bank_Schedule_Dec2025.xlsx
+Access Request Information:
+    Accesses:                ReadData (or ListDirectory)
+
+[summary for this account]
+>>02:34:07 to 02:37:46   1,126 files read
+>>usual daily average    14 files`,
+  why:["She was allowed to open this share, so access alone proves little. The pattern is what matters.","1,126 files were read in under four minutes, against a usual 14 a day.","The requests came from FIN-WS-07 while the intruder's remote session was open."],
+  tech:["Data from Network Shared Drive","T1039"]},
+ {t:"02:38", name:"Archive created", src:"FIN-WS-07, event 4688 and file system record",
+  what:"A program start, followed by the record that the disk keeps for the file it produced.",
+  log:String.raw`TimeCreated:  2026-01-05T23:38:09.9018827Z
+EventID:      4688   A new process has been created.
+>>    Logon ID:                0x5E3A91C
+    New Process Name:        C:\Program Files\7-Zip\7z.exe
+>>    Process Command Line:    7z.exe a -tzip C:\Users\Public\docs.zip C:\Users\Public\tmp\*
+
+[master file table entry]
+    Entry number:            118204
+>>    Path:                    C:\Users\Public\docs.zip
+>>    Size (bytes):            431,908,417
+    Created (raw FILETIME):  134121298904471823`,
+  why:["The logon ID ties the archive to the same remote session.","Packing began about 24 seconds after the last payroll file was read.","A dull name in a public folder is easy to overlook."],
+  tech:["Archive via Utility","T1560.001"]},
+ {t:"02:52", name:"Outbound connection", src:"Web proxy log, times in UTC",
+  what:"The same proxy as exhibit 2, later that night. The cs-bytes column is the amount sent out.",
+  log:String.raw`#Fields: date time c-ip cs-username cs-method cs-host cs-uri-path sc-status cs-bytes sc-bytes cs(User-Agent)
+2026-01-05 23:51:40 10.20.1.14 CORP\j.wambua GET files.cloud-drop.example / 200 611 9204 curl/8.9.1
+>>2026-01-05 23:52:19 10.20.1.14 CORP\j.wambua POST files.cloud-drop.example /upload 200 431909655 2114 curl/8.9.1
+
+[destination history]
+>>files.cloud-drop.example   first seen on this network 2026-01-05 23:51:40 UTC`,
+  why:["431,909,655 bytes left the network, about a kilobyte more than the archive in exhibit 10. The extra fits the upload's own headers.","Nobody at the firm had used this site before.","curl is a command-line tool, not the browser she normally uses."],
+  tech:["Exfiltration to Cloud Storage","T1567.002"]},
+ {t:"03:05", name:"Event log cleared", src:"Windows Security log, FIN-WS-07, event 1102",
+  what:"Windows writes this entry when someone erases the Security log.",
+  log:String.raw`TimeCreated:  2026-01-06T00:05:27.1184402Z
+>>EventID:      1102   The audit log was cleared.
+Provider:     Microsoft-Windows-Eventlog
+Computer:     FIN-WS-07.corp.example
+
+Subject:
+    Security ID:             S-1-5-21-3623811015-3361044348-30300820-1147
+    Account Name:            j.wambua
+    Domain Name:             CORP
+>>    Logon ID:                0x5E3A8F7
+
+[central log server]
+>>FIN-WS-07   18,204 Security events held up to 03:05:27 local time`,
+  why:["Clearing the log needs administrator rights. This logon ID is the elevated half of the session in exhibit 6.","It happened 13 minutes after the upload, which fits an attempt to hide the trail.","Copies had already reached the central log server, so exhibits 6, 7 and 10 survived."],
+  tech:["Clear Windows Event Logs","T1685.005"]}
 ];
 const VERDICTS = [
  {name:"Insider theft", hint:"The finance officer took the data herself.",
-  text:"Exhibit 3 rules this out. Her account was used, but the evidence points away from her. The device was unregistered, the address was new, and five MFA prompts were denied before one was approved."},
+  text:"Exhibit 5 points away from her. The password came from a new address and an unregistered device, and five MFA prompts were refused or ignored before one was approved. Someone at her own desk would have no need for any of that. A careful investigator would still interview her."},
  {name:"Stolen account", hint:"An outsider used her credentials.", right:true,
-  text:"The phishing page captured her password that afternoon (exhibit 1). The attacker repeated MFA prompts until one was approved (3), reached her workstation (4), ran a hidden command (5), packaged payroll data (7), uploaded it (8) and tried to erase the trail (9)."},
+  text:"A fake login page took her password (exhibits 1 and 2). The intruder repeated MFA prompts until one was approved (5), opened a remote desktop on her workstation (6) and searched for payroll data (7). They then copied it (9), packed it (10), uploaded it (11) and cleared the log (12)."},
  {name:"Backup failure", hint:"A misconfigured job sent data outside.",
-  text:"Exhibits 2 and 8 rule this out. The backup went to an internal server and ran exactly as it had for 90 nights. The outbound upload came from a different machine almost five hours later."}
+  text:"Exhibits 3 and 11 rule this out. The backup went to an internal server and ran as it had for 90 nights. The outbound upload came from a different computer almost five hours later."}
+];
+const NEXT = [
+ ["Preserve","Capture memory and logs before they are lost, then image the disk and record its hashes (RFC 3227, ISO/IEC 27037)."],
+ ["Contain","End the sessions, reset the account, isolate the workstation and block the two domains (NIST SP 800-61)."],
+ ["Notify","Staff bank details were exposed, so start the reporting clocks under Kenyan law: 72 hours to the Data Commissioner and 24 hours for cyber threats."],
+ ["Look wider","Search every mailbox, account and computer for the same addresses, domains and patterns."]
 ];
 const CONTROLS = [
  ["Stronger MFA","Replace simple push approval with passkeys, or number matching as a first step (ISO 27001 A.8.5)."],
- ["Data leakage prevention","Alert on large uploads to unapproved services (A.8.12)."],
- ["Protected central logging","Keep forwarding logs off the host, where an attacker cannot clear them (A.8.15)."],
+ ["Fewer administrators","Remove standing local administrator rights from everyday accounts (A.8.2)."],
+ ["Managed devices only","Refuse VPN connections from unregistered devices (A.8.1)."],
+ ["Data leakage prevention","Alert on large uploads and unusual file access (A.8.12, A.8.16)."],
+ ["Protected central logging","Keep forwarding logs off the computer, where an intruder cannot clear them (A.8.15)."],
  ["Focused awareness","Teach staff to report unexpected MFA prompts immediately (A.6.3)."]
 ];
 
 const $ = id => document.getElementById(id);
+const esc = t => t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const techLink = ([name,id]) => `<a href="https://attack.mitre.org/techniques/${id.replace(".","/")}/">${name} (${id})</a>`;
+let step = 0; const seen = new Set();
+function showTactic(){
+  const [id,name,aim,ex,look,here] = TACTICS[step];
+  seen.add(step);
+  $("tactic").innerHTML = `<h3>${name}</h3><p class="src">Tactic ${step+1} of ${TACTICS.length}, <a href="https://attack.mitre.org/tactics/${id}/">${id}</a></p>
+   <div class="tac"><div><h4>What the attacker wants</h4><p>${aim}</p></div>
+   <div><h4>Example technique</h4><p>${techLink([ex[1],ex[0]])}</p></div>
+   <div><h4>Where investigators look</h4><p>${look}</p></div>
+   <div><h4>In the case that follows</h4><p>${here}</p></div></div>
+   <div class="move"><button class="act" data-move="-1" ${step?"":"disabled"}>Previous</button>${step<TACTICS.length-1?`<button class="act" data-move="1">Next: ${TACTICS[step+1][1]}</button>`:`<a class="go main" href="#case">Investigate the case</a>`}</div>`;
+  document.querySelectorAll("#steps button").forEach((b,i)=>{ b.setAttribute("aria-current",i===step); b.classList.toggle("seen",seen.has(i)); });
+}
+$("steps").innerHTML = TACTICS.map((t,i)=>`<li><button data-i="${i}" aria-label="${i+1}, ${t[1]}" title="${t[1]}">${i+1}</button></li>`).join("");
+$("allTactics").innerHTML = TACTICS.map(t=>`<li><a href="https://attack.mitre.org/tactics/${t[0]}/"><b>${t[1]}</b></a>. ${t[2]}</li>`).join("");
+$("steps").onclick = ev => { const b = ev.target.closest("button"); if(b){ step = +b.dataset.i; showTactic(); } };
+$("tactic").onclick = ev => {
+  const b = ev.target.closest("[data-move]"); if(!b) return;
+  const move = b.dataset.move; step += +move; showTactic();
+  ($("tactic").querySelector(`[data-move="${move}"]:not(:disabled)`) || $("tactic").querySelector(".go,.act:not(:disabled)")).focus({preventScroll:true});
+};
+showTactic();
+
 const calls = new Map(); // exhibit index -> true (attack) or false (ordinary)
 const isAttack = i => !!EVENTS[i].tech;
 const isRight = i => calls.has(i) && calls.get(i)===isAttack(i);
@@ -220,7 +514,8 @@ $("choices").innerHTML = VERDICTS.map((v,i)=>`<button data-i="${i}" aria-pressed
 function showExhibit(){
   const e = EVENTS[current];
   $("exhibit").innerHTML = `<h3>${e.name}, ${e.t}</h3><p class="src">${e.src}</p>
-   <pre tabindex="0">${e.log.split("\n").map(l=>`<span>${l}</span>`).join("")}</pre>
+   <p style="margin-top:14px">${e.what}</p>
+   <pre>${e.log.split("\n").map(l=>`<span${l.startsWith(">>")?" data-key":""}>${esc(l.replace(/^>>/,""))}</span>`).join("")}</pre>
    <div class="calls"><button class="act" data-call="1">Part of the attack</button><button class="act" data-call="0">Ordinary activity</button></div>
    <div id="basis" aria-live="polite"></div>`;
   update();
@@ -236,14 +531,14 @@ function update(){
   });
   const done = calls.has(current), e = EVENTS[current];
   document.querySelectorAll("#exhibit .act").forEach(b=>b.setAttribute("aria-pressed",done && calls.get(current)===(b.dataset.call==="1")));
-  document.querySelectorAll("#exhibit pre span").forEach((l,i)=>l.classList.toggle("key",done && e.key.includes(i)));
+  document.querySelectorAll("#exhibit pre span").forEach(l=>l.classList.toggle("key",done && "key" in l.dataset));
   $("basis").className = "basis"+(isRight(current)?"":" no");
-  $("basis").innerHTML = done ? `<b>${isRight(current)?"Right":"Not quite"}. This is ${isAttack(current)?"part of the attack":"ordinary activity"}.</b><p>${e.read}</p>` : "";
+  $("basis").innerHTML = done ? `<b>${isRight(current)?"Right":"Not quite"}. This is ${isAttack(current)?"part of the attack":"ordinary activity"}.</b><p>Based on:</p><ul>${e.why.map(w=>`<li>${w}</li>`).join("")}</ul>${e.tech?`<p>ATT&amp;CK technique: ${techLink(e.tech)}</p>`:""}` : "";
   let n = 0;
   document.querySelectorAll("#map li").forEach(li=>{
     const i = +li.dataset.i, lit = isRight(i); n += lit;
     li.classList.toggle("on",lit);
-    li.innerHTML = lit ? `<b>${EVENTS[i].tech[0]}</b>${EVENTS[i].tech[1]}, exhibit ${i+1}` : "Not yet identified";
+    li.innerHTML = lit ? `<b>${EVENTS[i].tech[0]}</b><a href="https://attack.mitre.org/techniques/${EVENTS[i].tech[1].replace(".","/")}/" style="color:inherit">${EVENTS[i].tech[1]}</a>, exhibit ${i+1}` : "Not yet identified";
   });
   $("mapNote").textContent = `Each attack exhibit you identify reveals its MITRE ATT&CK technique. ${n} of ${attack.length} identified.`;
   if(choice!==null) showResult();
@@ -254,7 +549,8 @@ function showResult(){
   const score = EVENTS.filter((e,i)=>isRight(i)).length;
   $("result").innerHTML = `<h3 class="right">Right. The account was stolen.</h3><p>${v.text}</p>
    <h3>Answers and the evidence behind them</h3><p>You judged ${score} of ${EVENTS.length} exhibits correctly.</p>
-   <ul class="key-list">${EVENTS.map((e,i)=>`<li class="${e.tech?"tagged":""}"><span class="tent">${i+1}</span><div><b>${e.name}</b><em>${e.tech?"Attack, "+e.tech[1]:"Ordinary activity"}</em></div><p>${e.read}</p></li>`).join("")}</ul>
+   <ul class="key-list">${EVENTS.map((e,i)=>`<li class="${e.tech?"tagged":""}"><span class="tent">${i+1}</span><div><b>${e.name}</b><em>${e.tech?"Attack, "+e.tech[1]:"Ordinary activity"}</em></div><p>${e.why.join(" ")}</p></li>`).join("")}</ul>
+   <h3>What the firm should do now</h3><ul>${NEXT.map(c=>`<li><b>${c[0]}.</b> ${c[1]}</li>`).join("")}</ul>
    <h3>What I would recommend</h3><ul>${CONTROLS.map(c=>`<li><b>${c[0]}.</b> ${c[1]}</li>`).join("")}</ul>`;
 }
 $("exhibit").onclick = ev => {
