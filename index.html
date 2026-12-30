@@ -14,12 +14,13 @@
 <script>/* Old links to parts of the case, which used to live at this address */
 if(['#attack','#case','#verdict','#standards','#toolkit','#intro'].includes(location.hash))location.replace('midnight-login/'+location.hash)</script>
 <style>
-@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/plex-mono.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Gelasio;src:url(fonts/gelasio.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{color-scheme:light;--ink:#14191d;--paper:#fff;--grey:#dcdfe2;--soft:#4d565d;--tag:#ffc928}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;line-height:1.1;font-stretch:112%;text-wrap:balance}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 Georgia,Gelasio,"Times New Roman",serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
 h2{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:800;letter-spacing:-.02em}
 h3{font-size:1.25rem;font-weight:750;line-height:1.25}
 p,ul,ol{margin:0;padding:0}
@@ -40,7 +41,7 @@ section,.hero{position:relative;isolation:isolate}
 .panel .glow{z-index:0}.panel .glow i{background:radial-gradient(circle,#fffd 0,#fff3c480 35%,#fff3c400 70%)}
 .contact .glow i{background:radial-gradient(circle,#fffd 0,#fff3c480 35%,#fff3c400 70%)}
 .dark .glow i{background:radial-gradient(circle,#ffc92859 0,#ffc9282e 35%,#ffc92800 70%)}
-.data{--x:-999px;--y:0px;position:absolute;inset:0;z-index:-1;overflow:hidden;color:#554a22;font-weight:600;font-size:1.05rem;line-height:1.9;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.data{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;--x:-999px;--y:0px;position:absolute;inset:0;z-index:-1;overflow:hidden;color:#554a22;font-weight:600;font-size:1.05rem;line-height:1.9;letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .data::after{content:"";position:absolute;inset:0;background:radial-gradient(circle 210px at var(--x) var(--y),#14191d00 10%,#14191d)}
 .swirl{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
 /* sections slide and fade in */
@@ -56,17 +57,17 @@ section,.hero{position:relative;isolation:isolate}
 .panel{position:absolute;inset:0;z-index:-1;background:var(--tag);clip-path:polygon(calc(100% - var(--r) - var(--w)*.75) 0,100% 0,100% 100%,calc(100% - var(--r) - var(--w)*.915) 100%)}
 .hero .wrap{min-height:min(var(--h),calc(88px + var(--w)*1.05));display:grid;grid-template-rows:auto 1fr}
 .hero header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
-.mark{font-weight:850;font-stretch:125%;font-size:1.5rem;letter-spacing:-.04em;text-decoration:none}
+.mark{font-weight:850;font-size:1.5rem;letter-spacing:-.015em;text-decoration:none}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;font-weight:650}
 nav a{text-decoration:none;padding:9px 0}
 nav a:hover{text-decoration:underline}
 nav .btn{padding:9px 18px;border-radius:99px}
 .intro{align-self:center;width:46%;padding:16px 0 56px}
-.intro .hi{display:block;font-size:1.5rem;font-weight:700;letter-spacing:0;font-stretch:100%;line-height:1.5;min-height:1.5em;margin-bottom:12px}
-.big{display:block;height:1.92em;white-space:pre-line}.bits{display:block;font-size:.62em;line-height:1.02;font-variant-numeric:tabular-nums}
+.intro .hi{display:block;font-size:1.5rem;font-weight:700;letter-spacing:0;line-height:1.5;min-height:1.5em;margin-bottom:12px}
+.big{display:block;height:1.92em;white-space:pre-line}.bits,.hex{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-weight:700;letter-spacing:-.04em}.bits{display:block;font-size:.62em;line-height:1.02;font-variant-numeric:tabular-nums}
 #line2::after{content:"";display:inline-block;width:.09em;height:.78em;margin-left:.08em;background:var(--ink);vertical-align:-.06em}
 @media(prefers-reduced-motion:no-preference){#line2::after{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}}
-h1{font-size:clamp(3rem,6.3vw,5.3rem);font-weight:850;letter-spacing:-.035em;line-height:.95;margin:0 0 20px}
+h1{font-size:clamp(3rem,6.3vw,5.3rem);font-weight:850;letter-spacing:-.015em;line-height:.95;margin:0 0 20px}
 .intro .role{font-size:1.25rem;font-weight:600;color:#3a4349;max-width:24em;margin-bottom:34px}
 .panel img{position:absolute;z-index:1;top:92px;right:calc(var(--r) - 7px);width:calc(var(--w) + 7px);height:auto;display:block}
 main{overflow-x:clip}
@@ -197,7 +198,7 @@ Mwende</span></span></h1>
   const small = document.getElementById('line1'), big = document.getElementById('line2');
   const lines = [
     ['Hello, I am', 'Evelyne\nMwende', ''],
-    ['or you can call me', '45 76 65\nin hex', ''],
+    ['or you can call me', '45 76 65\nin hex', 'hex'],
     ['Hello, I am', 'Evelyne\nMwende', ''],
     ['or, in binary,', '01000101\n01110110\n01100101', 'bits'],
   ];
@@ -266,7 +267,7 @@ Mwende</span></span></h1>
       g.globalAlpha = Math.sin(Math.PI * t) * .9;
       for (const b of bits) {
         const a = b.a + t * 4.2 * (1.3 - b.r * .6), r = b.r * far * (.25 + t * 1.05);
-        g.font = `700 ${b.size}px Archivo, sans-serif`;
+        g.font = `700 ${b.size}px "IBM Plex Mono", monospace`;
         g.fillStyle = b.ink ? '#14191d' : '#ffc928'; g.strokeStyle = b.ink ? '#ffc928' : '#14191d'; g.lineWidth = 3; g.lineJoin = 'round';
         const x = innerWidth / 2 + Math.cos(a) * r, y = innerHeight / 2 + Math.sin(a) * r;
         g.strokeText(b.t, x, y); g.fillText(b.t, x, y);
