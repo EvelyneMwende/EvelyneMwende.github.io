@@ -42,7 +42,9 @@ section,.hero{position:relative;isolation:isolate}
 .dark .glow i{background:radial-gradient(circle,#ffc92859 0,#ffc9282e 35%,#ffc92800 70%)}
 .data{--x:-999px;--y:0px;position:absolute;inset:0;z-index:-1;overflow:hidden;color:#554a22;font-weight:600;font-size:1.05rem;line-height:1.9;letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .data::after{content:"";position:absolute;inset:0;background:radial-gradient(circle 210px at var(--x) var(--y),#14191d00 10%,#14191d)}
-.swirl{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
+.trail{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.trail svg{position:absolute;width:18px;height:22px;fill:#8b9298;opacity:0;animation:step 2.1s ease-out both}
+@keyframes step{0%{opacity:0}12%{opacity:.5}55%{opacity:.4}100%{opacity:0}}
 /* sections slide and fade in */
 .moves main h2,.moves .about p,.moves .does li,.moves .skills li,.moves .work>*,.moves .contact p,.moves .contact .pair{opacity:0;translate:0 46px}
 .moves .does li:nth-child(3n+1),.moves .work>:first-child{translate:-90px 0}.moves .does li:nth-child(3n),.moves .work>:last-child{translate:90px 0}
@@ -128,7 +130,7 @@ Mwende</span></span></h1>
   <div class="panel"><img src="evelyne.webp" alt="Evelyne Mwende, smiling, in a black polo neck" width="744" height="823"></div>
 </div>
 <main>
-<section id="about"><div class="wrap split about">
+<section id="about" class="dark"><div class="data" aria-hidden="true"></div><div class="wrap split about">
   <h2>About me</h2>
   <div><p>I am passionate about finding the truth hidden in digital evidence. I lead investigations from first alert to final report, turning scattered artefacts into findings that decision makers can act on.</p>
   <p>My work brings together forensics, data analytics and fraud risk assessment. I also build Python automation that makes evidence review faster, and I follow closely how AI is changing both attack and defence.</p></div>
@@ -153,8 +155,8 @@ Mwende</span></span></h1>
 
   // The torch is a small picture that follows the mouse, with one spot of light behind the
   // content of the section it is in. No browser cursor images and no blending are used.
-  const data = document.querySelector('.data'), dark = data.parentElement;
-  data.textContent = Array.from({ length: 900 }, () => pick('0123456789ABCDEF') + pick('0123456789ABCDEF')).join(' ');
+  const codes = [...document.querySelectorAll('.data')];
+  for (const c of codes) c.textContent = Array.from({ length: 900 }, () => pick('0123456789ABCDEF') + pick('0123456789ABCDEF')).join(' ');
   const torch = document.querySelector('.torch'), root = document.documentElement;
   const lamps = [...document.querySelectorAll('.hero, .panel, main section')].map(home => {
     const box = document.createElement('div'), spot = document.createElement('i');
@@ -172,7 +174,8 @@ Mwende</span></span></h1>
       const r = home.getBoundingClientRect(), here = y >= r.top && y < r.bottom;
       spot.style.display = here ? 'block' : 'none';
       if (here) { spot.style.left = x - r.left - 190 + 'px'; spot.style.top = y - r.top - 190 + 'px'; }
-      if (here && home === dark) { data.style.setProperty('--x', x - r.left + 'px'); data.style.setProperty('--y', y - r.top + 'px'); }
+      const code = codes.find(c => c.parentElement === home);
+      if (code) { code.style.setProperty('--x', here ? x - r.left + 'px' : '-999px'); code.style.setProperty('--y', y - r.top + 'px'); }
     }
   }
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(light); } };
@@ -187,7 +190,7 @@ Mwende</span></span></h1>
   const dim = () => {
     lit = false; torch.style.display = 'none'; root.classList.remove('torching');
     for (const { spot } of lamps) spot.style.display = 'none';
-    data.style.setProperty('--x', '-999px');
+    for (const c of codes) c.style.setProperty('--x', '-999px');
   };
   root.addEventListener('pointerleave', dim);
   addEventListener('pointerup', e => { if (e.pointerType === 'touch') setTimeout(dim, 500); });
@@ -241,38 +244,44 @@ Mwende</span></span></h1>
     document.querySelectorAll('main section').forEach(s => watch.observe(s));
     new IntersectionObserver(list => onScreen = list.at(-1).isIntersecting).observe(document.querySelector('.hero'));
 
-    // Choosing a section from the menu sends a swirl of data across the screen.
+    // Choosing a section from the menu leaves faint footprints that walk to its heading.
     for (const link of document.querySelectorAll('nav a')) link.addEventListener('click', () => {
       const s = document.querySelector(link.hash);
       s.classList.remove('in');
-      setTimeout(show, 650, s);
-      swirl();
+      setTimeout(show, 500, s);
+      walk(link, s);
     });
   }
-  let sky;
-  function swirl() {
-    sky?.remove();
-    const c = sky = document.createElement('canvas'), g = c.getContext('2d'), k = Math.min(devicePixelRatio, 2);
-    c.className = 'swirl'; c.width = innerWidth * k; c.height = innerHeight * k; document.body.append(c); g.scale(k, k);
-    const far = Math.hypot(innerWidth, innerHeight) / 2;
-    const bits = Array.from({ length: innerWidth < 700 ? 90 : 170 }, () => ({
-      a: Math.random() * 6.28, r: .1 + Math.random() * .95, t: pick('01') + pick('01') + (Math.random() < .5 ? pick('ABCDEF') : ''),
-      size: 13 + Math.random() * 20, ink: Math.random() < .5 }));
-    const start = performance.now();
-    (function step(now) {
-      const t = Math.max(0, (now - start) / 1250);
-      if (t >= 1 || c !== sky) { c.remove(); return; }
-      g.clearRect(0, 0, innerWidth, innerHeight);
-      g.globalAlpha = Math.sin(Math.PI * t) * .9;
-      for (const b of bits) {
-        const a = b.a + t * 4.2 * (1.3 - b.r * .6), r = b.r * far * (.25 + t * 1.05);
-        g.font = `700 ${b.size}px Archivo, sans-serif`;
-        g.fillStyle = b.ink ? '#14191d' : '#ffc928'; g.strokeStyle = b.ink ? '#ffc928' : '#14191d'; g.lineWidth = 3; g.lineJoin = 'round';
-        const x = innerWidth / 2 + Math.cos(a) * r, y = innerHeight / 2 + Math.sin(a) * r;
-        g.strokeText(b.t, x, y); g.fillText(b.t, x, y);
-      }
-      requestAnimationFrame(step);
-    })(start);
+  let trail;
+  function walk(link, section) {
+    trail?.remove();
+    const mine = trail = document.createElement('div');
+    mine.className = 'trail'; mine.setAttribute('aria-hidden', 'true');
+    // Where the heading will be once the page has finished scrolling.
+    const h = section.querySelector('h2'), range = document.createRange(); range.selectNodeContents(h);
+    const from = link.getBoundingClientRect(), to = range.getBoundingClientRect(), lift = parseFloat(getComputedStyle(h).translate.split(' ')[1]) || 0;
+    const room = document.documentElement.scrollHeight - innerHeight;
+    const travel = Math.min(section.getBoundingClientRect().top + scrollY, room) - scrollY;
+    const A = [from.left + from.width / 2, from.bottom + 14], D = [Math.min(to.right + 46, innerWidth - 24), to.top + to.height / 2 - travel - lift];
+    const low = Math.min(innerHeight * .8, Math.max(A[1], D[1]) + innerHeight * .42);
+    const B = [A[0] + innerWidth * .06, low], C = [D[0] + innerWidth * .3, low];
+    const at = t => [0, 1].map(k => (1 - t) ** 3 * A[k] + 3 * (1 - t) ** 2 * t * B[k] + 3 * (1 - t) * t * t * C[k] + t ** 3 * D[k]);
+    // Even strides along the curve.
+    const dots = Array.from({ length: 121 }, (_, i) => at(i / 120)), stride = innerWidth < 700 ? 34 : 46;
+    let gone = 0, next = 0, n = 0, html = '';
+    for (let i = 1; i < dots.length; i++) {
+      const dx = dots[i][0] - dots[i - 1][0], dy = dots[i][1] - dots[i - 1][1], len = Math.hypot(dx, dy) || 1;
+      gone += len;
+      if (gone < next) continue;
+      next += stride;
+      const side = n % 2 ? 1 : -1, x = dots[i][0] - dy / len * 9 * side, y = dots[i][1] + dx / len * 9 * side;
+      const turn = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+      html += `<svg viewBox="0 0 24 30" style="left:${x - 9}px;top:${y - 11}px;rotate:${turn}deg;scale:${side} 1;animation-delay:${n * 75}ms"><path d="M12.500 1.500c3.600.2 5.600 3.800 5.300 8.300-.2 3.500-1.500 7.200-5 7.200s-5.100-2.600-5.600-6C6.500 6 8.300 1.300 12.500 1.500z M9 20c2.300.7 4.800.7 7 0 .7 4.500-.9 8-3.600 8S8.500 24.500 9 20z"/></svg>`;
+      n++;
+    }
+    mine.innerHTML = html;
+    document.body.append(mine);
+    setTimeout(() => mine.remove(), n * 75 + 2300);
   }
 
   // Project pictures lean towards the cursor.
