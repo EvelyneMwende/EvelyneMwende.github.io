@@ -5,315 +5,282 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Midnight Login | Evelyne Mwende</title>
 <link rel="icon" href="../favicon.svg">
-<meta name="description" content="Evelyne Mwende, digital forensics and incident response in Kenya. Learn how a cyber attack unfolds, then investigate a fictional breach using realistic logs.">
+<meta name="description" content="An interactive digital forensics case study by Evelyne Mwende. Examine 12 exhibits from a fictional payroll breach, rebuild the timeline and read the finished report.">
 <link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:title" content="The Midnight Login">
-<meta property="og:description" content="Learn how a cyber attack unfolds, then investigate a fictional breach yourself.">
+<meta property="og:description" content="An interactive digital forensics case study. A payroll breach, 12 exhibits, one investigation.">
 <meta property="og:image" content="https://evelynemwende.github.io/midnight-login/preview.png">
 <meta property="og:url" content="https://evelynemwende.github.io/midnight-login/">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"IBM Plex Mono";src:url(../fonts/plex-mono.woff2) format("woff2");font-weight:400;font-display:swap}
-:root{
-  color-scheme:dark;
-  --ground:#1a2832; --panel:#243541; --line:#3f5462; --text:#eaf0f3; --soft:#b3c3cd;
-  --tag:#ffc928; --ink:#17222a; --log:#121d25; --good:#8fd6b4; --miss:#ffab91;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--ground);color:var(--text);font:400 17px/1.6 Archivo,system-ui,sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-a{color:var(--tag);text-underline-offset:3px}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--tag);outline-offset:3px}
-h1,h2,h3{line-height:1.1;margin:0;font-stretch:112%;text-wrap:balance}
-h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:750}
-h3{font-size:1.3rem;font-weight:700}
-p{margin:0;max-width:62ch}
-header{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding:22px 0}
-header strong{font-weight:700}
-nav{display:flex;flex-wrap:wrap;gap:4px 20px}
-.top{position:relative;overflow:hidden;isolation:isolate}
-.top{background:#0f1b24}
-.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero{padding:clamp(28px,6vw,72px) 0 clamp(60px,9vw,120px);min-height:min(620px,78vh)}
-.lead{max-width:640px}
-h1{font-size:clamp(2.7rem,8vw,5.6rem);font-weight:800;letter-spacing:-.03em;line-height:.95}
-.plan{margin:20px 0 0;padding-left:1.3em;max-width:34em;font-size:1.06rem}.plan li{margin:8px 0;padding-left:4px}.plan li::marker{color:var(--tag);font-weight:700}
-.hero p{font-size:1.14rem;margin-top:22px;max-width:34em}
-section{padding:52px 0;border-top:1px solid var(--line)}
-#attack{border-top:0}
-section>p{color:var(--soft);margin-top:12px}
-.desk{display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px;margin-top:32px;align-items:start}
-.rail{list-style:none;margin:0;padding:0}
-.rail button{width:100%;display:grid;grid-template-columns:36px 50px 1fr auto;gap:10px;align-items:center;text-align:left;
-  background:none;border:0;border-radius:4px;padding:10px 12px;min-height:52px;line-height:1.3}
-.rail button:hover{background:#21313c}
-.rail button[aria-current=true]{background:var(--panel)}
-.time{font-variant-numeric:tabular-nums;color:var(--soft)}
-/* numbered markers, like the tents placed beside evidence at a scene */
-.tent{width:34px;height:32px;display:grid;place-items:end center;padding-bottom:3px;font-weight:800;font-size:.95rem;line-height:1;
-  clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);background:var(--line);color:var(--text)}
-.tagged .tent{background:var(--tag);color:var(--ink)}
-.exhibit{background:var(--panel);border-radius:4px;padding:28px;min-height:430px;scroll-margin-top:16px}
-.exhibit .src{color:var(--soft);margin-top:6px}
-pre{background:var(--log);border-radius:4px;padding:16px 18px;margin:18px 0;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13.5px/1.7 "IBM Plex Mono",ui-monospace,monospace;color:#d6e2e8}
-.calls{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-pre span{display:block;min-height:1.7em;padding:0 8px;margin:0 -8px;border-left:3px solid transparent}
-pre .key{background:#4a431f;border-color:var(--tag);color:#fff}
-.mark{font-size:.9rem;font-weight:700;color:var(--good)}
-.mark.no{color:var(--miss)}
-.basis{margin-top:22px}
-.basis b{display:block;font-size:1.12rem;color:var(--good);margin-bottom:4px}
-.basis.no b{color:var(--miss)}
-.key-list{list-style:none;padding:0!important;max-width:none!important;border-top:1px solid var(--line)}
-.key-list li{display:grid;grid-template-columns:36px 230px 1fr;gap:4px 16px;padding:14px 0;margin:0!important;border-bottom:1px solid var(--line)}
-.key-list em{display:block;font-style:normal;color:var(--soft)}
-.act{border:2px solid var(--tag);background:none;color:var(--tag);font-weight:700;padding:11px 20px;border-radius:4px}
-.act:hover,.act[aria-pressed=true]{background:var(--tag);color:var(--ink)}
-.map{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px}
-.map li{border:1px dashed var(--line);border-radius:4px;padding:16px;min-height:112px;color:var(--soft)}
-.map li.on{border:1px solid var(--tag);background:var(--tag);color:var(--ink)}
-.map b{display:block;line-height:1.25;margin-bottom:6px}
-.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
-.choices button{background:var(--panel);border:2px solid transparent;border-radius:4px;padding:20px;text-align:left;display:flex;flex-direction:column;justify-content:flex-start}
-.choices button:hover{border-color:var(--line)}
-.choices button[aria-pressed=true]{border-color:var(--tag)}
-.choices b{display:block;font-size:1.12rem;margin-bottom:4px}
-.choices span{color:var(--soft)}
-#result{margin-top:28px}
-#result h3{margin:32px 0 8px}
-#result .right{color:var(--good)}
-#result ul{padding-left:20px;margin:8px 0;max-width:66ch}
-#result li{margin:8px 0}
-.about{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px 64px;align-items:center}
-.about p{margin-top:16px}
-.about .role{font-size:1.2rem;font-weight:600;color:var(--tag);margin:16px 0 26px}
-.about .links{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:28px}
-.about dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:20px 32px;border-top:1px solid var(--line);padding-top:26px}
-.about dd{margin-bottom:0}
-dl{margin:0}dt{font-weight:700}dd{margin:2px 0 18px;color:var(--soft)}
-.lead a.go{display:inline-block;margin:24px 20px 0 0}
-.go.main{background:var(--tag);color:var(--ink);font-weight:700;padding:12px 22px;border-radius:4px;text-decoration:none}
-.steps{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 14px;padding:0;list-style:none}
-.steps{display:grid!important;grid-template-columns:repeat(15,minmax(0,1fr))}
-.steps button{width:100%;height:62px;border:0;border-radius:4px;background:var(--panel);font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums;display:grid;place-items:center;align-content:center;gap:4px;padding:0}
-.steps .ic{width:22px;height:22px}
-.steps button:hover{background:var(--line)}
-.steps .seen{background:var(--line)}
-.steps button[aria-current=true]{background:var(--tag);color:var(--ink)}
-.card{background:var(--panel);border-radius:4px;padding:28px}
-.card h3{font-size:1.6rem}
-.card .src{color:var(--soft);margin-top:6px}
-.tac{display:grid;grid-template-columns:1fr 1fr;gap:22px 40px;margin-top:22px}
-.tac h4,.facts dt{margin:0 0 4px;font-size:1rem;font-weight:700}
-.incase{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
-.move{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.act:disabled{opacity:.4;cursor:default;background:none;color:var(--tag)}
-details{margin-top:20px}summary{cursor:pointer;color:var(--tag);font-weight:600;padding:6px 0}
-.all{padding-left:24px;max-width:75ch}.all li{margin:10px 0}
-.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 40px;margin-top:28px}
-.basis ul{padding-left:20px;margin:8px 0 12px;max-width:66ch}.basis li{margin:6px 0}
-.refs h3{margin:34px 0 4px}
-.refs ul,.tools{list-style:none;margin:0;padding:0}
-.refs li,.tools li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:4px 32px;padding:14px 0;border-bottom:1px solid var(--line)}
-.refs li span,.tools li span{color:var(--soft)}
-.tools{margin-top:24px;border-top:1px solid var(--line)}
-code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+/* Green is for actions, amber for suspicion, red only for what is tied to the intruder. */
+:root{color-scheme:dark;--ground:#0e1a26;--deep:#0a141e;--panel:#152636;--raise:#1d3245;--line:#2c4458;--text:#e9f0f4;--soft:#a9bccb;
+ --green:#8ccfae;--amber:#f0b54a;--red:#f08a78;--ink:#0d1a24;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--ground);color:var(--text);font:400 17px/1.65 Archivo,system-ui,sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+a{color:var(--green);text-underline-offset:3px}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+h1,h2,h3,h4{line-height:1.15;margin:0;text-wrap:balance}h1,h2,h3{font-stretch:110%}
+h2{font-size:clamp(1.8rem,3.8vw,2.7rem);font-weight:760;letter-spacing:-.015em}h3{font-size:1.32rem;font-weight:700}h4{font-size:1rem;font-weight:700}
+p{margin:0;max-width:66ch}small{font-size:.82rem}.soft{color:var(--soft)}.good{color:var(--green)}.miss{color:var(--red)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mono,time{font-family:var(--mono);font-size:.9em}
 .ic{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.28em}
-.tachead{display:grid;grid-template-columns:104px 1fr;gap:22px;align-items:center}
-.plate{width:104px;height:104px;border-radius:4px;background:var(--tag);color:var(--ink);display:grid;place-items:center}
-.plate .ic{width:58px;height:58px;stroke-width:1.5}
-.facts>div{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto 1fr;gap:0 12px}.facts .ic{width:26px;height:26px;color:var(--tag);grid-row:span 2;margin-top:2px}
-.scene{display:block;width:100%;margin-top:18px;border-radius:4px;background:#31505f}
-.rail button{grid-template-columns:36px 22px 46px 1fr auto}.rail .ic{width:20px;height:20px;color:var(--soft)}
-.net{margin-top:28px;background:var(--panel);border-radius:4px;overflow-x:auto}
-.net svg{display:block;width:100%;min-width:760px}
-.map li b{display:flex;gap:8px;align-items:flex-start}
-.choices .ic{width:34px;height:34px;color:var(--tag);margin-bottom:12px;stroke-width:1.6}
-.refs h3{display:flex;gap:12px;align-items:center}.refs h3 .ic{width:28px;height:28px;color:var(--tag)}
-.tools li{grid-template-columns:44px minmax(0,1fr) minmax(0,1.25fr)!important;align-items:center;gap:4px 18px}
-.tools .ic{width:44px;height:44px;padding:9px;border-radius:4px;background:var(--panel);color:var(--tag)}
-.me{display:block;width:100%;height:auto;border-radius:4px}
-footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--soft);font-size:.95rem}
-@media(min-width:981px){.top::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#12212bc7 0,#12212bc7 calc(50% + 60px),#12212b00 calc(50% + 240px))}}
-@media(min-width:600px) and (max-width:820px){.about{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important;align-items:start!important}.me{order:0!important}}
-@media(max-width:980px){.hero{padding-bottom:350px;min-height:0}.sky{top:auto;height:380px}}
-@media(max-width:820px){
-  .steps{grid-template-columns:repeat(5,minmax(0,1fr))!important}
-  .desk,.about,.choices{grid-template-columns:minmax(0,1fr)}
-  .about{gap:32px}.about dl{grid-template-columns:repeat(2,minmax(0,1fr))}.me{order:-1;max-width:300px}
-  .hero{padding:44px 0 350px;min-height:0}
-  .sky{top:auto;height:380px}.exhibit{padding:20px;min-height:0}
-  .map li{min-height:0;padding:12px 16px}
-  .key-list li{grid-template-columns:36px 1fr}.key-list p{grid-column:2}
-  pre{font-size:12.5px;padding:12px 14px}
-  .facts,.tac,.refs li{grid-template-columns:minmax(0,1fr)!important}
-  .tools li{grid-template-columns:44px minmax(0,1fr)!important}.tools li span{grid-column:2}
-  .steps{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .tachead{grid-template-columns:72px 1fr!important}.tachead .plate{width:72px;height:72px}.tachead .plate .ic{width:38px;height:38px}
-  .scene{margin-inline:-20px;width:calc(100% + 40px)}
-}
-@media(prefers-reduced-motion:no-preference){.tent,.map li{transition:background-color .25s,color .25s}}
+section{padding:clamp(64px,9vw,112px) 0}section.alt{background:var(--deep)}
+.intro{color:var(--soft);margin-top:16px;font-size:1.06rem}
+.go.main{display:inline-block;background:var(--green);color:var(--ink);font-weight:700;padding:13px 24px;border-radius:6px;text-decoration:none;border:0}.go.main:hover{background:#a5dcc0}
+.act{border:1.5px solid var(--green);background:none;color:var(--green);font-weight:650;padding:10px 18px;border-radius:6px}.act:hover,.act[aria-pressed=true]{background:var(--green);color:var(--ink)}.act:disabled{opacity:.35;background:none;color:var(--green);cursor:default}
+.textbtn{background:none;border:0;padding:6px 0;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+/* menu */
+.bar{position:sticky;top:0;z-index:20;background:#0a141ef2;border-bottom:1px solid var(--line)}
+.bar nav{display:flex;gap:4px 26px;overflow-x:auto;scrollbar-width:none;padding:0 28px;max-width:1160px;margin:0 auto}.bar nav::-webkit-scrollbar{display:none}
+.bar a{color:var(--soft);text-decoration:none;white-space:nowrap;padding:15px 0 13px;border-bottom:2px solid transparent;font-size:.98rem}.bar a:hover{color:var(--text)}.bar a[data-on]{color:var(--text);border-color:var(--green)}
+/* opening */
+.top{position:relative;overflow:hidden;isolation:isolate;background:#0a141e}
+.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.top::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0a141eeb 0,#0a141ed9 46%,#0a141e00 78%)}
+.hero{min-height:min(760px,calc(100vh - 54px));display:flex;flex-direction:column;justify-content:center;padding:72px 0 64px}
+.hero>*{max-width:640px}.hero h1{max-width:780px}
+h1{font-size:clamp(3rem,8.2vw,6rem);font-weight:800;letter-spacing:-.035em;line-height:.93}
+.hero .what{font-size:1.16rem;margin-top:22px;color:var(--soft)}
+.hero .story{font-size:1.26rem;line-height:1.55;margin-top:26px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 44px;margin:34px 0 0}.stats div{display:flex;flex-direction:column-reverse}.stats dt{color:var(--soft);font-size:.96rem}.stats dd{margin:0;font-size:2.3rem;font-weight:780;line-height:1.1;font-variant-numeric:tabular-nums}
+.cta{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:36px}.fine{margin-top:26px;color:var(--soft)}
+/* briefing */
+.brief{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 72px;margin-top:44px}
+.file{background:var(--panel);border-radius:10px;padding:30px 32px;border-top:4px solid var(--amber)}
+.file h3{margin-bottom:6px}.file dl{margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}
+.file dt,.xfacts dt{color:var(--soft);font-size:.9rem}.file dd,.xfacts dd{margin:2px 0 0;overflow-wrap:anywhere}.file .wide{grid-column:1/-1}
+.obj{list-style:none;margin:18px 0 0;padding:0}.obj li{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}.obj .ic{width:24px;height:24px;margin-top:2px;color:var(--soft)}.obj .met .ic{color:var(--green)}
+/* lifecycle */
+.steps{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px;margin:36px 0 14px;padding:0;list-style:none}
+.steps button{width:100%;height:56px;border:0;border-radius:6px;background:var(--panel);display:grid;place-items:center;padding:0;color:var(--soft)}.steps .ic{width:24px;height:24px}
+.steps button:hover{background:var(--raise);color:var(--text)}.steps button[aria-current=true]{background:var(--green);color:var(--ink)}
+.card{background:var(--panel);border-radius:10px;padding:32px}.card h3{font-size:1.7rem}.src{color:var(--soft);margin-top:6px}
+.tachead{display:grid;grid-template-columns:76px 1fr;gap:22px;align-items:center}.plate{width:76px;height:76px;border-radius:8px;background:var(--raise);color:var(--green);display:grid;place-items:center}.plate .ic{width:42px;height:42px;stroke-width:1.5}
+.tac{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;margin-top:28px}.tac h4,.incase h4{margin-bottom:4px}
+.incase{border-top:1px solid var(--line);margin-top:26px;padding-top:20px;min-height:92px}.move{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+details>summary{cursor:pointer}.plainlist{margin-top:20px}.plainlist summary{color:var(--green);padding:6px 0}.all{padding-left:24px;max-width:75ch}.all li{margin:10px 0}
+/* exhibit markers, like the tents placed beside evidence at a scene */
+.tent{width:36px;height:34px;display:grid;place-items:end center;padding:0 0 4px;font-weight:800;font-size:.95rem;line-height:1;border:0;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);background:var(--line);color:var(--text)}
+.tent.amber{background:var(--amber);color:var(--ink)}.tent.grey{background:#7f97a8;color:var(--ink)}.tent.miss{background:var(--red);color:var(--ink)}
+.ref{min-width:26px;height:24px;border:0;border-radius:4px;background:var(--raise);color:var(--text);font-size:.84rem;font-weight:650;padding:0 6px;vertical-align:1px}.ref:hover{background:var(--green);color:var(--ink)}
+.refsx{display:inline-flex;gap:5px;margin:0 4px;flex-wrap:wrap}
+.track{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:34px;padding:16px 0;border-block:1px solid var(--line)}.track .rail{flex:1 1 180px;height:8px;border-radius:4px;background:var(--panel);overflow:hidden}.track .rail i{display:block;height:100%;width:0;background:var(--green);border-radius:4px}
+.board{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.ecard{position:relative;background:var(--panel);border-radius:10px;padding:22px 24px 24px;border:1px solid transparent}.ecard:hover{border-color:var(--green)}.ecard h4{font-size:1.24rem;margin-top:16px}
+.ecard h4 button{background:none;border:0;padding:0;font-weight:700;text-align:left}.ecard h4 button::after{content:"";position:absolute;inset:0}.ecard h4 button:focus-visible{outline:0}.ecard:has(button:focus-visible){outline:3px solid var(--green);outline-offset:3px}
+.etop{display:flex;justify-content:space-between;align-items:center}.chip{font-size:.88rem;color:var(--soft)}.chip.amber{color:var(--amber)}.chip.miss{color:var(--red)}
+.meta{color:var(--soft);display:flex;gap:9px;align-items:center;margin-top:8px}.ecard .mono{color:var(--soft);margin-top:2px}.ecard .q{margin-top:14px}
+.xbar{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;margin-top:26px}.jump{display:flex;flex-wrap:wrap;gap:5px;list-style:none;margin:0;padding:0}.jump .tent{width:38px;height:36px;padding-bottom:5px}.jump .tent[aria-current=true]{background:var(--green);color:var(--ink)}
+.jump .tent:focus-visible{clip-path:none}
+.xgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:24px;margin-top:18px;align-items:start}.xgrid>div{background:var(--panel);border-radius:10px;padding:30px 32px}.xgrid h3{font-size:1.7rem}.xgrid h3:focus{outline:0}
+.xfacts{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin:20px 0 22px;padding:16px 0;border-block:1px solid var(--line)}
+.scene{display:block;width:100%;margin-top:20px;border-radius:8px;background:#29485a}
+pre{background:var(--deep);border-radius:8px;padding:16px 18px;margin:16px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13.5px/1.7 var(--mono);color:#cfdde6}section.alt pre{background:var(--ground)}
+pre span{display:block;min-height:1.7em;padding:0 8px;margin:0 -8px;border-left:3px solid transparent}pre .key{background:#3b3420;border-color:var(--amber);color:#fff}
+.decide{background:var(--raise);border-radius:10px;padding:28px;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}.decide>h4{color:var(--soft);font-weight:600}.decide>h4+p{font-size:1.14rem;line-height:1.45;margin-top:4px}
+fieldset{border:0;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}fieldset.three{grid-template-columns:repeat(3,1fr)}legend{padding:0 0 8px;font-weight:650}
+fieldset label{position:relative}fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}fieldset span{display:grid;place-items:center;text-align:center;min-height:50px;padding:6px 8px;border:1.5px solid #47647b;border-radius:6px;line-height:1.25}
+fieldset label:hover span{border-color:var(--text)}fieldset input:checked+span{border-color:var(--green);background:#23453f;font-weight:650}fieldset input:focus-visible+span{outline:3px solid var(--green);outline-offset:2px}
+.decide .go.main{width:100%;margin-top:20px}.hint:empty{display:none}.hint{margin-top:12px;color:var(--amber)}#basis h4{margin-top:22px}#basis h4+p,#basis ul{margin-top:4px}#basis ul{padding-left:20px}#basis li{margin:6px 0}#basis>h4:first-child{font-size:1.1rem;border-top:1px solid #47647b;padding-top:20px}#basis .go.main{width:auto;margin:0}
+/* timeline */
+.tools2{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:34px}.seg{display:inline-flex;border:1.5px solid var(--green);border-radius:6px;overflow:hidden}.seg button{background:none;border:0;padding:10px 18px;color:var(--green);font-weight:650}.seg button[aria-pressed=true]{background:var(--green);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 26px;margin:22px 0 0;padding:0;list-style:none;color:var(--soft)}.legend i,.mo i{display:inline-block;width:13px;height:13px;border-radius:50%;background:#7f97a8}.legend i{margin-right:9px}i.amber,.mo.amber i{background:var(--amber)}i.red,.mo.red i{background:var(--red)}
+.tl{list-style:none;margin:28px 0 0;padding:0;max-width:820px}.mo{display:grid;grid-template-columns:92px 13px 1fr;gap:20px;position:relative;padding:0 0 22px}.mo time{color:var(--text);padding-top:2px}.mo i{margin-top:8px;z-index:1}
+.mo::before,.gap::before{content:"";position:absolute;left:118px;top:14px;bottom:-14px;width:1px;background:var(--line)}.gap{position:relative;padding:0 0 22px 145px;color:var(--soft);font-size:.95rem}.gap::before{top:0;bottom:-14px}
+.mo:last-child::before,.mo:has(+.day)::before{display:none}.day{font-weight:700;font-size:1.16rem;padding:14px 0 18px}.day:not(:first-child){border-top:1px dashed var(--line);margin-top:4px}.day span{font-weight:400;color:var(--soft);font-size:.95rem;margin-left:14px}
+.sub{margin-top:84px}.sub>p{margin-top:12px;color:var(--soft)}
+.pivot{display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px;margin-top:28px;align-items:start}.ents{display:grid;gap:6px}.ents button{display:flex;gap:14px;align-items:center;text-align:left;background:var(--ground);border:1.5px solid transparent;border-radius:6px;padding:9px 14px;line-height:1.3;overflow-wrap:anywhere}.ents .ic{width:24px;height:24px;color:var(--soft)}.ents small{display:block;color:var(--soft)}
+.ents button:hover{border-color:var(--line)}.ents button[aria-pressed=true]{border-color:var(--green);background:var(--panel)}.found{background:var(--panel);border-radius:10px;padding:28px 30px;min-height:420px}.found h4{font-size:1.24rem;margin-bottom:8px;overflow-wrap:anywhere}.found ul{list-style:none;margin:20px 0 0;padding:0}.found li{padding:14px 0;border-top:1px solid var(--line)}.found pre{margin-top:8px;padding:10px 14px}.found em{color:var(--soft)}mark{background:#5a4a1c;color:#fff;border-radius:2px;padding:1px 2px}
+.net{margin-top:28px;background:var(--panel);border-radius:10px;overflow-x:auto}.net svg{display:block;width:100%;min-width:760px}
+/* findings */
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}.choices button{background:var(--panel);border:2px solid transparent;border-radius:10px;padding:26px;text-align:left;display:flex;flex-direction:column;justify-content:flex-start}.choices button:hover{border-color:var(--line)}.choices button[aria-pressed=true]{border-color:var(--green)}.choices b{font-size:1.18rem;margin-bottom:4px}.choices span{color:var(--soft)}.choices .ic{width:36px;height:36px;color:var(--green);margin-bottom:14px;stroke-width:1.6}
+#result h3{margin:32px 0 8px}
+.report{margin-top:44px;background:#eef3f5;color:#17242e;border-radius:6px;padding:clamp(26px,5vw,60px);scroll-margin-top:76px}.report a{color:#1d5f4a}.report .soft{color:#4b606f}.report h3{font-size:1.7rem}.report h4{font-size:1.18rem;margin:36px 0 8px}.report ul{padding-left:20px;margin:8px 0;max-width:74ch}.report li{margin:9px 0}.report p{max-width:74ch}
+.report .ref{background:#d3dfe5;color:#17242e}.report .ref:hover{background:#1d5f4a;color:#fff}.report .act{border-color:#1d5f4a;color:#1d5f4a}.report .act:hover{background:#1d5f4a;color:#fff}.report :focus-visible{outline-color:#1d5f4a}
+.rephead{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;border-bottom:2px solid #17242e;padding-bottom:22px}.repbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:start}
+.level{border-left:5px solid #7f97a8;padding:4px 0 4px 20px;margin:18px 0}.level.confirmed{border-color:#1d7a5a}.level.likely{border-color:#c98a16}.level .soft{margin-left:8px}
+.reptl{list-style:none;margin:10px 0;padding:0}.reptl li{display:grid;grid-template-columns:92px 1fr;gap:16px;margin:0;padding:7px 0;border-bottom:1px solid #d3dfe5}
+.reptl .rday{display:block;font-weight:700;padding-top:16px}
+.report h5{font-size:1rem;margin:18px 0 0}
+.yours{overflow-x:auto}.yours table{border-collapse:collapse;margin-top:14px;width:100%;min-width:520px}.yours td,.yours th{text-align:left;padding:7px 14px 7px 0;border-bottom:1px solid #d3dfe5}
+.resp{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 48px;margin-top:40px}.resp ul{padding-left:18px;margin:16px 0 0}.resp li{margin:12px 0}
+.method{list-style:none;counter-reset:m;margin:40px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:34px 64px}.method li{counter-increment:m;display:grid;grid-template-columns:44px 1fr;column-gap:8px}.method li::before{content:counter(m);font-weight:780;font-size:1.6rem;line-height:1.1;color:var(--green);grid-row:1/span 3}.method li>*{grid-column:2}.method p{margin-top:6px}
+/* toolkit */
+.toolset{margin-top:38px;border-top:1px solid var(--line)}.tool{border-bottom:1px solid var(--line)}.tool summary{list-style:none;display:grid;grid-template-columns:52px 1fr 24px;gap:20px;align-items:center;padding:20px 0}.tool summary::-webkit-details-marker{display:none}.tool summary>.ic{width:52px;height:52px;padding:11px;border-radius:8px;background:var(--panel);color:var(--green)}.tool summary b{display:block;font-size:1.22rem}.tool summary span span{color:var(--soft)}
+.tool summary::after{content:"";width:11px;height:11px;border:solid var(--green);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-top:-6px}.tool[open] summary::after{transform:rotate(225deg);margin-top:6px}
+.toolbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px 48px;padding:6px 0 40px 72px}.toolbody h4{margin:20px 0 4px}.toolbody>div>h4:first-child{margin-top:0}.toolbody a{display:inline-block;margin-top:12px}.io{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:none}.io span{background:var(--panel);border-radius:6px;padding:10px 14px;line-height:1.4}.io small{display:block;color:var(--soft)}
+.cmd{color:var(--green)}.demo{background:var(--panel);border-radius:8px;padding:20px 22px;margin-top:22px}.demo h4{margin:0 0 4px}.demo textarea,.demo input{width:100%;margin-top:12px;background:var(--deep);color:var(--text);border:1.5px solid #47647b;border-radius:6px;padding:10px 12px;font:400 13.5px/1.6 var(--mono)}.demo .act{margin-top:12px}.demo pre{min-height:3.4em}
+code{font-family:var(--mono);font-size:.92em}
+/* references */
+.refgrid h3{display:flex;gap:12px;align-items:center;margin:52px 0 6px}.refgrid h3 .ic{width:28px;height:28px;color:var(--green)}.refgrid ul{list-style:none;margin:0;padding:0}.refgrid li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 40px;padding:18px 0;border-bottom:1px solid var(--line)}.refgrid li p+p{margin-top:8px}
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px 72px;align-items:center}.about p{margin-top:16px}.about .first{font-size:1.24rem;line-height:1.5;margin-top:22px}.about .links{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:30px}.me{display:block;width:100%;height:auto;border-radius:10px}
+footer{border-top:1px solid var(--line);padding:28px 0 56px;color:var(--soft)}
+@media(max-width:980px){.xgrid{grid-template-columns:minmax(0,1fr)}.decide{position:static;max-height:none}.toolbody{grid-template-columns:minmax(0,1fr);padding-left:0}.resp{grid-template-columns:minmax(0,1fr)}.resp p{max-width:none}}
+@media(max-width:820px){.wrap,.bar nav{padding-inline:20px}.brief,.tac,.choices,.pivot,.method,.about,.refgrid li{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .hero{padding:52px 0 250px;min-height:0}.sky{top:auto;height:330px}.top::after{background:linear-gradient(180deg,#0a141e 0,#0a141e calc(100% - 330px),#0a141e00 calc(100% - 230px))}.hero .story{font-size:1.14rem}
+ .xgrid>div,.card,.found,.file,.decide{padding:22px}.xgrid>div .scene{width:calc(100% + 44px);margin-inline:-22px;border-radius:0}pre{font-size:12.5px;padding:12px 14px}.ents{grid-template-columns:1fr 1fr}.ents button{padding:9px 10px;gap:9px}.found{min-height:0}
+ .mo{grid-template-columns:76px 13px 1fr;gap:12px}.mo::before,.gap::before{left:94px}.gap{padding-left:113px}.me{max-width:300px;order:-1}.day span{display:block;margin:0}.board{grid-template-columns:minmax(0,1fr)}.tool summary{gap:14px}}
+@media(max-width:480px){.file dl,.xfacts,.ents{grid-template-columns:minmax(0,1fr)}.stats{gap:12px 30px}}
+@media(prefers-reduced-motion:no-preference){.track .rail i{transition:width .4s}.tent,.ecard{transition:background-color .25s,border-color .2s}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff}body>*:not(main),main>*:not(#findings){display:none!important}#findings{padding:0}#findings .wrap>*:not(#report){display:none!important}.report{margin:0;padding:0;background:#fff}.repbtns{display:none!important}.ref{background:none!important;padding:0 2px}.level,.reptl li,.yours tr{break-inside:avoid}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M16.2 16.2 21 21"/></symbol><symbol id="i-toolbox" viewBox="0 0 24 24"><path d="M3 8h18v12H3z M9 8V5h6v3 M3 13h18 M12 11.5v3"/></symbol><symbol id="i-door" viewBox="0 0 24 24"><path d="M6 21V3h11v18 M3 21h18 M13.5 12v.5"/></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M7 9l3 3-3 3 M12.5 15H17"/></symbol><symbol id="i-anchor" viewBox="0 0 24 24"><path d="M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4z M12 7v14 M4 13a8 8 0 0 0 16 0 M8 11h8"/></symbol><symbol id="i-stairs" viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/></symbol><symbol id="i-hidden" viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z M4 4l16 16"/></symbol><symbol id="i-shieldx" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z M9.500 9.500l5 5 M14.500 9.500l-5 5"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M10.800 12.200 20 3 M16 7l3 3"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M15.500 8.500l-2 5-5 2 2-5z"/></symbol><symbol id="i-move" viewBox="0 0 24 24"><path d="M3 4h9v7H3z M12 13h9v7h-9z M7.500 11v5.500H12"/></symbol><symbol id="i-collect" viewBox="0 0 24 24"><path d="M3 5h6l2 2.500h10V19H3z M12 10.500v5 M9.500 13.500l2.500 2.500 2.500-2.500"/></symbol><symbol id="i-signal" viewBox="0 0 24 24"><path d="M12 12v9 M12 10.500a1 1 0 1 0 0 .1 M8.500 14.500a5 5 0 0 1 0-7 M15.500 7.500a5 5 0 0 1 0 7 M5.500 17a9 9 0 0 1 0-12 M18.500 5a9 9 0 0 1 0 12"/></symbol><symbol id="i-cloudup" viewBox="0 0 24 24"><path d="M7 17.500a4 4 0 0 1-.5-8 6 6 0 0 1 11.500 1 3.500 3.500 0 0 1-.5 7 M12 21v-8.500 M9 15.200l3-3 3 3"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5z M8 11V8a4 4 0 0 1 8 0v3 M12 15v2.500"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M3 12h18 M12 3c-5 5-5 13 0 18 M12 3c5 5 5 13 0 18"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><path d="M4 4h16v7H4z M4 13h16v7H4z M8 7.500v.1 M8 16.500v.1 M12 7.500h5 M12 16.500h5"/></symbol><symbol id="i-wall" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 9.700h18 M3 14.300h18 M9 5v4.700 M15 5v4.700 M6 9.700v4.600 M12 9.700v4.600 M18 9.700v4.600 M9 14.300V19 M15 14.300V19"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 2.500h10v19H7z M11 18.500h2"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><path d="M3 4h18v12H3z M9 20h6 M12 16v4"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11 M7.500 10.500 12 15l4.500-4.500 M4 20h16"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 5h6l2 2.500h10V19H3z"/></symbol><symbol id="i-archive" viewBox="0 0 24 24"><path d="M3 4h18v5H3z M5 9v11h14V9 M10 13h4"/></symbol><symbol id="i-erase" viewBox="0 0 24 24"><path d="M5 7h14 M9 7V4h6v3 M7 7l1 14h8l1-14 M10.500 11v6 M13.500 11v6"/></symbol><symbol id="i-person" viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M4 21c0-5 3.500-7 8-7s8 2 8 7"/></symbol><symbol id="i-badge" viewBox="0 0 24 24"><path d="M5 3h14v18H5z M12 8a2.300 2.300 0 1 0 0 4.600A2.300 2.300 0 0 0 12 8z M8.500 17.500c.5-2 1.800-2.700 3.500-2.700s3 .7 3.500 2.700 M10 5.500h4"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7v5l3.500 2"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M5 5h14v16H5z M9 3h6v4H9z M8.500 12h7 M8.500 16h5"/></symbol><symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M6 19c1-2 1.500-4.500 1.500-7a4.500 4.500 0 0 1 9 0c0 3-.3 5.500-1.200 8 M12 11.500c0 4-.7 7-2 9.500 M4 15.500c.4-1.200.5-2.300.5-3.500a7.500 7.500 0 0 1 15 0c0 1.700 0 3.300-.3 5"/></symbol><symbol id="i-siren" viewBox="0 0 24 24"><path d="M6 18v-5a6 6 0 0 1 12 0v5 M4 18h16v3H4z M12 3V1.500 M4.500 6 3.300 4.800 M19.500 6l1.200-1.200"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z M8.500 12l2.500 2.500 4.500-5"/></symbol><symbol id="i-scales" viewBox="0 0 24 24"><path d="M12 4v16 M7 20h10 M4 7l8-2 8 2 M4 7l-2.500 7h5z M20 7l-2.500 7h5z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M16.2 16.2 21 21"/></symbol><symbol id="i-toolbox" viewBox="0 0 24 24"><path d="M3 8h18v12H3z M9 8V5h6v3 M3 13h18 M12 11.5v3"/></symbol><symbol id="i-door" viewBox="0 0 24 24"><path d="M6 21V3h11v18 M3 21h18 M13.5 12v.5"/></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M7 9l3 3-3 3 M12.5 15H17"/></symbol><symbol id="i-anchor" viewBox="0 0 24 24"><path d="M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4z M12 7v14 M4 13a8 8 0 0 0 16 0 M8 11h8"/></symbol><symbol id="i-stairs" viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/></symbol><symbol id="i-hidden" viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z M4 4l16 16"/></symbol><symbol id="i-shieldx" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z M9.500 9.500l5 5 M14.500 9.500l-5 5"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M10.800 12.200 20 3 M16 7l3 3"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M15.500 8.500l-2 5-5 2 2-5z"/></symbol><symbol id="i-move" viewBox="0 0 24 24"><path d="M3 4h9v7H3z M12 13h9v7h-9z M7.500 11v5.500H12"/></symbol><symbol id="i-collect" viewBox="0 0 24 24"><path d="M3 5h6l2 2.500h10V19H3z M12 10.500v5 M9.500 13.500l2.500 2.500 2.500-2.500"/></symbol><symbol id="i-signal" viewBox="0 0 24 24"><path d="M12 12v9 M12 10.500a1 1 0 1 0 0 .1 M8.500 14.500a5 5 0 0 1 0-7 M15.500 7.500a5 5 0 0 1 0 7 M5.500 17a9 9 0 0 1 0-12 M18.500 5a9 9 0 0 1 0 12"/></symbol><symbol id="i-cloudup" viewBox="0 0 24 24"><path d="M7 17.500a4 4 0 0 1-.5-8 6 6 0 0 1 11.500 1 3.500 3.500 0 0 1-.5 7 M12 21v-8.500 M9 15.200l3-3 3 3"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5z M8 11V8a4 4 0 0 1 8 0v3 M12 15v2.500"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M3 12h18 M12 3c-5 5-5 13 0 18 M12 3c5 5 5 13 0 18"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><path d="M4 4h16v7H4z M4 13h16v7H4z M8 7.500v.1 M8 16.500v.1 M12 7.500h5 M12 16.500h5"/></symbol><symbol id="i-wall" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 9.700h18 M3 14.300h18 M9 5v4.700 M15 5v4.700 M6 9.700v4.600 M12 9.700v4.600 M18 9.700v4.600 M9 14.300V19 M15 14.300V19"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 2.500h10v19H7z M11 18.500h2"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><path d="M3 4h18v12H3z M9 20h6 M12 16v4"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11 M7.500 10.500 12 15l4.500-4.500 M4 20h16"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 5h6l2 2.500h10V19H3z"/></symbol><symbol id="i-archive" viewBox="0 0 24 24"><path d="M3 4h18v5H3z M5 9v11h14V9 M10 13h4"/></symbol><symbol id="i-erase" viewBox="0 0 24 24"><path d="M5 7h14 M9 7V4h6v3 M7 7l1 14h8l1-14 M10.500 11v6 M13.500 11v6"/></symbol><symbol id="i-person" viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M4 21c0-5 3.500-7 8-7s8 2 8 7"/></symbol><symbol id="i-badge" viewBox="0 0 24 24"><path d="M5 3h14v18H5z M12 8a2.300 2.300 0 1 0 0 4.600A2.300 2.300 0 0 0 12 8z M8.500 17.500c.5-2 1.800-2.700 3.500-2.700s3 .7 3.500 2.700 M10 5.500h4"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7v5l3.500 2"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M5 5h14v16H5z M9 3h6v4H9z M8.500 12h7 M8.500 16h5"/></symbol><symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M6 19c1-2 1.500-4.500 1.500-7a4.500 4.500 0 0 1 9 0c0 3-.3 5.500-1.200 8 M12 11.500c0 4-.7 7-2 9.500 M4 15.500c.4-1.200.5-2.300.5-3.500a7.500 7.500 0 0 1 15 0c0 1.700 0 3.300-.3 5"/></symbol><symbol id="i-siren" viewBox="0 0 24 24"><path d="M6 18v-5a6 6 0 0 1 12 0v5 M4 18h16v3H4z M12 3V1.500 M4.500 6 3.300 4.800 M19.500 6l1.200-1.200"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z M8.500 12l2.500 2.500 4.500-5"/></symbol><symbol id="i-scales" viewBox="0 0 24 24"><path d="M12 4v16 M7 20h10 M4 7l8-2 8 2 M4 7l-2.500 7h5z M20 7l-2.500 7h5z"/></symbol><symbol id="i-tick" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M8 12.500l2.800 2.800 5.200-6"/></symbol><symbol id="i-ring" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></symbol></svg>
+<div class="bar"><nav aria-label="Sections"><a href="../">Portfolio</a><a href="#overview">Overview</a><a href="#attack">Attack lifecycle</a><a href="#evidence">Investigate</a><a href="#findings">Findings</a><a href="#toolkit">My tools</a><a href="#references">References</a><a href="#about">About</a></nav></div>
 <main>
-<div class="top" id="intro">
+<div class="top" id="top">
 <svg class="sky" viewBox="0 0 1440 620" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="A city skyline at night. One office window is still lit."><defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1b24"/><stop offset=".62" stop-color="#1b3a49"/><stop offset="1" stop-color="#2f6170"/></linearGradient></defs><rect width="1440" height="620" fill="url(#dusk)"/><circle cx="1059" cy="181" r="1" fill="#cfe0e6" opacity="0.55"/><circle cx="1312" cy="276" r="1" fill="#cfe0e6" opacity="0.35"/><circle cx="837" cy="21" r="1" fill="#cfe0e6" opacity="0.35"/><circle cx="500" cy="44" r="1.4" fill="#cfe0e6" opacity="0.35"/><circle cx="558" cy="281" r="1.4" fill="#cfe0e6" opacity="0.8"/><circle cx="102" cy="116" r="1.4" fill="#cfe0e6" opacity="0.8"/><circle cx="1428" cy="29" r="0.8" fill="#cfe0e6" opacity="0.8"/><circle cx="702" cy="188" r="0.8" fill="#cfe0e6" opacity="0.35"/><circle cx="880" cy="249" r="1" fill="#cfe0e6" opacity="0.35"/><circle cx="1292" cy="38" r="1.4" fill="#cfe0e6" opacity="0.35"/><circle cx="835" cy="230" r="0.8" fill="#cfe0e6" opacity="0.35"/><circle cx="244" cy="220" r="1" fill="#cfe0e6" opacity="0.35"/><circle cx="1192" cy="141" r="0.8" fill="#cfe0e6" opacity="0.35"/><circle cx="772" cy="225" r="1.4" fill="#cfe0e6" opacity="0.35"/><circle cx="945" cy="98" r="1.4" fill="#cfe0e6" opacity="0.35"/><circle cx="1428" cy="71" r="1.4" fill="#cfe0e6" opacity="0.55"/><circle cx="1050" cy="284" r="1.4" fill="#cfe0e6" opacity="0.8"/><circle cx="729" cy="0" r="1.4" fill="#cfe0e6" opacity="0.35"/><circle cx="277" cy="41" r="1.4" fill="#cfe0e6" opacity="0.55"/><circle cx="1386" cy="189" r="1.4" fill="#cfe0e6" opacity="0.55"/><circle cx="687" cy="238" r="0.8" fill="#cfe0e6" opacity="0.8"/><circle cx="88" cy="222" r="0.8" fill="#cfe0e6" opacity="0.55"/><circle cx="783" cy="157" r="1" fill="#cfe0e6" opacity="0.55"/><circle cx="1269" cy="189" r="1.4" fill="#cfe0e6" opacity="0.35"/><circle cx="1284" cy="67" r="0.8" fill="#cfe0e6" opacity="0.35"/><circle cx="1228" cy="43" r="0.8" fill="#cfe0e6" opacity="0.35"/><circle cx="855" cy="32" r="0.8" fill="#cfe0e6" opacity="0.8"/><circle cx="817" cy="258" r="1" fill="#cfe0e6" opacity="0.35"/><circle cx="1309" cy="224" r="1" fill="#cfe0e6" opacity="0.55"/><circle cx="881" cy="258" r="1" fill="#cfe0e6" opacity="0.8"/><circle cx="1069" cy="25" r="1" fill="#cfe0e6" opacity="0.35"/><circle cx="1314" cy="173" r="0.8" fill="#cfe0e6" opacity="0.35"/><circle cx="531" cy="100" r="1.4" fill="#cfe0e6" opacity="0.8"/><circle cx="975" cy="50" r="0.8" fill="#cfe0e6" opacity="0.8"/><circle cx="802" cy="189" r="1.4" fill="#cfe0e6" opacity="0.55"/><circle cx="1132" cy="249" r="1" fill="#cfe0e6" opacity="0.35"/><circle cx="1054" cy="247" r="1.4" fill="#cfe0e6" opacity="0.55"/><circle cx="372" cy="114" r="1.4" fill="#cfe0e6" opacity="0.55"/><circle cx="878" cy="131" r="1" fill="#cfe0e6" opacity="0.55"/><circle cx="1106" cy="35" r="0.8" fill="#cfe0e6" opacity="0.8"/><circle cx="646" cy="279" r="0.8" fill="#cfe0e6" opacity="0.55"/><circle cx="651" cy="15" r="1" fill="#cfe0e6" opacity="0.55"/><circle cx="1030" cy="83" r="1.4" fill="#cfe0e6" opacity="0.35"/><circle cx="868" cy="132" r="1.4" fill="#cfe0e6" opacity="0.35"/><circle cx="1048" cy="83" r="1" fill="#cfe0e6" opacity="0.55"/><circle cx="304" cy="289" r="0.8" fill="#cfe0e6" opacity="0.8"/><circle cx="897" cy="186" r="1" fill="#cfe0e6" opacity="0.8"/><circle cx="837" cy="85" r="1.4" fill="#cfe0e6" opacity="0.35"/><circle cx="1117" cy="207" r="1.4" fill="#cfe0e6" opacity="0.8"/><circle cx="186" cy="30" r="1" fill="#cfe0e6" opacity="0.35"/><circle cx="1077" cy="222" r="0.8" fill="#cfe0e6" opacity="0.35"/><circle cx="1269" cy="9" r="1.4" fill="#cfe0e6" opacity="0.55"/><circle cx="869" cy="295" r="1.4" fill="#cfe0e6" opacity="0.55"/><circle cx="842" cy="169" r="1.4" fill="#cfe0e6" opacity="0.35"/><circle cx="486" cy="211" r="1" fill="#cfe0e6" opacity="0.55"/><circle cx="665" cy="263" r="1" fill="#cfe0e6" opacity="0.55"/><circle cx="264" cy="120" r="1.4" fill="#cfe0e6" opacity="0.8"/><circle cx="513" cy="117" r="1" fill="#cfe0e6" opacity="0.35"/><circle cx="926" cy="123" r="1" fill="#cfe0e6" opacity="0.8"/><circle cx="887" cy="230" r="0.8" fill="#cfe0e6" opacity="0.55"/><circle cx="763" cy="300" r="0.8" fill="#cfe0e6" opacity="0.8"/><circle cx="527" cy="118" r="0.8" fill="#cfe0e6" opacity="0.8"/><circle cx="568" cy="280" r="0.8" fill="#cfe0e6" opacity="0.35"/><circle cx="939" cy="263" r="0.8" fill="#cfe0e6" opacity="0.35"/><circle cx="432" cy="120" r="1.4" fill="#cfe0e6" opacity="0.8"/><circle cx="947" cy="28" r="1.4" fill="#cfe0e6" opacity="0.55"/><circle cx="709" cy="290" r="1.4" fill="#cfe0e6" opacity="0.55"/><circle cx="1421" cy="75" r="1.4" fill="#cfe0e6" opacity="0.8"/><circle cx="1323" cy="14" r="0.8" fill="#cfe0e6" opacity="0.35"/><circle cx="39" cy="38" r="1" fill="#cfe0e6" opacity="0.35"/><path d="M1384 62a34 34 0 1 0 30 50 28 28 0 0 1-30-50z" fill="#dfe9ec"/><rect x="-20" y="412" width="98" height="208" fill="#234654"/><rect x="77" y="407" width="96" height="213" fill="#234654"/><rect x="172" y="498" width="91" height="122" fill="#234654"/><rect x="262" y="434" width="108" height="186" fill="#234654"/><rect x="369" y="411" width="114" height="209" fill="#234654"/><rect x="482" y="505" width="93" height="115" fill="#234654"/><rect x="574" y="483" width="94" height="137" fill="#234654"/><rect x="667" y="401" width="90" height="219" fill="#234654"/><rect x="756" y="430" width="64" height="190" fill="#234654"/><rect x="819" y="458" width="116" height="162" fill="#234654"/><rect x="934" y="477" width="120" height="143" fill="#234654"/><rect x="1053" y="492" width="72" height="128" fill="#234654"/><rect x="1124" y="405" width="62" height="215" fill="#234654"/><rect x="1185" y="476" width="73" height="144" fill="#234654"/><rect x="1257" y="474" width="91" height="146" fill="#234654"/><rect x="1347" y="405" width="63" height="215" fill="#234654"/><rect x="1409" y="490" width="71" height="130" fill="#234654"/><path d="M742 620V300q34-16 68 0v320z" fill="#1d3b48"/><path d="M752 300V282h48v18" fill="#1d3b48"/><path d="M776 282v-46" stroke="#1d3b48" stroke-width="4"/><path d="M744 322q32 8 64 0" stroke="#2a5262" stroke-width="3" fill="none"/><path d="M744 342q32 8 64 0" stroke="#2a5262" stroke-width="3" fill="none"/><path d="M744 362q32 8 64 0" stroke="#2a5262" stroke-width="3" fill="none"/><path d="M744 382q32 8 64 0" stroke="#2a5262" stroke-width="3" fill="none"/><path d="M744 402q32 8 64 0" stroke="#2a5262" stroke-width="3" fill="none"/><path d="M744 422q32 8 64 0" stroke="#2a5262" stroke-width="3" fill="none"/><path d="M744 442q32 8 64 0" stroke="#2a5262" stroke-width="3" fill="none"/><path d="M744 462q32 8 64 0" stroke="#2a5262" stroke-width="3" fill="none"/><path d="M744 482q32 8 64 0" stroke="#2a5262" stroke-width="3" fill="none"/><path d="M744 502q32 8 64 0" stroke="#2a5262" stroke-width="3" fill="none"/><path d="M744 522q32 8 64 0" stroke="#2a5262" stroke-width="3" fill="none"/><path d="M744 542q32 8 64 0" stroke="#2a5262" stroke-width="3" fill="none"/><path d="M744 562q32 8 64 0" stroke="#2a5262" stroke-width="3" fill="none"/><path d="M744 582q32 8 64 0" stroke="#2a5262" stroke-width="3" fill="none"/><rect x="-10" y="430" width="130" height="190" fill="#172d38"/><rect x="9" y="452" width="14" height="18" fill="#203f4d"/><rect x="35" y="452" width="14" height="18" fill="#203f4d"/><rect x="61" y="452" width="14" height="18" fill="#203f4d"/><rect x="87" y="452" width="14" height="18" fill="#203f4d"/><rect x="9" y="486" width="14" height="18" fill="#39677a"/><rect x="35" y="486" width="14" height="18" fill="#203f4d"/><rect x="61" y="486" width="14" height="18" fill="#39677a"/><rect x="87" y="486" width="14" height="18" fill="#203f4d"/><rect x="9" y="520" width="14" height="18" fill="#203f4d"/><rect x="35" y="520" width="14" height="18" fill="#203f4d"/><rect x="61" y="520" width="14" height="18" fill="#203f4d"/><rect x="87" y="520" width="14" height="18" fill="#203f4d"/><rect x="9" y="554" width="14" height="18" fill="#203f4d"/><rect x="35" y="554" width="14" height="18" fill="#203f4d"/><rect x="61" y="554" width="14" height="18" fill="#203f4d"/><rect x="87" y="554" width="14" height="18" fill="#203f4d"/><rect x="9" y="588" width="14" height="18" fill="#203f4d"/><rect x="35" y="588" width="14" height="18" fill="#203f4d"/><rect x="61" y="588" width="14" height="18" fill="#203f4d"/><rect x="87" y="588" width="14" height="18" fill="#203f4d"/><rect x="118" y="370" width="96" height="250" fill="#172d38"/><rect x="133" y="392" width="14" height="18" fill="#203f4d"/><rect x="159" y="392" width="14" height="18" fill="#203f4d"/><rect x="185" y="392" width="14" height="18" fill="#203f4d"/><rect x="133" y="426" width="14" height="18" fill="#203f4d"/><rect x="159" y="426" width="14" height="18" fill="#203f4d"/><rect x="185" y="426" width="14" height="18" fill="#203f4d"/><rect x="133" y="460" width="14" height="18" fill="#203f4d"/><rect x="159" y="460" width="14" height="18" fill="#203f4d"/><rect x="185" y="460" width="14" height="18" fill="#203f4d"/><rect x="133" y="494" width="14" height="18" fill="#203f4d"/><rect x="159" y="494" width="14" height="18" fill="#203f4d"/><rect x="185" y="494" width="14" height="18" fill="#39677a"/><rect x="133" y="528" width="14" height="18" fill="#203f4d"/><rect x="159" y="528" width="14" height="18" fill="#203f4d"/><rect x="185" y="528" width="14" height="18" fill="#203f4d"/><rect x="133" y="562" width="14" height="18" fill="#203f4d"/><rect x="159" y="562" width="14" height="18" fill="#203f4d"/><rect x="185" y="562" width="14" height="18" fill="#203f4d"/><rect x="214" y="460" width="150" height="160" fill="#172d38"/><rect x="230" y="482" width="14" height="18" fill="#203f4d"/><rect x="256" y="482" width="14" height="18" fill="#203f4d"/><rect x="282" y="482" width="14" height="18" fill="#203f4d"/><rect x="308" y="482" width="14" height="18" fill="#203f4d"/><rect x="334" y="482" width="14" height="18" fill="#203f4d"/><rect x="230" y="516" width="14" height="18" fill="#203f4d"/><rect x="256" y="516" width="14" height="18" fill="#203f4d"/><rect x="282" y="516" width="14" height="18" fill="#203f4d"/><rect x="308" y="516" width="14" height="18" fill="#39677a"/><rect x="334" y="516" width="14" height="18" fill="#203f4d"/><rect x="230" y="550" width="14" height="18" fill="#203f4d"/><rect x="256" y="550" width="14" height="18" fill="#203f4d"/><rect x="282" y="550" width="14" height="18" fill="#203f4d"/><rect x="308" y="550" width="14" height="18" fill="#203f4d"/><rect x="334" y="550" width="14" height="18" fill="#203f4d"/><rect x="230" y="584" width="14" height="18" fill="#203f4d"/><rect x="256" y="584" width="14" height="18" fill="#203f4d"/><rect x="282" y="584" width="14" height="18" fill="#203f4d"/><rect x="308" y="584" width="14" height="18" fill="#203f4d"/><rect x="334" y="584" width="14" height="18" fill="#203f4d"/><rect x="364" y="340" width="110" height="280" fill="#172d38"/><rect x="386" y="362" width="14" height="18" fill="#203f4d"/><rect x="412" y="362" width="14" height="18" fill="#203f4d"/><rect x="438" y="362" width="14" height="18" fill="#203f4d"/><rect x="386" y="396" width="14" height="18" fill="#203f4d"/><rect x="412" y="396" width="14" height="18" fill="#203f4d"/><rect x="438" y="396" width="14" height="18" fill="#203f4d"/><rect x="386" y="430" width="14" height="18" fill="#203f4d"/><rect x="412" y="430" width="14" height="18" fill="#203f4d"/><rect x="438" y="430" width="14" height="18" fill="#203f4d"/><rect x="386" y="464" width="14" height="18" fill="#203f4d"/><rect x="412" y="464" width="14" height="18" fill="#203f4d"/><rect x="438" y="464" width="14" height="18" fill="#203f4d"/><rect x="386" y="498" width="14" height="18" fill="#39677a"/><rect x="412" y="498" width="14" height="18" fill="#203f4d"/><rect x="438" y="498" width="14" height="18" fill="#203f4d"/><rect x="386" y="532" width="14" height="18" fill="#203f4d"/><rect x="412" y="532" width="14" height="18" fill="#203f4d"/><rect x="438" y="532" width="14" height="18" fill="#203f4d"/><rect x="386" y="566" width="14" height="18" fill="#203f4d"/><rect x="412" y="566" width="14" height="18" fill="#203f4d"/><rect x="438" y="566" width="14" height="18" fill="#39677a"/><rect x="474" y="420" width="140" height="200" fill="#172d38"/><rect x="498" y="442" width="14" height="18" fill="#203f4d"/><rect x="524" y="442" width="14" height="18" fill="#203f4d"/><rect x="550" y="442" width="14" height="18" fill="#203f4d"/><rect x="576" y="442" width="14" height="18" fill="#39677a"/><rect x="498" y="476" width="14" height="18" fill="#203f4d"/><rect x="524" y="476" width="14" height="18" fill="#203f4d"/><rect x="550" y="476" width="14" height="18" fill="#203f4d"/><rect x="576" y="476" width="14" height="18" fill="#203f4d"/><rect x="498" y="510" width="14" height="18" fill="#203f4d"/><rect x="524" y="510" width="14" height="18" fill="#203f4d"/><rect x="550" y="510" width="14" height="18" fill="#203f4d"/><rect x="576" y="510" width="14" height="18" fill="#203f4d"/><rect x="498" y="544" width="14" height="18" fill="#203f4d"/><rect x="524" y="544" width="14" height="18" fill="#203f4d"/><rect x="550" y="544" width="14" height="18" fill="#203f4d"/><rect x="576" y="544" width="14" height="18" fill="#39677a"/><rect x="498" y="578" width="14" height="18" fill="#203f4d"/><rect x="524" y="578" width="14" height="18" fill="#203f4d"/><rect x="550" y="578" width="14" height="18" fill="#203f4d"/><rect x="576" y="578" width="14" height="18" fill="#203f4d"/><rect x="614" y="290" width="120" height="330" fill="#172d38"/><rect x="628" y="312" width="14" height="18" fill="#203f4d"/><rect x="654" y="312" width="14" height="18" fill="#203f4d"/><rect x="680" y="312" width="14" height="18" fill="#203f4d"/><rect x="706" y="312" width="14" height="18" fill="#203f4d"/><rect x="628" y="346" width="14" height="18" fill="#203f4d"/><rect x="654" y="346" width="14" height="18" fill="#203f4d"/><rect x="680" y="346" width="14" height="18" fill="#39677a"/><rect x="706" y="346" width="14" height="18" fill="#203f4d"/><rect x="628" y="380" width="14" height="18" fill="#203f4d"/><rect x="654" y="380" width="14" height="18" fill="#203f4d"/><rect x="680" y="380" width="14" height="18" fill="#203f4d"/><rect x="706" y="380" width="14" height="18" fill="#203f4d"/><rect x="628" y="414" width="14" height="18" fill="#203f4d"/><rect x="654" y="414" width="14" height="18" fill="#203f4d"/><rect x="680" y="414" width="14" height="18" fill="#203f4d"/><rect x="706" y="414" width="14" height="18" fill="#203f4d"/><rect x="628" y="448" width="14" height="18" fill="#203f4d"/><rect x="654" y="448" width="14" height="18" fill="#203f4d"/><rect x="680" y="448" width="14" height="18" fill="#203f4d"/><rect x="706" y="448" width="14" height="18" fill="#203f4d"/><rect x="628" y="482" width="14" height="18" fill="#203f4d"/><rect x="654" y="482" width="14" height="18" fill="#203f4d"/><rect x="680" y="482" width="14" height="18" fill="#203f4d"/><rect x="706" y="482" width="14" height="18" fill="#203f4d"/><rect x="628" y="516" width="14" height="18" fill="#203f4d"/><rect x="654" y="516" width="14" height="18" fill="#203f4d"/><rect x="680" y="516" width="14" height="18" fill="#203f4d"/><rect x="706" y="516" width="14" height="18" fill="#203f4d"/><rect x="628" y="550" width="14" height="18" fill="#203f4d"/><rect x="654" y="550" width="14" height="18" fill="#203f4d"/><rect x="680" y="550" width="14" height="18" fill="#203f4d"/><rect x="706" y="550" width="14" height="18" fill="#203f4d"/><rect x="628" y="584" width="14" height="18" fill="#203f4d"/><rect x="654" y="584" width="14" height="18" fill="#203f4d"/><rect x="680" y="584" width="14" height="18" fill="#203f4d"/><rect x="706" y="584" width="14" height="18" fill="#203f4d"/><rect x="816" y="380" width="120" height="240" fill="#172d38"/><rect x="830" y="402" width="14" height="18" fill="#203f4d"/><rect x="856" y="402" width="14" height="18" fill="#203f4d"/><rect x="882" y="402" width="14" height="18" fill="#203f4d"/><rect x="908" y="402" width="14" height="18" fill="#203f4d"/><rect x="830" y="436" width="14" height="18" fill="#203f4d"/><rect x="856" y="436" width="14" height="18" fill="#203f4d"/><rect x="882" y="436" width="14" height="18" fill="#203f4d"/><rect x="908" y="436" width="14" height="18" fill="#203f4d"/><rect x="830" y="470" width="14" height="18" fill="#203f4d"/><rect x="856" y="470" width="14" height="18" fill="#203f4d"/><rect x="882" y="470" width="14" height="18" fill="#203f4d"/><rect x="908" y="470" width="14" height="18" fill="#203f4d"/><rect x="830" y="504" width="14" height="18" fill="#203f4d"/><rect x="856" y="504" width="14" height="18" fill="#203f4d"/><rect x="882" y="504" width="14" height="18" fill="#203f4d"/><rect x="908" y="504" width="14" height="18" fill="#203f4d"/><rect x="830" y="538" width="14" height="18" fill="#203f4d"/><rect x="856" y="538" width="14" height="18" fill="#203f4d"/><rect x="882" y="538" width="14" height="18" fill="#203f4d"/><rect x="908" y="538" width="14" height="18" fill="#203f4d"/><rect x="830" y="572" width="14" height="18" fill="#203f4d"/><rect x="856" y="572" width="14" height="18" fill="#203f4d"/><rect x="882" y="572" width="14" height="18" fill="#203f4d"/><rect x="908" y="572" width="14" height="18" fill="#203f4d"/><rect x="936" y="440" width="96" height="180" fill="#172d38"/><rect x="951" y="462" width="14" height="18" fill="#203f4d"/><rect x="977" y="462" width="14" height="18" fill="#203f4d"/><rect x="1003" y="462" width="14" height="18" fill="#203f4d"/><rect x="951" y="496" width="14" height="18" fill="#203f4d"/><rect x="977" y="496" width="14" height="18" fill="#203f4d"/><rect x="1003" y="496" width="14" height="18" fill="#203f4d"/><rect x="951" y="530" width="14" height="18" fill="#203f4d"/><rect x="977" y="530" width="14" height="18" fill="#203f4d"/><rect x="1003" y="530" width="14" height="18" fill="#203f4d"/><rect x="951" y="564" width="14" height="18" fill="#203f4d"/><rect x="977" y="564" width="14" height="18" fill="#203f4d"/><rect x="1003" y="564" width="14" height="18" fill="#203f4d"/><rect x="1032" y="320" width="86" height="300" fill="#14262f"/><rect x="1055" y="342" width="14" height="18" fill="#1c3743"/><rect x="1081" y="342" width="14" height="18" fill="#1c3743"/><rect x="1055" y="376" width="14" height="18" fill="#1c3743"/><rect x="1081" y="376" width="14" height="18" fill="#1c3743"/><rect x="1055" y="410" width="14" height="18" fill="#1c3743"/><rect x="1081" y="410" width="14" height="18" fill="#1c3743"/><rect x="1055" y="444" width="14" height="18" fill="#1c3743"/><rect x="1081" y="444" width="14" height="18" fill="#1c3743"/><rect x="1055" y="478" width="14" height="18" fill="#1c3743"/><rect x="1081" y="478" width="14" height="18" fill="#1c3743"/><rect x="1055" y="512" width="14" height="18" fill="#1c3743"/><rect x="1081" y="512" width="14" height="18" fill="#1c3743"/><rect x="1055" y="546" width="14" height="18" fill="#1c3743"/><rect x="1081" y="546" width="14" height="18" fill="#1c3743"/><rect x="1055" y="580" width="14" height="18" fill="#1c3743"/><rect x="1081" y="580" width="14" height="18" fill="#1c3743"/><rect x="1118" y="150" width="232" height="470" fill="#0f1e26"/><rect x="1110" y="138" width="248" height="12" fill="#0f1e26"/><rect x="1136" y="174" width="42" height="36" fill="#1a323d"/><rect x="1188" y="174" width="42" height="36" fill="#1a323d"/><rect x="1240" y="174" width="42" height="36" fill="#1a323d"/><rect x="1292" y="174" width="42" height="36" fill="#1a323d"/><rect x="1136" y="229" width="42" height="36" fill="#1a323d"/><rect x="1188" y="229" width="42" height="36" fill="#1a323d"/><rect x="1240" y="229" width="42" height="36" fill="#1a323d"/><rect x="1292" y="229" width="42" height="36" fill="#1a323d"/><rect x="1136" y="284" width="42" height="36" fill="#1a323d"/><rect x="1188" y="284" width="42" height="36" fill="#1a323d"/><rect x="1240" y="284" width="42" height="36" fill="#1a323d"/><rect x="1292" y="284" width="42" height="36" fill="#1a323d"/><rect x="1136" y="339" width="42" height="36" fill="#1a323d"/><path d="M1188 339h42v36h-42z" fill="#ffc928"/><rect x="1197" y="350" width="24" height="15" fill="#7a5c00"/><path d="M1209 365v6M1202 371h14" stroke="#7a5c00" stroke-width="3"/><rect x="1240" y="339" width="42" height="36" fill="#1a323d"/><rect x="1292" y="339" width="42" height="36" fill="#1a323d"/><rect x="1136" y="394" width="42" height="36" fill="#1a323d"/><rect x="1188" y="394" width="42" height="36" fill="#1a323d"/><rect x="1240" y="394" width="42" height="36" fill="#1a323d"/><rect x="1292" y="394" width="42" height="36" fill="#1a323d"/><rect x="1136" y="449" width="42" height="36" fill="#1a323d"/><rect x="1188" y="449" width="42" height="36" fill="#1a323d"/><rect x="1240" y="449" width="42" height="36" fill="#1a323d"/><rect x="1292" y="449" width="42" height="36" fill="#1a323d"/><rect x="1136" y="504" width="42" height="36" fill="#1a323d"/><rect x="1188" y="504" width="42" height="36" fill="#1a323d"/><rect x="1240" y="504" width="42" height="36" fill="#1a323d"/><rect x="1292" y="504" width="42" height="36" fill="#1a323d"/><rect x="1136" y="559" width="42" height="36" fill="#1a323d"/><rect x="1188" y="559" width="42" height="36" fill="#1a323d"/><rect x="1240" y="559" width="42" height="36" fill="#1a323d"/><rect x="1292" y="559" width="42" height="36" fill="#1a323d"/><rect x="1350" y="390" width="110" height="230" fill="#14262f"/><rect x="1372" y="412" width="14" height="18" fill="#1c3743"/><rect x="1398" y="412" width="14" height="18" fill="#1c3743"/><rect x="1424" y="412" width="14" height="18" fill="#39677a"/><rect x="1372" y="446" width="14" height="18" fill="#1c3743"/><rect x="1398" y="446" width="14" height="18" fill="#1c3743"/><rect x="1424" y="446" width="14" height="18" fill="#1c3743"/><rect x="1372" y="480" width="14" height="18" fill="#1c3743"/><rect x="1398" y="480" width="14" height="18" fill="#1c3743"/><rect x="1424" y="480" width="14" height="18" fill="#1c3743"/><rect x="1372" y="514" width="14" height="18" fill="#1c3743"/><rect x="1398" y="514" width="14" height="18" fill="#1c3743"/><rect x="1424" y="514" width="14" height="18" fill="#1c3743"/><rect x="1372" y="548" width="14" height="18" fill="#1c3743"/><rect x="1398" y="548" width="14" height="18" fill="#1c3743"/><rect x="1424" y="548" width="14" height="18" fill="#39677a"/><rect x="1372" y="582" width="14" height="18" fill="#1c3743"/><rect x="1398" y="582" width="14" height="18" fill="#1c3743"/><rect x="1424" y="582" width="14" height="18" fill="#1c3743"/></svg>
-<div class="wrap">
-<header>
-  <nav><a href="../">Portfolio</a><a href="#intro">What this page is</a><a href="#attack">How attacks work</a><a href="#case">The case</a><a href="#standards">Standards</a><a href="#toolkit">Toolkit</a><a href="#about">About me</a></nav>
-</header>
-<div class="hero">
-  <div class="lead">
-    <h1>The Midnight Login</h1>
-    <p>This page lets you step into my work. It is an interactive investigation of a fictional data breach, and each step is explained as you go.</p>
-    <ol class="plan">
-      <li><b>Learn</b> how a cyber attack unfolds, one tactic at a time.</li>
-      <li><b>Investigate</b> 12 pieces of evidence and decide which belong to the attack.</li>
-      <li><b>Conclude</b> what happened, then see what a team should do next.</li>
-    </ol>
-    <p>The case begins at 02:14. One light is still on. A finance officer&rsquo;s account signs in from a country she has never visited, and by morning payroll data may be gone.</p>
-    <a class="go main" href="#attack">Start with how attacks work</a><a class="go" href="#case">Go straight to the case</a>
-  </div>
-</div>
-</div>
+<div class="wrap"><div class="hero">
+  <h1>The Midnight Login</h1>
+  <p class="what">An interactive digital forensics case study that shows how I investigate, analyse and communicate cyber incidents.</p>
+  <p class="story">The case begins at 02:14. One light is still on. A finance officer&rsquo;s account signs in from an address it has never used, and by morning payroll data may be gone.</p>
+  <dl class="stats"><div><dt>exhibits to examine</dt><dd>12</dd></div><div><dt>are ordinary activity</dt><dd>3</dd></div><div><dt>conclusion to defend</dt><dd>1</dd></div></dl>
+  <p class="cta"><a class="go main" href="#overview">Open the case file</a><button class="textbtn" id="skip">Read the finished report</button></p>
+  <p class="fine">A fictional incident. Real investigative techniques.</p>
+</div></div>
 </div>
 
-<div class="wrap">
-<section id="attack">
-  <h2>Part 1. How a cyber attack unfolds</h2>
-  <p>Investigators describe attacks with <a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a>, a public catalogue of how real attackers behave. It groups their goals into 15 tactics, and each tactic holds the techniques used to reach it. Walk through them below. A real attack may skip some, repeat others or change the order.</p>
+<section id="overview" data-nav="overview"><div class="wrap">
+  <h2>The case file</h2>
+  <p class="intro">On Tuesday 6 January 2026, a logistics firm in Kenya notices that a finance account was active overnight. You have been called in. This is what you know at the start.</p>
+  <div class="brief">
+    <div class="file"><h3>Suspected unauthorised access to payroll data</h3><p class="soft">Case 001, under investigation</p>
+      <dl><div><dt>First alert</dt><dd class="mono">02:14 EAT, 6 January 2026</dd></div><div><dt>Account</dt><dd class="mono">CORP\j.wambua</dd></div>
+      <div><dt>Her workstation</dt><dd><span class="mono">FIN-WS-07, 10.20.1.14</span></dd></div><div><dt>File server</dt><dd><span class="mono">FIN-SRV-02</span>, holds the restricted share <span class="mono">Payroll$</span></dd></div>
+      <div><dt>VPN addresses</dt><dd class="mono">10.8.0.0/24</dd></div><div><dt>Her role</dt><dd>Finance officer, and a local administrator on her own workstation</dd></div>
+      <div class="wide"><dt>Time zones</dt><dd>The office works in East Africa Time, which is UTC+3. Many logs record UTC. So <span class="mono">23:14</span> UTC on Monday 5 January is <span class="mono">02:14</span> on Tuesday 6 January in Kenya. The date changes as well as the hour.</dd></div>
+      <div class="wide"><dt>Addresses</dt><dd>Outside addresses come from ranges reserved for documentation, and the domains end in .example. None belongs to a real organisation.</dd></div></dl></div>
+    <div><h3>What you need to establish</h3><ul class="obj" id="objectives"></ul></div>
+  </div>
+</div></section>
+
+<section id="attack" class="alt" data-nav="attack"><div class="wrap">
+  <h2>How a cyber attack unfolds</h2>
+  <p class="intro">Investigators describe attacks with <a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a>, a public catalogue of how real attackers behave. It groups their goals into 15 tactics. A tactic is an objective, not a step in a fixed order. A real attack may skip some, repeat others, or leave no trace of them. Choose one to see what it means and where the evidence would be.</p>
   <ol class="steps" id="steps"></ol>
   <article class="card" id="tactic" aria-live="polite"></article>
-  <details><summary>Read all 15 tactics as a list</summary><ol class="all" id="allTactics"></ol></details>
-  <p style="margin-top:20px">Explore further: <a href="https://attack.mitre.org/matrices/enterprise/">the full Enterprise matrix</a>, <a href="https://attack.mitre.org/resources/">MITRE&rsquo;s getting started resources</a> and <a href="https://mitre-attack.github.io/attack-navigator/">ATT&amp;CK Navigator</a>, for mapping your own cases.</p>
-</section>
+  <details class="plainlist"><summary>Read all 15 tactics as a list</summary><ol class="all" id="allTactics"></ol><p>Explore further: <a href="https://attack.mitre.org/matrices/enterprise/">the full Enterprise matrix</a>, <a href="https://attack.mitre.org/resources/">MITRE&rsquo;s getting started resources</a> and <a href="https://mitre-attack.github.io/attack-navigator/">ATT&amp;CK Navigator</a>.</p></details>
+</div></section>
 
-<section id="case">
-  <h2>Part 2. Investigate the case</h2>
-  <p>On Tuesday 6 January 2026, a logistics firm notices that a finance account was active overnight. You have been called in. These are the facts you start with.</p>
-  <dl class="facts">
-    <div><svg class="ic" aria-hidden="true"><use href="#i-badge"/></svg><dt>The account</dt><dd>CORP\j.wambua, finance officer, local administrator on her own workstation</dd></div>
-    <div><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg><dt>Her workstation</dt><dd>FIN-WS-07, 10.20.1.14</dd></div>
-    <div><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg><dt>The file server</dt><dd>FIN-SRV-02, 10.20.1.5, holds the restricted share Payroll$</dd></div>
-    <div><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><dt>VPN address pool</dt><dd>10.8.0.0/24</dd></div>
-    <div><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><dt>Time zone</dt><dd>Headings use East Africa Time (UTC+3). Many logs record UTC, so 23:14Z is 02:14 the next morning.</dd></div>
-    <div><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg><dt>Your task</dt><dd>Judge 12 exhibits. Three are ordinary activity.</dd></div>
-  </dl>
-  <h3 style="margin-top:20px">Examine the evidence</h3>
-  <p style="color:var(--soft);margin-top:8px">Read each log and decide whether it belongs to the attack. You will see at once whether you are right, with the entries that prove it highlighted.</p>
-  <div class="desk">
-    <ol class="rail" id="rail"></ol>
-    <article class="exhibit" id="exhibit" aria-live="polite"></article>
-  </div>
-</section>
+<section id="evidence" data-nav="evidence"><div class="wrap">
+  <h2>Examine the evidence</h2>
+  <p class="intro">Open each exhibit, read the log, then decide whether it belongs to the attack and how sure you are. You will see the lines that matter, another possible explanation, and what would settle the question.</p>
+  <div class="track"><span id="progress" aria-live="polite"></span><div class="rail" aria-hidden="true"><i id="bar"></i></div><button class="textbtn" id="reset">Restart the case</button></div>
+  <div id="boardWrap"><ul class="board" id="board"></ul></div>
+  <article id="exhibit" hidden></article>
+</div></section>
 
-<section>
-  <h2>Watch the attack take shape</h2>
-  <p id="mapNote" aria-live="polite"></p>
-  <div class="net" tabindex="0" role="region" aria-label="Map of the attack" id="net"></div>
-  <ul class="map" id="map"></ul>
-</section>
+<section id="timeline" class="alt" data-nav="evidence"><div class="wrap">
+  <h2>Reconstruct the night</h2>
+  <p class="intro">Twelve exhibits, two time zones, one order of events. Every time below is taken from a log and converted to the zone you choose. Switch to UTC and watch the date change.</p>
+  <div class="tools2"><div class="seg" id="zone" role="group" aria-label="Time zone"><button data-z="EAT">Kenyan time</button><button data-z="UTC">UTC</button></div><button class="act" id="fullBtn"></button></div>
+  <ul class="legend"><li><i class="red"></i>Tied to the intruder&rsquo;s session</li><li><i class="amber"></i>Linked by timing, source or content</li><li><i></i>Ordinary activity</li></ul>
+  <p class="soft" id="tnote" style="margin-top:18px" aria-live="polite"></p>
+  <ol class="tl" id="tl"></ol>
+  <div class="sub"><h3>Follow one detail through the case</h3><p>Investigators pivot. They take one value, such as an address or a logon ID, and search every source for it. Choose one to see where it appears.</p>
+    <div class="pivot"><div class="ents" id="ents"></div><div class="found" id="pivot" aria-live="polite"></div></div></div>
+  <div class="sub"><h3>The route the intruder took</h3><p>Each attack exhibit that you identify adds its step to the map.</p><div class="net" tabindex="0" role="region" aria-label="Map of the attack" id="net"></div></div>
+</div></section>
 
-<section id="verdict">
+<section id="findings" data-nav="findings"><div class="wrap">
   <h2>What happened?</h2>
-  <p>Choose the explanation that best fits the evidence.</p>
+  <p class="intro">Choose the explanation that best fits the evidence. The right one opens the full report.</p>
   <div class="choices" id="choices"></div>
   <div id="result" aria-live="polite"></div>
-</section>
+  <article class="report" id="report" hidden></article>
+</div></section>
 
-<section id="standards" class="refs">
+<section id="response" class="alt" data-nav="findings"><div class="wrap">
+  <h2>You know what happened. What next?</h2>
+  <p class="intro">Each action answers something the evidence showed. The numbers lead back to the exhibits.</p>
+  <div class="resp" id="resp"></div>
+</div></section>
+
+<section id="method" data-nav="findings"><div class="wrap">
+  <h2>How I approached the investigation</h2>
+  <p class="intro">The tools matter less than the order of the questions. These are the steps behind this case, and the reason for each one.</p>
+  <ol class="method" id="methodList"></ol>
+</div></section>
+
+<section id="toolkit" class="alt" data-nav="toolkit"><div class="wrap">
+  <h2>The tools behind the case</h2>
+  <p class="intro">My <a href="https://github.com/EvelyneMwende/dfir-python-toolkit">DFIR Python toolkit</a> is free and open source. Each script below was run on this case, and the results shown are the real ones. The <a href="https://github.com/EvelyneMwende/dfir-python-toolkit/blob/main/ROADMAP.md">roadmap</a> lists what comes next.</p>
+  <div class="toolset" id="tools"></div>
+</div></section>
+
+<section id="references" class="refgrid" data-nav="references"><div class="wrap">
   <h2>Standards and references</h2>
-  <p>The documents I would keep within reach during a case like this one. ISO standards are sold by ISO, and the rest are free to read.</p>
+  <p class="intro">What each document contributes, and where it applied in this case. ISO standards are sold by ISO. The rest are free to read.</p>
   <h3><svg class="ic" aria-hidden="true"><use href="#i-fingerprint"/></svg>Handling digital evidence</h3>
   <ul>
-    <li><a href="https://www.iso.org/standard/44381.html">ISO/IEC 27037:2012</a><span>Identifying, collecting, acquiring and preserving digital evidence</span></li>
-    <li><a href="https://www.iso.org/standard/44406.html">ISO/IEC 27042:2015</a><span>Analysing and interpreting digital evidence so that others can repeat the work</span></li>
-    <li><a href="https://csrc.nist.gov/pubs/sp/800/86/final">NIST SP 800-86</a><span>Building forensic techniques into incident response</span></li>
-    <li><a href="https://www.rfc-editor.org/rfc/rfc3227">RFC 3227</a><span>Which evidence to collect first, starting with the most volatile</span></li>
-    <li><a href="https://www.swgde.org/documents/published-complete-listing/">SWGDE published documents</a><span>Practical guidance from a working group of digital evidence specialists</span></li>
+    <li><a href="https://www.iso.org/standard/44381.html">ISO/IEC 27037:2012</a><p>How to identify, collect, acquire and preserve digital evidence so that others can rely on it. Here it guides the imaging of FIN-WS-07 and the export of the central logs.</p></li>
+    <li><a href="https://www.iso.org/standard/44406.html">ISO/IEC 27042:2015</a><p>How to analyse and interpret evidence so that another examiner could repeat the work. Here it is why every finding points to an exhibit.</p></li>
+    <li><a href="https://csrc.nist.gov/pubs/sp/800/86/final">NIST SP 800-86</a><p>How to build forensic techniques into incident response, from collection to reporting.</p></li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc3227">RFC 3227</a><p>Which evidence to collect first, starting with what disappears soonest. Here it puts memory before disk.</p></li>
+    <li><a href="https://www.swgde.org/documents/published-complete-listing/">SWGDE published documents</a><p>Practical guidance from a working group of digital evidence specialists.</p></li>
   </ul>
   <h3><svg class="ic" aria-hidden="true"><use href="#i-siren"/></svg>Responding to incidents</h3>
   <ul>
-    <li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Revision 3</a><span>Incident response recommendations, aligned with CSF 2.0 (2025)</span></li>
-    <li><a href="https://www.iso.org/standard/78973.html">ISO/IEC 27035-1:2023</a><span>Principles and process for managing security incidents</span></li>
-    <li><a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework 2.0</a><span>A common structure for managing cyber risk across an organisation</span></li>
+    <li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Revision 3</a><p>Incident response recommendations, organised around the Cybersecurity Framework 2.0. Here it shapes the order of the response.</p></li>
+    <li><a href="https://www.iso.org/standard/78973.html">ISO/IEC 27035-1:2023</a><p>The principles and process for managing security incidents, from preparation to lessons learned.</p></li>
+    <li><a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework 2.0</a><p>A shared structure for managing cyber risk, useful when explaining priorities to leaders.</p></li>
   </ul>
   <h3><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Security controls</h3>
   <ul>
-    <li><a href="https://www.iso.org/standard/27001">ISO/IEC 27001:2022</a><span>Requirements for an information security management system. Annex A lists the controls cited in this case.</span></li>
-    <li><a href="https://www.pcisecuritystandards.org/document_library/">PCI DSS v4.0.1</a><span>Applies where payment card data is involved. Requirement 12.10 covers incident response.</span></li>
+    <li><a href="https://www.iso.org/standard/27001">ISO/IEC 27001:2022</a><p>Requirements for an information security management system. The control numbers in the recommendations, such as A.8.5, come from its Annex A.</p></li>
+    <li><a href="https://www.pcisecuritystandards.org/document_library/">PCI DSS v4.0.1</a><p>Applies where payment card data is involved. This case has none, but requirement 12.10 on incident response is a useful comparison.</p></li>
   </ul>
   <h3><svg class="ic" aria-hidden="true"><use href="#i-scales"/></svg>Kenyan law</h3>
   <ul>
-    <li><a href="https://kenyalaw.org/akn/ke/act/2019/24/">Data Protection Act, 2019</a><span>Section 43 covers breach notification: to the Data Commissioner within 72 hours where there is a real risk of harm</span></li>
-    <li><a href="https://kenyalaw.org/akn/ke/act/2018/5/">Computer Misuse and Cybercrimes Act, 2018</a><span>Defines computer offences. Section 40 covers reporting cyber threats, within 24 hours.</span></li>
+    <li><a href="https://new.kenyalaw.org/akn/ke/act/2019/24/eng@2022-12-31">Data Protection Act, section 43</a><div><p><b>When it applies:</b> an unauthorised person has accessed or acquired personal data, and there is a real risk of harm to the people it describes.</p><p><b>Who must act:</b> the data controller notifies the Data Commissioner within 72 hours of becoming aware, and tells the people affected in writing within a reasonably practical period. A data processor notifies the controller, within 48 hours where reasonably practicable.</p><p><b>In this case:</b> the firm is the controller for its own payroll. Staff bank details were read by an intruder and most likely left the network, so it should prepare to notify.</p></div></li>
+    <li><a href="https://new.kenyalaw.org/akn/ke/act/2018/5/eng@2025-11-04">Computer Misuse and Cybercrimes Act, section 40</a><div><p><b>Who must act:</b> a person who operates a computer system or network, public or private.</p><p><b>What it requires:</b> informing the National Computer and Cybercrimes Co-ordination Committee within 24 hours of attacks, intrusions and other disruptions to the functioning of another computer system or network. The report covers how the breach happened, how many people are affected and the risk to them. Failing to report is an offence.</p><p><b>In this case:</b> the wording refers to disruption of <i>another</i> system, so whether and how it applies is a question for legal counsel, asked on the first day.</p></div></li>
   </ul>
-  <p style="margin-top:18px;color:var(--soft)">Laws and standards change. Check the current text, and take legal advice, before relying on them in a real case.</p>
-</section>
+  <p class="soft" style="margin-top:26px">Both sections were read on Kenya Law on 30 December 2026. This is a summary for a fictional case, not legal advice. Check the current text before relying on it.</p>
+</div></section>
 
-<section id="toolkit">
-  <h2>Try the tools on this case</h2>
-  <p>My <a href="https://github.com/EvelyneMwende/dfir-python-toolkit">DFIR Python toolkit</a> is free and open source. Copy text from the exhibits into a file and run the scripts yourself, or use the fuller sample files in the repository, which follow the same incident. See the <a href="https://github.com/EvelyneMwende/dfir-python-toolkit/blob/main/ROADMAP.md">roadmap</a> for what comes next.</p>
-  <!-- Toolkit list: one <li> per script in dfir-python-toolkit. Icons are the <symbol> ids at the top of this file. -->
-  <ul class="tools">
-    <li><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><a href="https://github.com/EvelyneMwende/dfir-python-toolkit/blob/main/ioc_extractor.py"><code>ioc_extractor.py</code></a><span>Pull the addresses, domains and links out of exhibit 1</span></li>
-    <li><svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg><a href="https://github.com/EvelyneMwende/dfir-python-toolkit/blob/main/powershell_decoder.py"><code>powershell_decoder.py</code></a><span>Reveal the hidden command in exhibit 7</span></li>
-    <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><a href="https://github.com/EvelyneMwende/dfir-python-toolkit/blob/main/timestamp_decoder.py"><code>timestamp_decoder.py</code></a><span>Turn the raw file time in exhibit 10 into a date</span></li>
-    <li><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg><a href="https://github.com/EvelyneMwende/dfir-python-toolkit/blob/main/logon_triage.py"><code>logon_triage.py</code></a><span>Pick the stolen account in exhibit 5 out of two weeks of ordinary sign-ins</span></li>
-    <li><svg class="ic" aria-hidden="true"><use href="#i-fingerprint"/></svg><a href="https://github.com/EvelyneMwende/dfir-python-toolkit/blob/main/evidence_hash.py"><code>evidence_hash.py</code></a><span>Prove that the evidence you collected has not changed</span></li>
-  </ul>
-</section>
-<section id="about" class="about">
+<section id="about" class="alt" data-nav="about"><div class="wrap about">
   <div>
-    <h2>About me</h2>
-    <p class="role">Evelyne Mwende, Digital Forensics &amp; Incident Response, Kenya</p>
-    <p>I am passionate about finding the truth hidden in digital evidence. I lead investigations from first alert to final report, turning scattered artefacts into findings that decision makers can act on.</p>
-    <p>My work brings together forensics, data analytics and fraud risk assessment. I also build Python automation that makes evidence review faster, and I follow closely how AI is changing both attack and defence.</p>
-    <p class="links"><a class="go main" href="https://www.linkedin.com/in/evelyne-mwende">Connect on LinkedIn</a><a href="https://github.com/EvelyneMwende">See my GitHub</a></p>
+    <h2>About the investigator</h2>
+    <p class="first">I am passionate about finding the truth hidden in digital evidence. I am Evelyne Mwende, a digital forensics and incident response professional based in Kenya.</p>
+    <p>My work is to establish what happened, how it happened, and what an organisation should do next. I lead investigations from first alert to final report, turning scattered artefacts into findings that decision makers can act on.</p>
+    <p>What I enjoy most is the moment when unrelated pieces of evidence begin to connect. I also build Python tools that make evidence review faster, and I follow closely how artificial intelligence is changing both attack and defence.</p>
+    <p>The Midnight Login brings these interests together. It shows how I approach an investigation, and makes digital forensics easier to understand for anyone who wants to learn.</p>
+    <p class="links"><a class="go main" href="https://www.linkedin.com/in/evelyne-mwende">Connect on LinkedIn</a><a href="https://github.com/EvelyneMwende">See my projects on GitHub</a></p>
   </div>
   <img class="me" src="evelyne.jpg" alt="Evelyne Mwende, smiling, in a black polo neck" width="832" height="1039" loading="lazy">
-  <dl>
-    <div><dt>Forensics</dt><dd>EnCase, Forensic Explorer, Velociraptor</dd></div>
-    <div><dt>Automation and analysis</dt><dd>Python, SQL, PowerShell</dd></div>
-    <div><dt>Visualisation</dt><dd>Power BI, Tableau</dd></div>
-    <div><dt>Frameworks</dt><dd>MITRE ATT&amp;CK, ISO 27001, PCI DSS</dd></div>
-  </dl>
-</section>
-</div>
+</div></section>
 </main>
-<div class="wrap">
-<footer>This case is entirely fictional. All people, systems, addresses and logs were invented for it.</footer>
-</div>
-
+<footer><div class="wrap">This case is entirely fictional. All people, systems, addresses and logs were invented for it.</div></footer>
 <script>
-// PART 1. Tactics follow the order in MITRE ATT&CK v20.2.
-// [id, name, what the attacker wants, [example id, example name], where investigators look, in this case]
+// THE ATTACK LIFECYCLE. Tactics follow the order in MITRE ATT&CK v20.2.
+// [id, name, what the attacker wants, [example id, example name], where investigators look, in this case, what helps, exhibits (counting from 0)]
 const TACTICS = [
- ["TA0043","Reconnaissance","Learn about the target: who works there, how they write email addresses and what technology they use.",["T1589.002","Email Addresses"],"Often outside your view. Check web server logs and what the organisation publishes about its staff.","Not seen directly. The attacker knew whom to target in finance."],
- ["TA0042","Resource Development","Prepare the tools: buy a domain, build a fake page, set up servers.",["T1583.001","Domains"],"Domain registration dates and certificate records.","The sending domain was registered three days before the email. See exhibit 1."],
- ["TA0001","Initial Access","Get through the door, often with a convincing email or a stolen password.",["T1566.002","Spearphishing Link"],"Email headers, mail gateway logs, VPN and identity logs.","A phishing email, then a VPN sign-in. See exhibits 1 and 5."],
- ["TA0002","Execution","Run commands or malicious code on a system.",["T1059.001","PowerShell"],"Process creation events (4688) and PowerShell script logs (4104).","A clicked link, then a PowerShell command. See exhibits 2 and 7."],
- ["TA0003","Persistence","Keep access even after a restart or a password change.",["T1053.005","Scheduled Task"],"New scheduled tasks, services, accounts and startup entries.","None found. An investigator still checks before declaring the incident over."],
- ["TA0004","Privilege Escalation","Gain stronger rights than the first account had.",["T1548.002","Bypass User Account Control"],"Special privilege logons (4672) and changes to administrator groups.","Not needed. The account was already a local administrator on the workstation."],
- ["TA0005","Stealth","Blend in with normal activity so that nobody looks twice.",["T1027.010","Command Obfuscation"],"Encoded commands, misleading file names and activity at odd hours.","The PowerShell command was encoded and its window hidden. See exhibit 7."],
- ["TA0112","Defense Impairment","Switch off or damage the controls and logs that defenders rely on.",["T1685.005","Clear Windows Event Logs"],"Cleared logs (1102), stopped security services and gaps in the record.","The Security log was cleared. See exhibit 12."],
- ["TA0006","Credential Access","Steal passwords or trick someone into approving a sign-in.",["T1621","Multi-Factor Authentication Request Generation"],"Repeated MFA prompts, failed logons and access to password stores.","Six MFA prompts in three minutes. See exhibit 5."],
- ["TA0007","Discovery","Work out where they are and what is worth taking.",["T1069.002","Domain Groups"],"Bursts of commands that list users, groups, computers and shares.","The attacker listed the finance group and the payroll folder. See exhibit 7."],
- ["TA0008","Lateral Movement","Move from the first foothold to more useful systems.",["T1021.001","Remote Desktop Protocol"],"Remote logons (4624, type 10) and connections between internal machines.","A remote desktop session from the VPN to the workstation. See exhibit 6."],
- ["TA0009","Collection","Gather the data they came for.",["T1560.001","Archive via Utility"],"Mass file access, new archives and files in unusual folders.","Payroll files were copied and packed into one archive. See exhibits 9 and 10."],
- ["TA0011","Command and Control","Send instructions to systems they have compromised.",["T1071.001","Web Protocols"],"Regular connections to unfamiliar addresses in proxy and DNS logs.","None found. The attacker worked by hand through the VPN session."],
- ["TA0010","Exfiltration","Move the stolen data out.",["T1567.002","Exfiltration to Cloud Storage"],"Large uploads in proxy and firewall logs, compared with normal volumes.","The archive was uploaded to a file-sharing site. See exhibit 11."],
- ["TA0040","Impact","Disrupt, encrypt or destroy systems and data.",["T1486","Data Encrypted for Impact"],"Mass file changes, ransom notes and deleted backups.","None found. This attack was about theft, not disruption."]
+ ["TA0043","Reconnaissance","Learn about the target: who works there, how they write email addresses and what technology they use.",["T1589.002","Email Addresses"],"Often outside your view. Check web server logs and what the organisation publishes about its staff.","Cannot be established. The attacker knew whom to target in finance, but no exhibit shows how.","Publish less about staff roles, and watch for lookalike domains.",[]],
+ ["TA0042","Resource Development","Prepare the tools: buy a domain, build a fake page, set up servers.",["T1583.001","Domains"],"Domain registration dates and certificate records.","The sending domain was registered three days before the email.","Treat email from newly registered domains with extra suspicion.",[0]],
+ ["TA0001","Initial Access","Get through the door, often with a convincing email or a stolen password.",["T1566.002","Spearphishing Link"],"Email headers, mail gateway logs, VPN and identity logs.","A phishing email in the afternoon, then a VPN sign-in that night.","Email authentication checks, sign-in methods that resist phishing, and registered devices only.",[0,4]],
+ ["TA0002","Execution","Run commands or malicious code on a system.",["T1059.001","PowerShell"],"Process creation events (4688) and PowerShell script logs (4104).","A clicked link, then a PowerShell command.","PowerShell logging, and limits on which programs may run.",[1,6]],
+ ["TA0003","Persistence","Keep access even after a restart or a password change.",["T1053.005","Scheduled Task"],"New scheduled tasks, services, accounts and startup entries.","Cannot be established. Nothing appears in the exhibits, but they are not a full search of the computer. An investigator checks before declaring the incident over.","Alerts on new services, tasks and accounts.",[]],
+ ["TA0004","Privilege Escalation","Gain stronger rights than the first account had.",["T1548.002","Bypass User Account Control"],"Special privilege logons (4672) and changes to administrator groups.","No sign of it, and little need. The account was already a local administrator on the workstation.","Give everyday accounts no administrator rights.",[]],
+ ["TA0005","Stealth","Blend in with normal activity so that nobody looks twice.",["T1027.010","Command Obfuscation"],"Encoded commands, misleading file names and activity at odd hours.","The PowerShell command was encoded and its window hidden.","Flag encoded commands, then decode them automatically.",[6]],
+ ["TA0112","Defense Impairment","Switch off or damage the controls and logs that defenders rely on.",["T1685.005","Clear Windows Event Logs"],"Cleared logs (1102), stopped security services and gaps in the record.","The Security log was cleared. The central copy survived.","Send logs to a server that users cannot reach.",[11]],
+ ["TA0006","Credential Access","Steal passwords or trick someone into approving a sign-in.",["T1621","Multi-Factor Authentication Request Generation"],"Repeated MFA prompts, failed logons and access to password stores.","Six MFA prompts in just over three minutes.","Passkeys or number matching, and a limit on repeated prompts.",[4]],
+ ["TA0007","Discovery","Work out where they are and what is worth taking.",["T1069.002","Domain Groups"],"Bursts of commands that list users, groups, computers and shares.","The intruder listed the finance group and the payroll folder.","Alerts on commands that ordinary staff never use.",[6]],
+ ["TA0008","Lateral Movement","Move from the first foothold to more useful systems.",["T1021.001","Remote Desktop Protocol"],"Remote logons (4624, type 10) and connections between internal machines.","A remote desktop session from the VPN to the workstation.","Restrict who may use remote desktop, and from where.",[5]],
+ ["TA0009","Collection","Gather the data they came for.",["T1560.001","Archive via Utility"],"Mass file access, new archives and files in unusual folders.","Payroll files were read in bulk, then a folder was packed into one archive.","Alerts when someone reads far more files than usual.",[8,9]],
+ ["TA0011","Command and Control","Send instructions to systems they have compromised.",["T1071.001","Web Protocols"],"Regular connections to unfamiliar addresses in proxy and DNS logs.","No separate channel appears in the exhibits. The intruder worked by hand through the VPN session.","Watch for regular connections to new destinations.",[]],
+ ["TA0010","Exfiltration","Move the stolen data out.",["T1567.002","Exfiltration to Cloud Storage"],"Large uploads in proxy and firewall logs, compared with normal volumes.","About 432 MB was uploaded to a file-sharing site.","Block unapproved file-sharing sites, and alert on large uploads.",[10]],
+ ["TA0040","Impact","Disrupt, encrypt or destroy systems and data.",["T1486","Data Encrypted for Impact"],"Mass file changes, ransom notes and deleted backups.","No sign of it. This attack was about theft, not disruption.","Tested backups that an attacker cannot reach.",[]]
 ];
 
-// PART 2. Edit the case here. An exhibit with no "tech" is ordinary activity.
-// In a log, a line that starts with ">>" is highlighted once the visitor has answered.
+// THE EXHIBITS. Edit the case here. An exhibit with no "tech" is ordinary activity.
+// In a log, a line that starts with ">>" is highlighted once the visitor has decided.
 const EVENTS = [
  {t:"16:42", name:"Invoice email", src:"Mail gateway, message headers, Monday 5 January",
   what:"The hidden header of an email. Each mail server adds lines to it as the message travels.",
@@ -502,34 +469,220 @@ Subject:
   why:["Clearing the log needs administrator rights. This logon ID is the elevated half of the session in exhibit 6.","It happened 13 minutes after the upload, which fits an attempt to hide the trail.","Copies had already reached the central log server, so exhibits 6, 7 and 10 survived."],
   tech:["Clear Windows Event Logs","T1685.005"]}
 ];
+// WHAT EACH EXHIBIT NEEDS BESIDES ITS LOG. Same order as EVENTS.
+// kind: type of evidence. q: the question to ask. link: "session" (tied to the intruder's session), "linked" (tied by timing, source or content) or "ordinary".
+// conf: how much confidence this exhibit supports on its own, and why. alt and need: another explanation, and what would settle it.
+// at: which moment gives the exhibit its heading time, if not the first.
+// moments: times taken from the log itself, in UTC. The timeline is built from these.
+const DETAIL = [
+ {kind:"Email headers", q:"Is a real supplier chasing payment, or is someone trying to lure her?", link:"linked",
+  conf:["medium","The checks and the new domain are strong signs, but the headers alone do not show that anyone acted on the email."],
+  alt:"A genuine supplier with a badly configured mail server can fail the same checks.",
+  need:"Call the supplier on a number already on file, and ask whether invoice INV-20418 exists.",
+  moments:[["2026-01-05T13:42:08Z","The invoice email reaches the mail gateway"]]},
+ {kind:"Web proxy log", q:"Did she only open the page, or did she give something away?", link:"linked",
+  conf:["medium","The log shows that a form was sent. It does not record what was typed into it."],
+  alt:"She may have typed a wrong password, or sent the form empty and moved on.",
+  need:"Ask her what she entered, and look for the first use of the password from an unfamiliar address.",
+  moments:[["2026-01-05T13:47:42Z","The link in the email is opened on FIN-WS-07"],["2026-01-05T13:48:19Z","A form is submitted on the page"]]},
+ {kind:"Backup job log", q:"Is 48 GB leaving the file server a theft, or a routine?", link:"ordinary",
+  conf:["high","The target is internal, and the time and volume match 90 earlier runs."],
+  alt:"An attacker could hide a copy inside a routine job, or change where the job sends its data.",
+  need:"Compare the job's settings and target with last month's, and check who can edit it.",
+  moments:[["2026-01-05T19:00:01Z","The nightly backup of FIN-SRV-02 starts"],["2026-01-05T19:41:17Z","The backup finishes and is verified"]]},
+ {kind:"Firewall log", q:"Is somebody mapping the network before an attack?", link:"ordinary",
+  conf:["high","The source, the owner and the approved change all agree."],
+  alt:"An intruder who controlled the scanner could hide behind its schedule.",
+  need:"Confirm with IT Security that the scan ran as planned, and check who signed in to the scanner.",
+  moments:[["2026-01-05T22:00:12Z","The weekly vulnerability scan reaches FIN-WS-07"]]},
+ {kind:"VPN and identity log", q:"Does this sign-in show a stolen account, or is there an innocent explanation?", link:"session",
+  conf:["high","A new address, an unregistered device and five prompts that were not approved, all within four minutes."],
+  alt:"A new address alone proves little. It could be a hotel, a mobile network or another VPN. The unregistered device and the refused prompts are harder to explain.",
+  need:"Ask her about the prompts, and check whether she owns a device called DESKTOP-7Q2LK9M.",
+  at:2, moments:[["2026-01-05T23:10:49Z","The correct password is entered from 203.0.113.77"],["2026-01-05T23:13:58Z","The sixth approval prompt is accepted"],["2026-01-05T23:14:06Z","The VPN connects and assigns 10.8.0.23"]]},
+ {kind:"Windows logon event", q:"Who is behind this desktop session, and where did they come from?", link:"session",
+  conf:["medium","A remote session is normal on many networks. Only the address, taken from exhibit 5, makes this one stand out."],
+  alt:"Finance staff may use remote desktop when they work from home.",
+  need:"Match the source address to the VPN record for the same minutes. Exhibit 5 does this.",
+  moments:[["2026-01-05T23:21:33Z","A remote desktop session opens on FIN-WS-07 from 10.8.0.23"]]},
+ {kind:"Process creation event", q:"Is this an administrator at work, or someone looking around?", link:"session",
+  conf:["medium","Encoded commands are not always malicious. The logon ID and the decoded content raise the confidence."],
+  alt:"Management tools and administrators sometimes use encoded PowerShell quite legitimately.",
+  need:"Decode it, then check whether any approved tool or change explains it.",
+  moments:[["2026-01-05T23:29:10Z","A hidden, encoded PowerShell command runs"]]},
+ {kind:"Windows Update event", q:"Did the intruder install something?", link:"ordinary",
+  conf:["high","The same update reached 213 of 215 computers in the same hour, under the system account."],
+  alt:"Malware can imitate an update, and an attacker can choose a quiet moment to install it.",
+  need:"Check the publisher and the update number, and compare with other computers.",
+  moments:[["2026-01-05T23:31:02Z","A routine antivirus update installs on FIN-WS-07"]]},
+ {kind:"File share audit event", q:"She is allowed in this folder. So what is wrong here?", link:"linked",
+  conf:["medium","The volume is far from normal, but this record does not name the logon session that made the requests."],
+  alt:"A search index, a backup agent or a month-end task can also read many files quickly.",
+  need:"Tie the reads to the remote session by time and source computer, and ask whether any job was scheduled.",
+  moments:[["2026-01-05T23:34:07Z","The payroll share is opened and bulk reading begins"],["2026-01-05T23:37:46Z","The last of 1,126 payroll files is read"]]},
+ {kind:"Process and disk records", q:"Why would anyone pack files into a public folder at this hour?", link:"session",
+  conf:["medium","The logon ID links it to the intruder. The contents of the archive have not been examined."],
+  alt:"Staff do use 7-Zip to send files, and the public folder is a common place to leave them.",
+  need:"Recover the archive, or traces of it, and list what it contained.",
+  moments:[["2026-01-05T23:38:09Z","7-Zip packs a folder into docs.zip"]]},
+ {kind:"Web proxy log", q:"What left the network, and how sure can you be?", link:"linked",
+  conf:["medium","The size matches the archive closely, but the proxy records how much was sent and not what it was."],
+  alt:"Another file of almost the same size could have been sent.",
+  need:"Compare the upload with the archive's size, and ask the site for its records through the proper legal route.",
+  at:1, moments:[["2026-01-05T23:51:40Z","The file-sharing site is contacted for the first time"],["2026-01-05T23:52:19Z","431,909,655 bytes are uploaded"]]},
+ {kind:"Audit log event", q:"Is this housekeeping, or someone covering their tracks?", link:"session",
+  conf:["high","A finance officer has no reason to clear the Security log, and the logon ID belongs to the same session."],
+  alt:"Administrators occasionally clear logs during maintenance, though it is poor practice.",
+  need:"Look for an approved change, and use the central copy to see what was erased.",
+  moments:[["2026-01-06T00:05:27Z","The Security log on FIN-WS-07 is cleared"]]}
+];
+const LINK = {session:["Tied to the intruder's session","red"],linked:["Linked by timing, source or content","amber"],ordinary:["Ordinary activity","grey"]};
+const OBJECTIVES = [
+ ["Establish whether the account was compromised",[0,1,4]],
+ ["Identify the systems and resources accessed",[5,6,8]],
+ ["Determine whether payroll information was accessed or taken",[8,9,10]],
+ ["Establish the sequence of events",[0,1,2,3,4,5,6,7,8,9,10,11]],
+ ["Reach a conclusion and recommend what to do",null]
+];
+// Search terms for the pivot. Matching lines are pulled from the logs, not typed here.
+const ENTITIES = [
+ ["Account","j.wambua",["j.wambua"],"person","Her name runs through almost the whole attack. That is why the account name alone cannot tell you who was at the keyboard."],
+ ["Computer","FIN-WS-07",["FIN-WS-07","10.20.1.14"],"monitor","The centre of the case. Ordinary and malicious records sit side by side on the same computer."],
+ ["Computer","FIN-SRV-02",["FIN-SRV-02"],"server","The same server appears in an ordinary backup and in the payroll theft. The destination and the volume tell them apart."],
+ ["Address","203.0.113.77",["203.0.113.77"],"globe","Seen once. A single appearance is still valuable, because it can be searched for across every other account."],
+ ["Address","10.8.0.23",["10.8.0.23"],"lock","The bridge between the VPN and the desktop. It joins an outside connection to activity inside."],
+ ["Logon session","0x5E3A91C and 0x5E3A8F7",["0x5E3A91C","0x5E3A8F7"],"key","The strongest thread in the case. Windows linked these two IDs, so four separate events belong to one person's session."],
+ ["Domain","supplier-invoices.example",["supplier-invoices.example"],"mail","Joins the email to the web page. Searching every mailbox for it would show who else was targeted."],
+ ["File","docs.zip and its size",["docs.zip","431,908,417","431909655"],"archive","The names do not match, but the sizes nearly do. That is what connects the archive to the upload."],
+ ["Domain","files.cloud-drop.example",["files.cloud-drop.example"],"cloudup","First seen on this network 39 seconds before the upload."],
+ ["Address","10.20.0.40",["10.20.0.40"],"search","Looks hostile until the asset register names it as the firm's own scanner."]
+];
+const METHOD = [
+ ["Assess the alert","What exactly was noticed, and how reliable is it? A finance account active overnight is unusual, not proof.","It stops a team from spending a night on a false alarm, or ignoring a real one."],
+ ["Identify what is affected","One account, one workstation and one file server were named at the start.","A clear scope tells you which evidence to secure first."],
+ ["Preserve and collect","Logs came from the mail gateway, proxy, VPN, firewall, Windows, the file server and the backup server.","Evidence disappears. The intruder erased one log, and only the central copy saved exhibits 6, 7 and 10."],
+ ["Put it on one clock","Some logs use local time and others UTC. All were converted before being compared.","Without this, the attack appears to happen on two different days."],
+ ["Correlate","The VPN address in exhibit 5 reappears in exhibit 6, and the logon ID in exhibit 6 reappears in 7, 10 and 12.","One record can mislead. The same value in independent logs is much harder to explain away."],
+ ["Test other explanations","Insider theft, a stolen account and a backup fault were each compared with the evidence.","Looking for what would prove you wrong protects against tunnel vision."],
+ ["Validate","Each finding was traced back to an exhibit, and the encoded command and raw file time were decoded independently.","A tool's output is a lead until you have checked it against the source."],
+ ["Assess the impact","1,126 payroll files were read, including a schedule of staff bank details.","The people affected matter more than the computers, and the legal duties follow from this step."],
+ ["Recommend","Every recommendation answers a weakness that the evidence exposed.","Advice that is not tied to a finding is easily ignored."]
+];
+const FINDINGS = [
+ ["confirmed","Someone signed in as j.wambua from 203.0.113.77, on a device the firm had never registered, after five prompts that were not approved.",[4]],
+ ["confirmed","A remote desktop session was opened on FIN-WS-07 from the VPN address given to that sign-in.",[4,5]],
+ ["confirmed","That session listed the finance group and the payroll share, packed a folder into docs.zip, and cleared the Security log.",[6,9,11]],
+ ["confirmed","1,126 payroll files were read through this account in under four minutes.",[8]],
+ ["confirmed","431,909,655 bytes were uploaded to a file-sharing site that the firm had never used.",[10]],
+ ["likely","The password was stolen through a false sign-in page that afternoon.",[0,1]],
+ ["likely","The upload was docs.zip, and it held the payroll files. The sizes and times fit, but the contents were not recovered.",[8,9,10]],
+ ["likely","The account holder was not the person responsible.",[4,5]],
+ ["undetermined","Who the intruder is, and where they were. An IP address does not identify a person.",[4]],
+ ["undetermined","Why the sixth prompt was approved. It may have been fatigue, a mistake or something else.",[4]],
+ ["undetermined","Whether anyone has opened, shared or used the uploaded data.",[10]],
+ ["undetermined","Whether other staff received the same email, or whether other accounts were used.",[0]]
+];
+const LEVELS = {confirmed:["Confirmed","Directly supported by reliable evidence"],likely:["Likely","Supported by several signs, but not proven"],undetermined:["Undetermined","Not enough evidence to say"]};
+const RESPONSE = [
+ ["Immediately","Stop the harm and keep the evidence",[
+  ["Disable the account and end its VPN, desktop and web sessions.",[4,5]],
+  ["Capture memory from FIN-WS-07 before it is switched off, then isolate it and image the disk.",[5,6]],
+  ["Export the central copies of the logs, and record their hashes.",[11]],
+  ["Block both domains and the outside address, and search every mailbox and log for them.",[0,4,10]],
+  ["Ask the file-sharing site, through legal counsel, to preserve and remove the upload.",[10]],
+  ["Start the legal clock, and take advice on whom to notify and when.",[8,10]]]],
+ ["In the following days","Recover, and look wider",[
+  ["Reset her password and set up her second factor again.",[1,4]],
+  ["Check for new accounts, scheduled tasks and services. None appear in the exhibits, but they were not a full search.",[6]],
+  ["Rebuild FIN-WS-07 from a trusted image.",[5,11]],
+  ["Tell the affected staff in plain words, and work with their banks to watch for fraud.",[8]],
+  ["Interview the account holder with care. She is most likely a victim.",[1,4]]]],
+ ["Over the longer term","Close the gaps this case exposed",[
+  ["Replace push approval with passkeys, or number matching as a first step. ISO 27001 A.8.5",[4]],
+  ["Allow VPN connections from registered devices only. A.8.1",[4]],
+  ["Remove everyday local administrator rights. A.8.2",[11]],
+  ["Alert on unusual file access and large uploads. A.8.12 and A.8.16",[8,10]],
+  ["Keep logs in a central place that a user cannot clear. A.8.15",[11]],
+  ["Teach staff to report prompts they did not ask for, then practise the response. A.6.3 and A.5.24",[4]]]]
+];
+
 const VERDICTS = [
  {name:"Insider theft", hint:"The finance officer took the data herself.",
   text:"Exhibit 5 points away from her. The password came from a new address and an unregistered device, and five MFA prompts were refused or ignored before one was approved. Someone at her own desk would have no need for any of that. A careful investigator would still interview her."},
  {name:"Stolen account", hint:"An outsider used her credentials.", right:true,
-  text:"A fake login page took her password (exhibits 1 and 2). The intruder repeated MFA prompts until one was approved (5), opened a remote desktop on her workstation (6) and searched for payroll data (7). They then copied it (9), packed it (10), uploaded it (11) and cleared the log (12)."},
+  text:"A fake login page most likely took her password (exhibits 1 and 2). The intruder repeated MFA prompts until one was approved (5), opened a remote desktop on her workstation (6) and searched for payroll data (7). They then read it in bulk (9), packed a folder (10), uploaded a file of matching size (11) and cleared the log (12)."},
  {name:"Backup failure", hint:"A misconfigured job sent data outside.",
   text:"Exhibits 3 and 11 rule this out. The backup went to an internal server and ran as it had for 90 nights. The outbound upload came from a different computer almost five hours later."}
 ];
-const NEXT = [
- ["Preserve","Capture memory and logs before they are lost, then image the disk and record its hashes (RFC 3227, ISO/IEC 27037)."],
- ["Contain","End the sessions, reset the account, isolate the workstation and block the two domains (NIST SP 800-61)."],
- ["Notify","Staff bank details were exposed, so start the reporting clocks under Kenyan law: 72 hours to the Data Commissioner and 24 hours for cyber threats."],
- ["Look wider","Search every mailbox, account and computer for the same addresses, domains and patterns."]
-];
-const CONTROLS = [
- ["Stronger MFA","Replace simple push approval with passkeys, or number matching as a first step (ISO 27001 A.8.5)."],
- ["Fewer administrators","Remove standing local administrator rights from everyday accounts (A.8.2)."],
- ["Managed devices only","Refuse VPN connections from unregistered devices (A.8.1)."],
- ["Data leakage prevention","Alert on large uploads and unusual file access (A.8.12, A.8.16)."],
- ["Protected central logging","Keep forwarding logs off the computer, where an intruder cannot clear them (A.8.15)."],
- ["Focused awareness","Teach staff to report unexpected MFA prompts immediately (A.6.3)."]
+// THE TOOLKIT. Every output below was produced by running the script on the case, on 30 December 2026.
+const REPO = "https://github.com/EvelyneMwende/dfir-python-toolkit/blob/main/";
+const TOOLS = [
+ {file:"ioc_extractor.py", icon:"mail", name:"IOC extractor", line:"Pulls addresses, domains and links out of evidence", io:["An email, log or note","A list of indicators, made safe to share"],
+  problem:"Copying indicators out of an email by hand is slow, and one missed character makes a search useless. Live links in a report are also a risk to whoever reads it.",
+  how:"It reads the text, finds web addresses, domains, email addresses, IPv4 addresses and hashes, counts them, and rewrites each one so that it cannot be clicked. This is called defanging.",
+  run:"python ioc_extractor.py exhibit_01.txt", inp:"Exhibit 1, the headers of the invoice email",
+  out:`url         1  hxxps://supplier-invoices[.]example/corp/login?id=INV-20418
+email       1  20260105134205[.]7f31a2[@]mail[.]supplier-invoices[.]example
+email       2  accounts[@]supplier-invoices[.]example
+email       2  j[.]wambua[@]corp[.]example
+ipv4        1  203[.]0[.]113[.]140
+domain      1  mail[.]supplier-invoices[.]example
+domain      2  mx01[.]corp[.]example
+domain      4  supplier-invoices[.]example
+8 unique indicators`,
+  limits:"It finds things that look like indicators. It cannot tell which are hostile. Here it lists the firm's own mail server, and it reads the message ID as an email address, so a person still has to review the list."},
+ {file:"powershell_decoder.py", icon:"terminal", name:"PowerShell decoder", line:"Reveals commands hidden by encoding", io:["A log with an encoded command","The command in plain text"],
+  problem:"Encoded commands look like noise in a log, so an important event is easy to scroll past.",
+  how:"It finds each encoded value, decodes it without running it, unwraps commands hidden inside other commands, and points out traits worth a closer look.",
+  run:"python powershell_decoder.py exhibit_07.txt", inp:"Exhibit 7, the process creation event",
+  out:`Line 12
+  whoami /groups; net group "Finance" /domain; Get-ChildItem \\\\FIN-SRV-02\\Payroll$ -Recurse | Select-Object FullName,Length
+  Traits: hides its window
+
+1 encoded commands decoded`,
+  limits:"It decodes PowerShell's own encoding, not every kind of disguise. A trait is a lead, because administrators use the same features.", demo:"ps"},
+ {file:"timestamp_decoder.py", icon:"clock", name:"Timestamp decoder", line:"Turns raw numbers into readable dates", io:["A raw number from an artefact","Every date it could mean"],
+  problem:"Windows, browsers and phones each store time differently. Reading a number in the wrong format can move an event by years.",
+  how:"It tries each known format, keeps those that give a plausible date, and shows the result in UTC and in local time.",
+  run:"python timestamp_decoder.py 134121298904471823 --offset +03:00", inp:"The raw creation time in exhibit 10",
+  out:`134121298904471823
+  Windows FILETIME                   2026-01-05 23:38:10.447182+00:00   2026-01-06 02:38:10.447182+03:00
+  Apple Cocoa nanoseconds            2005-04-02 07:54:58.904471+00:00   2005-04-02 10:54:58.904471+03:00`,
+  limits:"The same number can fit more than one format, as it does here. The investigator must know which one the artefact uses. This came from a Windows disk, so the first line is the answer.", demo:"ts"},
+ {file:"logon_triage.py", icon:"key", name:"Logon triage", line:"Finds the unusual sign-ins in a large log", io:["A sign-in log, CSV or JSON","The records worth reading first"],
+  problem:"Two weeks of sign-ins for one small firm can hold nearly a thousand rows. Nobody can read them all with the same care.",
+  how:"It makes four checks: failures followed by a success, one address trying many accounts, an address the user has never used, and sign-ins outside working hours.",
+  run:"python logon_triage.py samples/entra_signins.csv --offset +03:00", inp:"The sample log in the repository, which holds 882 finished sign-ins from the same incident",
+  out:`2026-01-06 02:13:58+03:00  failures then success  j.wambua@corp.example    203.0.113.77    5 failures in the previous 10 minutes
+2026-01-06 02:13:58+03:00  new source             j.wambua@corp.example    203.0.113.77    previously seen from 192.0.2.10
+2026-01-06 02:13:58+03:00  out of hours           j.wambua@corp.example    203.0.113.77    Tuesday 02:13 local time
+...
+Review first: j.wambua@corp.example from 203.0.113.77 (failures then success, new source, out of hours)
+79 findings from 882 logons`,
+  note:"Shortened to one account. The other findings are mostly staff working in the evening, and one address trying several accounts.",
+  limits:"It ranks and does not judge. It also needs a few days of history before a new address means anything. Keep <code>timestamp_decoder.py</code> in the same folder, because this script uses part of it."},
+ {file:"evidence_hash.py", icon:"fingerprint", name:"Evidence hash", line:"Shows whether collected files have changed", io:["A folder of evidence","A list of hashes, and later the differences"],
+  problem:"Evidence passes through several hands. Someone will eventually ask how you know that a file is the same one you collected.",
+  how:"It records the SHA-256 and MD5 hash of every file. Later it calculates them again and lists what changed, disappeared or was added. Files are only opened for reading.",
+  run:"python evidence_hash.py create exhibits manifest.csv\npython evidence_hash.py verify exhibits manifest.csv", inp:"The 12 exhibits saved as text files. One word was then altered in a copy of exhibit 5.",
+  out:`Hashed 12 files into manifest.csv
+Checked 12 recorded files: no differences
+
+(after the change)
+CHANGED  exhibit_05.txt
+Checked 12 recorded files: differences found`,
+  limits:"A matching hash shows that a file is unchanged since the hash was taken. It does not show that the right item was collected, that nobody altered it earlier, or that the collection was done properly. Notes, write blockers and chain of custody answer those questions.", demo:"hash"}
 ];
 
 const $ = id => document.getElementById(id);
 const icon = (n,c="ic") => `<svg class="${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const TACTIC_ICONS = ["search", "toolbox", "door", "terminal", "anchor", "stairs", "hidden", "shieldx", "key", "compass", "move", "collect", "signal", "cloudup", "lock"];
-const EXHIBIT_ICONS = ["mail", "globe", "server", "wall", "phone", "monitor", "terminal", "download", "folder", "archive", "cloudup", "erase"];
+const esc = t => t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const techLink = ([name,id]) => `<a href="https://attack.mitre.org/techniques/${id.replace(".","/")}/">${name} (${id})</a>`;
+const refs = list => `<span class="refsx">${list.map(i=>`<button class="ref" data-open="${i}" aria-label="Open exhibit ${i+1}, ${EVENTS[i].name}">${i+1}</button>`).join("")}</span>`;
+const TACTIC_ICONS = ["search","toolbox","door","terminal","anchor","stairs","hidden","shieldx","key","compass","move","collect","signal","cloudup","lock"];
+const EXHIBIT_ICONS = ["mail","globe","server","wall","phone","monitor","terminal","download","folder","archive","cloudup","erase"];
 const VERDICT_ICONS = ["person","key","server"];
+const plain = i => EVENTS[i].log.replace(/^>>/gm,"");
 
 // Pictures. Each scene is drawn on a 600 x 210 board and shows what the log describes, not whether it is part of the attack.
 const T = (x,y,t,o="") => `<text x="${x}" y="${y}" ${o} font-family="Archivo,sans-serif" font-size="14" fill="#17222a">${t}</text>`; // the first of two equal attributes wins, so o overrides
@@ -556,112 +709,229 @@ const SCENES = [
 ];
 const scene = i => `<svg class="scene" viewBox="0 0 600 210" role="img" aria-label="${SCENES[i][0]}">${SCENES[i][1]}</svg>`;
 
-// The attack map. Routes, numbers and the plain names of two places stay hidden until the matching exhibit is identified.
-const NODES = [["person",90,235,"Attacker","Outside the firm",[0,4]],["globe",330,75,"Fake login page","A website",[1]],["phone",330,385,"Her phone and VPN"],["monitor",590,235,"FIN-WS-07"],["server",880,85,"FIN-SRV-02, payroll"],["cloudup",880,385,"File-sharing site"]];
-const ROUTES = {0:["M135 215C260 150 420 170 545 222",345,172],1:["M562 196C520 120 450 85 376 78",492,108],4:["M118 272C160 350 220 385 286 386",180,344],5:["M374 378C450 365 520 330 562 276",470,340],8:["M836 98C740 120 680 160 628 208",736,136],10:["M628 262C690 330 760 375 836 384",722,344]};
-const STOPS = {6:[546,316],9:[590,316],11:[634,316]}; // things done on the workstation itself
-const TENT = (x,y,n,on) => `<path d="M${x-12} ${y-15}h24l9 30h-42z" fill="${on?"#ffc928":"#3f5462"}"/><text x="${x}" y="${y+10}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="16" fill="${on?"#17222a":"#eaf0f3"}">${n}</text>`;
-function drawNet(){
-  $("net").innerHTML = `<svg viewBox="0 0 980 470" role="img" aria-label="Attack map. Routes identified so far: ${attack.filter(isRight).map(i=>i+1).join(", ")||"none"}.">`+
-   Object.entries(ROUTES).map(([i,[d]])=>`<path d="${d}" fill="none" stroke="${isRight(+i)?"#ffc928":"#4d6675"}" stroke-width="${isRight(+i)?5:2.5}" stroke-linecap="round" ${isRight(+i)?"":'stroke-dasharray="3 9"'}/>`).join("")+
-   NODES.map(([n,x,y,t,before,by])=>`<circle cx="${x}" cy="${y}" r="42" fill="#1a2832" stroke="#4d6675" stroke-width="2"/>${I(n,x-21,y-21,42,"#eaf0f3")}<text x="${x}" y="${n==="monitor"?y+126:y+64}" text-anchor="middle" font-family="Archivo,sans-serif" font-size="16" fill="#eaf0f3">${by && !by.some(isRight) ? before : t}</text>`).join("")+
-   Object.entries(ROUTES).filter(([i])=>isRight(+i)).map(([i,[,x,y]])=>TENT(x,y,+i+1,isRight(+i))).join("")+
-   Object.entries(STOPS).filter(([i])=>isRight(+i)).map(([i,[x,y]])=>TENT(x,y,+i+1,isRight(+i))).join("")+`</svg>`;
-}
+// ---------- State. Kept in the browser only, so a visitor can leave and come back.
+const KEY = "midnight-login-case-001";
+let calls = {}, choice = null, current = null, zone = "EAT", full = false, entity = 5, unlocked = false, step = 0, draft = {};
+try{ const s = JSON.parse(localStorage.getItem(KEY)||"{}"); calls = s.calls||{}; choice = s.choice??null; unlocked = !!s.unlocked; }catch(e){}
+const save = () => { try{ localStorage.setItem(KEY,JSON.stringify({calls,choice,unlocked})); }catch(e){} };
+const attack = EVENTS.map((e,i)=>i).filter(i=>EVENTS[i].tech);
+const isAttack = i => !!EVENTS[i].tech;
+const judged = i => i in calls;
+const isRight = i => judged(i) && calls[i].attack===isAttack(i);
+const nJudged = () => Object.keys(calls).length;
+const solved = () => choice!==null && VERDICTS[choice].right;
 
-const esc = t => t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-const techLink = ([name,id]) => `<a href="https://attack.mitre.org/techniques/${id.replace(".","/")}/">${name} (${id})</a>`;
-let step = 0; const seen = new Set();
+// ---------- Times. Every record is stored in UTC and shown in the chosen zone.
+const shift = {EAT:3,UTC:0};
+const local = (iso,z=zone) => new Date(new Date(iso).getTime()+shift[z]*36e5);
+const pad = n => String(n).padStart(2,"0");
+const clock = (iso,z=zone) => { const d = local(iso,z); return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`; };
+const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const day = (iso,z=zone) => { const d = local(iso,z); return `${DAYS[d.getUTCDay()]} ${d.getUTCDate()} January ${d.getUTCFullYear()}`; };
+const gap = s => { const h = Math.floor(s/3600), m = Math.round(s%3600/60); return (h?`${h} h `:"")+`${m} min`; };
+
+// ---------- Attack lifecycle
 function showTactic(){
-  const [id,name,aim,ex,look,here] = TACTICS[step];
-  seen.add(step);
+  const [id,name,aim,ex,look,here,defend,ex2] = TACTICS[step];
+  const open = unlocked || (ex2.length && ex2.every(judged));
   $("tactic").innerHTML = `<div class="tachead"><div class="plate">${icon(TACTIC_ICONS[step])}</div><div><h3>${name}</h3><p class="src">Tactic ${step+1} of ${TACTICS.length}, <a href="https://attack.mitre.org/tactics/${id}/">${id}</a></p></div></div>
    <div class="tac"><div><h4>What the attacker wants</h4><p>${aim}</p></div>
    <div><h4>Example technique</h4><p>${techLink([ex[1],ex[0]])}</p></div>
    <div><h4>Where investigators look</h4><p>${look}</p></div>
-   <div><h4>In the case that follows</h4><p>${here}</p></div></div>
-   <div class="move"><button class="act" data-move="-1" ${step?"":"disabled"}>Previous</button>${step<TACTICS.length-1?`<button class="act" data-move="1">Next: ${TACTICS[step+1][1]}</button>`:`<a class="go main" href="#case">Investigate the case</a>`}</div>`;
-  document.querySelectorAll("#steps button").forEach((b,i)=>{ b.setAttribute("aria-current",i===step); b.classList.toggle("seen",seen.has(i)); });
+   <div><h4>What helps to stop or spot it</h4><p>${defend}</p></div></div>
+   <div class="incase">${open?`<h4>In this case</h4><p>${here}${ex2.length?refs(ex2):""}</p>`:`<h4>In this case</h4><p class="soft">${ex2.length?`Revealed once you have judged ${ex2.length>1?"exhibits":"exhibit"} ${ex2.map(i=>i+1).join(" and ")}.`:"Revealed when you reach a conclusion."} <button class="textbtn" data-unlock>Show the answers now</button></p>`}</div>
+   <div class="move"><button class="act" data-move="-1" ${step?"":"disabled"}>Previous</button>${step<TACTICS.length-1?`<button class="act" data-move="1">Next: ${TACTICS[step+1][1]}</button>`:`<a class="go main" href="#evidence">Examine the evidence</a>`}</div>`;
+  document.querySelectorAll("#steps button").forEach((b,i)=>b.setAttribute("aria-current",i===step));
 }
-$("steps").innerHTML = TACTICS.map((t,i)=>`<li><button data-i="${i}" aria-label="${i+1}, ${t[1]}" title="${t[1]}">${icon(TACTIC_ICONS[i])}${i+1}</button></li>`).join("");
+$("steps").innerHTML = TACTICS.map((t,i)=>`<li><button data-i="${i}" aria-label="${i+1}, ${t[1]}" title="${t[1]}">${icon(TACTIC_ICONS[i])}</button></li>`).join("");
 $("allTactics").innerHTML = TACTICS.map(t=>`<li><a href="https://attack.mitre.org/tactics/${t[0]}/"><b>${t[1]}</b></a>. ${t[2]}</li>`).join("");
 $("steps").onclick = ev => { const b = ev.target.closest("button"); if(b){ step = +b.dataset.i; showTactic(); } };
 $("tactic").onclick = ev => {
+  if(ev.target.closest("[data-unlock]")){ unlocked = true; save(); showTactic(); return; }
   const b = ev.target.closest("[data-move]"); if(!b) return;
-  const move = b.dataset.move; step += +move; showTactic();
-  ($("tactic").querySelector(`[data-move="${move}"]:not(:disabled)`) || $("tactic").querySelector(".go,.act:not(:disabled)")).focus({preventScroll:true});
+  step += +b.dataset.move; showTactic();
+  ($("tactic").querySelector(`[data-move="${b.dataset.move}"]:not(:disabled)`)||$("tactic").querySelector(".go,.act:not(:disabled)")).focus({preventScroll:true});
 };
-showTactic();
 
-const calls = new Map(); // exhibit index -> true (attack) or false (ordinary)
-const isAttack = i => !!EVENTS[i].tech;
-const isRight = i => calls.has(i) && calls.get(i)===isAttack(i);
-let current = 0, choice = null;
-const attack = EVENTS.map((e,i)=>i).filter(i=>EVENTS[i].tech);
-
-$("rail").innerHTML = EVENTS.map((e,i)=>`<li><button data-i="${i}"><span class="tent">${i+1}</span>${icon(EXHIBIT_ICONS[i])}<span class="time">${e.t}</span><span>${e.name}</span><span class="mark"></span></button></li>`).join("");
-$("map").innerHTML = attack.map(i=>`<li data-i="${i}"></li>`).join("");
-$("choices").innerHTML = VERDICTS.map((v,i)=>`<button data-i="${i}" aria-pressed="false">${icon(VERDICT_ICONS[i])}<b>${v.name}</b><span>${v.hint}</span></button>`).join("");
-
-function showExhibit(){
-  const e = EVENTS[current];
-  $("exhibit").innerHTML = `<h3>${e.name}, ${e.t}</h3><p class="src">${e.src}</p>
-   <p style="margin-top:14px">${e.what}</p>${scene(current)}
-   <pre>${e.log.split("\n").map(l=>`<span${l.startsWith(">>")?" data-key":""}>${esc(l.replace(/^>>/,""))}</span>`).join("")}</pre>
-   <div class="calls"><button class="act" data-call="1">Part of the attack</button><button class="act" data-call="0">Ordinary activity</button></div>
-   <div id="basis" aria-live="polite"></div>`;
-  update();
+// ---------- Evidence board and exhibits
+const status = i => !judged(i) ? ["Not reviewed","wait"] : isRight(i) ? (isAttack(i)?["Part of the attack","amber"]:["Ordinary activity","grey"]) : ["Look again","miss"];
+function showBoard(){
+  $("board").innerHTML = EVENTS.map((e,i)=>{ const [w,c] = status(i);
+    return `<li class="ecard ${judged(i)?"done":""}"><div class="etop"><span class="tent ${c}">${i+1}</span><span class="chip ${c}">${w}</span></div>
+     <h4><button data-open="${i}">${e.name}</button></h4><p class="meta">${icon(EXHIBIT_ICONS[i])}${DETAIL[i].kind}</p>
+     <p class="mono">${e.t} EAT</p><p class="q">${DETAIL[i].q}</p></li>`; }).join("");
 }
-function update(){
-  document.querySelectorAll("#rail button").forEach((b,i)=>{
-    const done = calls.has(i), word = done ? (isRight(i) ? "Right" : "Wrong") : "";
-    b.classList.toggle("tagged",calls.get(i)===true);
-    b.setAttribute("aria-current",i===current);
-    b.querySelector(".mark").textContent = word;
-    b.querySelector(".mark").classList.toggle("no",word==="Wrong");
-    b.setAttribute("aria-label",`Exhibit ${i+1}, ${EVENTS[i].t}, ${EVENTS[i].name}${done?", "+word:""}`);
-  });
-  const done = calls.has(current), e = EVENTS[current];
-  document.querySelectorAll("#exhibit .act").forEach(b=>b.setAttribute("aria-pressed",done && calls.get(current)===(b.dataset.call==="1")));
+function showExhibit(focus){
+  const on = current!==null; $("boardWrap").hidden = on; $("exhibit").hidden = !on; if(!on) return;
+  const i = current, e = EVENTS[i], d = DETAIL[i], dr = draft[i] || (judged(i)?{...calls[i]}:{conf:"medium"}); draft[i] = dr;
+  const t = d.moments[d.at||0][0];
+  $("exhibit").innerHTML = `<div class="xbar"><button class="textbtn" data-board>Back to all exhibits</button>
+    <ol class="jump">${EVENTS.map((x,n)=>`<li><button class="tent ${status(n)[1]}" data-open="${n}" aria-label="Exhibit ${n+1}, ${x.name}, ${status(n)[0]}" aria-current="${n===i}">${n+1}</button></li>`).join("")}</ol></div>
+   <div class="xgrid"><div>
+    <h3 id="xtitle" tabindex="-1">Exhibit ${i+1}. ${e.name}</h3>
+    <dl class="xfacts"><div><dt>Type</dt><dd>${d.kind}</dd></div><div><dt>Source</dt><dd>${e.src}</dd></div><div><dt>Kenyan time</dt><dd class="mono">${clock(t,"EAT")}, ${day(t,"EAT").replace(" 2026","")}</dd></div><div><dt>UTC</dt><dd class="mono">${clock(t,"UTC")}, ${day(t,"UTC").replace(" 2026","")}</dd></div></dl>
+    <p>${e.what}</p>${scene(i)}
+    <pre tabindex="0" aria-label="Log entry">${e.log.split("\n").map(l=>`<span${l.startsWith(">>")?" data-key":""}>${esc(l.replace(/^>>/,""))||" "}</span>`).join("")}</pre>
+   </div>
+   <form class="decide" id="decide"><h4>The question</h4><p>${d.q}</p>
+    <fieldset><legend>Your decision</legend>
+     <label><input type="radio" name="call" value="1" ${dr.attack===true?"checked":""}><span>Part of the attack</span></label>
+     <label><input type="radio" name="call" value="0" ${dr.attack===false?"checked":""}><span>Ordinary activity</span></label></fieldset>
+    <fieldset class="three"><legend>Your confidence</legend>${["low","medium","high"].map(c=>`<label><input type="radio" name="conf" value="${c}" ${dr.conf===c?"checked":""}><span>${c[0].toUpperCase()+c.slice(1)}</span></label>`).join("")}</fieldset>
+    <button class="go main" type="submit">${judged(i)?"Update my decision":"Record my decision"}</button>
+    <p class="hint" id="hint" aria-live="polite"></p>
+    <div id="basis" aria-live="polite"></div></form></div>`;
+  showBasis();
+  if(focus){ $("xtitle").focus({preventScroll:true}); $("exhibit").scrollIntoView(); }
+}
+function showBasis(){
+  const i = current, e = EVENTS[i], d = DETAIL[i], done = judged(i);
   document.querySelectorAll("#exhibit pre span").forEach(l=>l.classList.toggle("key",done && "key" in l.dataset));
-  $("basis").className = "basis"+(isRight(current)?"":" no");
-  $("basis").innerHTML = done ? `<b>${isRight(current)?"Right":"Not quite"}. This is ${isAttack(current)?"part of the attack":"ordinary activity"}.</b><p>Based on:</p><ul>${e.why.map(w=>`<li>${w}</li>`).join("")}</ul>${e.tech?`<p>ATT&amp;CK technique: ${techLink(e.tech)}</p>`:""}` : "";
-  let n = 0;
-  document.querySelectorAll("#map li").forEach(li=>{
-    const i = +li.dataset.i, lit = isRight(i); n += lit;
-    li.classList.toggle("on",lit);
-    li.innerHTML = lit ? `<b>${icon(EXHIBIT_ICONS[i])}${EVENTS[i].tech[0]}</b><a href="https://attack.mitre.org/techniques/${EVENTS[i].tech[1].replace(".","/")}/" style="color:inherit">${EVENTS[i].tech[1]}</a>, exhibit ${i+1}` : "Not yet identified";
-  });
-  drawNet();
-  $("mapNote").textContent = `Each attack exhibit you identify reveals its MITRE ATT&CK technique. ${n} of ${attack.length} identified.`;
-  if(choice!==null) showResult();
+  if(!done){ $("basis").innerHTML = ""; return; }
+  const ok = isRight(i), c = calls[i].conf, rank = {low:0,medium:1,high:2}, diff = rank[c]-rank[d.conf[0]];
+  const head = ok ? (isAttack(i)?"Agreed. This belongs to the attack.":"Agreed. This is ordinary activity.") : (isAttack(i)?"Consider further. This belongs to the attack.":"The evidence does not support that. This is ordinary activity.");
+  const cal = !ok ? (c==="high"?"You were very sure of this one. High confidence is worth testing against another explanation before it reaches a report.":"Your caution was sensible. Look at the highlighted lines and decide again.") : diff>0 ? "You were more certain than this exhibit allows by itself." : diff<0 ? "You could be more certain than that." : "Your confidence matches the evidence.";
+  $("basis").innerHTML = `<h4 class="${ok?"good":"miss"}">${head}</h4><ul>${e.why.map(w=>`<li>${w}</li>`).join("")}</ul>
+   <h4>How sure can you be?</h4><p>${cal} On its own it supports <b>${d.conf[0]} confidence</b>. ${d.conf[1]}</p>
+   <h4>Another explanation</h4><p>${d.alt}</p><h4>What would settle it</h4><p>${d.need}</p>
+   ${e.tech?`<h4>ATT&amp;CK technique</h4><p>${techLink(e.tech)}</p>`:""}
+   <div class="move">${nextOpen()!==null?`<button type="button" class="act" data-open="${nextOpen()}">Next exhibit</button>`:`<a class="go main" href="#timeline">See the timeline</a>`}</div>`;
+}
+const nextOpen = () => { for(let n=1;n<12;n++){ const k = (current+n)%12; if(!judged(k)) return k; } return null; };
+$("exhibit").addEventListener("change",ev=>{ const f = $("decide"); draft[current] = {attack:f.call.value===""?undefined:f.call.value==="1",conf:f.conf.value}; });
+$("exhibit").addEventListener("submit",ev=>{
+  ev.preventDefault(); const f = $("decide");
+  if(f.call.value===""){ $("hint").textContent = "Choose whether it is part of the attack first."; return; }
+  calls[current] = {attack:f.call.value==="1",conf:f.conf.value}; save(); $("hint").textContent = "";
+  f.querySelector("[type=submit]").textContent = "Update my decision"; showBasis(); refresh();
+  document.querySelectorAll(".jump button").forEach((b,n)=>{ b.className = "tent "+status(n)[1]; b.setAttribute("aria-label",`Exhibit ${n+1}, ${EVENTS[n].name}, ${status(n)[0]}`); });
+});
+document.addEventListener("click",ev=>{
+  const o = ev.target.closest("[data-open]");
+  if(o){ current = +o.dataset.open; showExhibit(true); return; }
+  if(ev.target.closest("[data-board]")){ const was = current; current = null; showExhibit(); showBoard(); $("board").querySelector(`[data-open="${was}"]`).focus({preventScroll:true}); $("evidence").scrollIntoView(); }
+});
+
+// ---------- Progress
+function objectiveDone(k){ const need = OBJECTIVES[k][1]; return need ? need.every(judged) : solved(); }
+function showProgress(){
+  const n = nJudged(), o = OBJECTIVES.filter((x,k)=>objectiveDone(k)).length;
+  $("bar").style.width = `${n/12*100}%`;
+  $("progress").textContent = `${n} of 12 exhibits judged, ${o} of ${OBJECTIVES.length} objectives met`;
+  $("objectives").innerHTML = OBJECTIVES.map(([t],k)=>`<li class="${objectiveDone(k)?"met":""}">${icon(objectiveDone(k)?"tick":"ring")}<span>${t}${objectiveDone(k)?'<span class="sr">, met</span>':""}</span></li>`).join("");
+}
+
+// ---------- Timeline, built from the logs
+function showTimeline(){
+  const rows = []; DETAIL.forEach((d,i)=>d.moments.forEach(([t,x])=>rows.push({t,x,i})));
+  rows.sort((a,b)=>new Date(a.t)-new Date(b.t));
+  const vis = rows.filter(r=>full||judged(r.i));
+  $("zone").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.z===zone));
+  $("fullBtn").setAttribute("aria-pressed",full); $("fullBtn").textContent = full?"Show only what I have judged":"Show the complete timeline";
+  $("tnote").textContent = vis.length ? `${vis.length} moments from ${new Set(vis.map(r=>r.i)).size} exhibits, in order.` : "Nothing here yet. Each exhibit you judge adds its times, or you can show the complete timeline now.";
+  let last = "", prev = null;
+  $("tl").innerHTML = vis.map(r=>{ const d = day(r.t); let h = "";
+    if(d!==last){ h += `<li class="day">${d}<span>${zone==="EAT"?"East Africa Time, UTC+3":"UTC"}</span></li>`; last = d; }
+    else if(prev && new Date(r.t)-new Date(prev)>36e5) h += `<li class="gap">${gap((new Date(r.t)-new Date(prev))/1000)} without an event in these exhibits</li>`;
+    prev = r.t; const [w,c] = LINK[DETAIL[r.i].link];
+    return h+`<li class="mo ${c}"><time class="mono">${clock(r.t)}</time><i></i><div><p>${r.x}</p><p class="soft">${w} ${refs([r.i])}</p></div></li>`; }).join("");
+}
+$("zone").onclick = ev => { const b = ev.target.closest("button"); if(b){ zone = b.dataset.z; showTimeline(); } };
+$("fullBtn").onclick = () => { full = !full; showTimeline(); drawNet(); };
+
+// ---------- Pivot
+function showEntity(){
+  $("ents").innerHTML = ENTITIES.map((e,k)=>`<button data-e="${k}" aria-pressed="${k===entity}">${icon(e[3])}<span><small>${e[0]}</small>${e[1]}</span></button>`).join("");
+  const [,name,terms,,note] = ENTITIES[entity]; const hits = [];
+  EVENTS.forEach((e,i)=>{ const ls = plain(i).split("\n").filter(l=>terms.some(t=>l.includes(t))); if(ls.length) hits.push([i,ls]); });
+  const mark = l => { let h = esc(l.trim().length>150 ? l.trim().slice(0,150)+" ..." : l.trim()); terms.forEach(t=>{ h = h.split(esc(t)).join(`<mark>${esc(t)}</mark>`); }); return h; };
+  $("pivot").innerHTML = `<h4>${name}</h4><p>Found in ${hits.length} of 12 exhibits. ${note}</p>`+
+   `<ul>${hits.map(([i,ls])=>`<li><div>${refs([i])}<b>${EVENTS[i].name}</b> <span class="soft">${EVENTS[i].t}</span></div><pre>${ls.slice(0,2).map(mark).join("\n")}${ls.length>2?`\n<em>and ${ls.length-2} more line${ls.length>3?"s":""}</em>`:""}</pre></li>`).join("")}</ul>`;
+}
+$("ents").onclick = ev => { const b = ev.target.closest("button"); if(b){ entity = +b.dataset.e; showEntity(); $("ents").querySelector(`[data-e="${entity}"]`).focus({preventScroll:true}); } };
+
+// ---------- Attack map
+// The attack map. Routes, numbers and the plain names of two places stay hidden until the matching exhibit is identified.
+const NODES = [["person",90,235,"Attacker","Outside the firm",[0,4]],["globe",330,75,"Fake login page","A website",[1]],["phone",330,385,"Her phone and VPN"],["monitor",590,235,"FIN-WS-07"],["server",880,85,"FIN-SRV-02, payroll"],["cloudup",880,385,"File-sharing site"]];
+const ROUTES = {0:["M135 215C260 150 420 170 545 222",345,172],1:["M562 196C520 120 450 85 376 78",492,108],4:["M118 272C160 350 220 385 286 386",180,344],5:["M374 378C450 365 520 330 562 276",470,340],8:["M836 98C740 120 680 160 628 208",736,136],10:["M628 262C690 330 760 375 836 384",722,344]};
+const STOPS = {6:[546,316],9:[590,316],11:[634,316]}; // things done on the workstation itself
+const TENT = (x,y,n,on) => `<path d="M${x-12} ${y-15}h24l9 30h-42z" fill="${on?"#f0b54a":"#2c4458"}"/><text x="${x}" y="${y+10}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="16" fill="${on?"#17222a":"#eaf0f3"}">${n}</text>`;
+const lit = i => full || isRight(i);
+function drawNet(){
+  $("net").innerHTML = `<svg viewBox="0 0 980 470" role="img" aria-label="Attack map. Routes identified so far: ${attack.filter(lit).map(i=>i+1).join(", ")||"none"}.">`+
+   Object.entries(ROUTES).map(([i,[d]])=>`<path d="${d}" fill="none" stroke="${lit(+i)?"#f0b54a":"#47647b"}" stroke-width="${lit(+i)?5:2.5}" stroke-linecap="round" ${lit(+i)?"":'stroke-dasharray="3 9"'}/>`).join("")+
+   NODES.map(([n,x,y,t,before,by])=>`<circle cx="${x}" cy="${y}" r="42" fill="#0e1a26" stroke="#47647b" stroke-width="2"/>${I(n,x-21,y-21,42,"#eaf0f3")}<text x="${x}" y="${n==="monitor"?y+126:y+64}" text-anchor="middle" font-family="Archivo,sans-serif" font-size="16" fill="#eaf0f3">${by && !by.some(lit) ? before : t}</text>`).join("")+
+   Object.entries(ROUTES).filter(([i])=>lit(+i)).map(([i,[,x,y]])=>TENT(x,y,+i+1,lit(+i))).join("")+
+   Object.entries(STOPS).filter(([i])=>lit(+i)).map(([i,[x,y]])=>TENT(x,y,+i+1,lit(+i))).join("")+`</svg>`;
+}
+
+// ---------- Conclusion and report
+$("choices").innerHTML = VERDICTS.map((v,i)=>`<button data-i="${i}" aria-pressed="false">${icon(VERDICT_ICONS[i])}<b>${v.name}</b><span>${v.hint}</span></button>`).join("");
+$("choices").onclick = ev => { const b = ev.target.closest("button"); if(!b) return; choice = +b.dataset.i; if(solved()) unlocked = true; save(); refresh(); showTactic(); };
+function reportHTML(){
+  const rows = []; DETAIL.forEach((d,i)=>{ if(isAttack(i)) d.moments.forEach(([t,x])=>rows.push([t,x,i])); }); rows.sort((a,b)=>new Date(a[0])-new Date(b[0]));
+  const n = nJudged(), ok = EVENTS.filter((e,i)=>isRight(i)).length;
+  return `<div class="rephead"><div><h3>Investigation report, case 001</h3><p class="soft">Suspected unauthorised access to payroll data. Fictional case, Tuesday 6 January 2026.</p></div>
+    <div class="repbtns"><button class="act" id="printBtn">Print or save as PDF</button><button class="act" id="dlBtn">Download as text</button></div></div>
+   <h4>Executive summary</h4><p>The evidence indicates that an outsider entered the firm's network with a finance officer's password in the early hours of 6 January 2026. Within 51 minutes her computer was opened remotely, 1,126 payroll files were read, about 432 MB was sent to an outside website and a log was erased. The payroll files included staff bank details, and the upload most likely contained them. The firm should treat this as a personal data breach.</p>
+   <h4>Scope</h4><p>One account (CORP\\j.wambua), one workstation (FIN-WS-07) and one file server (FIN-SRV-02), examined through 12 exhibits from the mail gateway, proxy, VPN, firewall, backup, file server and Windows logs. No disk image or memory was available.</p>
+   <h4>Findings</h4><p class="soft">The small numbers refer to exhibits.</p>${Object.entries(LEVELS).map(([k,[w,t]])=>`<div class="level ${k}"><p><b>${w}</b> <span class="soft">${t}</span></p><ul>${FINDINGS.filter(f=>f[0]===k).map(f=>`<li>${f[1]} ${refs(f[2])}</li>`).join("")}</ul></div>`).join("")}
+   <h4>Sequence of events, East Africa Time</h4><ol class="reptl">${rows.map(([t,x,i],k)=>`${k&&day(t,"EAT")===day(rows[k-1][0],"EAT")?"":`<li class="rday">${day(t,"EAT")}</li>`}<li><time class="mono">${clock(t,"EAT")}</time><span>${x} ${refs([i])}</span></li>`).join("")}</ol>
+   <h4>Set aside as ordinary</h4><p>The nightly backup, the weekly vulnerability scan and the antivirus update fell within the same hours. Each was explained by an independent record. ${refs([2,3,7])}</p>
+   <h4>Limitations</h4><p>The proxy recorded the size of the upload and not its content. The archive was not recovered. The device used by the intruder was not available, and nobody has been interviewed. The exhibits cover one account, so they cannot show whether others were affected.</p>
+   <h4>Impact</h4><p>Staff whose bank details were exposed face a risk of fraud and convincing impersonation. The firm faces legal duties, the cost of recovery and a loss of trust. No system was damaged or encrypted in these exhibits.</p>
+   <h4>Recommendations</h4>${RESPONSE.map(([a,,l])=>`<h5>${a}</h5><ul>${l.map(([t,e])=>`<li>${t} ${refs(e)}</li>`).join("")}</ul>`).join("")}
+   ${n?`<div class="yours"><h4>Your investigation</h4><p>You judged ${n} of 12 exhibits, and ${ok} of those decisions agree with the evidence.</p><table><thead><tr><th>Exhibit</th><th>Your decision</th><th>Confidence</th><th>Agrees with the evidence</th></tr></thead><tbody>${EVENTS.map((e,i)=>judged(i)?`<tr><td>${i+1}. ${e.name}</td><td>${calls[i].attack?"Attack":"Ordinary"}</td><td>${calls[i].conf}</td><td>${isRight(i)?"Yes":"No"}</td></tr>`:"").join("")}</tbody></table></div>`:""}`;
 }
 function showResult(){
-  const v = VERDICTS[choice];
-  if(!v.right){ $("result").innerHTML = `<h3>The evidence says otherwise</h3><p>${v.text} Try another explanation.</p>`; return; }
-  const score = EVENTS.filter((e,i)=>isRight(i)).length;
-  $("result").innerHTML = `<h3 class="right">Right. The account was stolen.</h3><p>${v.text}</p>
-   <h3>Answers and the evidence behind them</h3><p>You judged ${score} of ${EVENTS.length} exhibits correctly.</p>
-   <ul class="key-list">${EVENTS.map((e,i)=>`<li class="${e.tech?"tagged":""}"><span class="tent">${i+1}</span><div><b>${e.name}</b><em>${e.tech?"Attack, "+e.tech[1]:"Ordinary activity"}</em></div><p>${e.why.join(" ")}</p></li>`).join("")}</ul>
-   <h3>What the firm should do now</h3><ul>${NEXT.map(c=>`<li><b>${c[0]}.</b> ${c[1]}</li>`).join("")}</ul>
-   <h3>What I would recommend</h3><ul>${CONTROLS.map(c=>`<li><b>${c[0]}.</b> ${c[1]}</li>`).join("")}</ul>`;
-}
-$("exhibit").onclick = ev => {
-  const b = ev.target.closest("[data-call]"); if(!b) return;
-  calls.set(current,b.dataset.call==="1"); update();
-};
-$("rail").onclick = ev => {
-  const b = ev.target.closest("button"); if(!b) return;
-  current = +b.dataset.i; showExhibit();
-  if(matchMedia("(max-width:820px)").matches) $("exhibit").scrollIntoView();
-};
-$("choices").onclick = ev => {
-  const b = ev.target.closest("button"); if(!b) return;
-  choice = +b.dataset.i;
   document.querySelectorAll("#choices button").forEach((x,i)=>x.setAttribute("aria-pressed",i===choice));
-  showResult();
+  const v = choice===null?null:VERDICTS[choice];
+  $("result").innerHTML = !v ? "" : v.right ? `<h3 class="good">The evidence supports this. The account was stolen.</h3><p>${v.text}</p>` : `<h3 class="miss">The evidence points elsewhere</h3><p>${v.text} Try another explanation.</p>`;
+  $("report").hidden = !solved(); if(!solved()){ $("report").innerHTML = ""; return; }
+  $("report").innerHTML = reportHTML();
+  $("printBtn").onclick = () => window.print();
+  $("dlBtn").onclick = () => { const c = $("report").cloneNode(true); c.querySelector(".repbtns").remove(); c.querySelectorAll(".refsx").forEach(r=>{ const n = [...r.querySelectorAll("button")].map(b=>b.textContent); r.textContent = `[exhibit${n.length>1?"s":""} ${n.join(", ")}]`; });
+    const lines = []; c.querySelectorAll("h3,h4,h5,p,li,tr").forEach(x=>{ if(x.tagName==="P" && x.closest("li")) return; const t = (x.tagName==="TR"?[...x.children].map(z=>z.textContent).join(" | "):x.tagName==="LI"&&x.querySelector("time")?x.querySelector("time").textContent+"  "+x.querySelector("span").textContent:x.textContent).replace(/\s+/g," ").trim(); lines.push(x.tagName[0]==="H"?`\n${t}\n${"-".repeat(t.length)}`:x.tagName==="LI"?"- "+t:t); });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n").trim()+"\n"],{type:"text/plain"})); a.download = "midnight-login-report.txt"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); };
+}
+$("skip").onclick = () => { choice = VERDICTS.findIndex(v=>v.right); unlocked = true; full = true; save(); refresh(); showTactic(); $("report").scrollIntoView(); };
+
+// ---------- Response and method
+$("resp").innerHTML = RESPONSE.map(([a,b,l])=>`<div><h3>${a}</h3><p class="soft">${b}</p><ul>${l.map(([t,e])=>`<li>${t} ${refs(e)}</li>`).join("")}</ul></div>`).join("");
+$("methodList").innerHTML = METHOD.map(([a,b,c])=>`<li><h3>${a}</h3><p>${b}</p><p class="soft">${c}</p></li>`).join("");
+
+// ---------- Toolkit
+const DEMO = {
+ ps:`<div class="demo"><h4>Try it here</h4><p class="soft">A small browser version of the same idea. Nothing is run or sent anywhere.</p><textarea id="psIn" rows="4" aria-label="Encoded command">${plain(6).match(/-Enc \S+/)[0]}</textarea><button class="act" id="psGo">Decode</button><pre id="psOut" aria-live="polite"></pre></div>`,
+ ts:`<div class="demo"><h4>Try it here</h4><p class="soft">A small browser version of the same idea.</p><input id="tsIn" inputmode="numeric" aria-label="Raw timestamp" value="134121298904471823"><button class="act" id="tsGo">Convert</button><pre id="tsOut" aria-live="polite"></pre></div>`,
+ hash:`<div class="demo"><h4>Try it here</h4><p class="soft">Change one character and watch the hash. The text stays in your browser.</p><textarea id="hashIn" rows="2" aria-label="Text to hash">method=push result=approved</textarea><pre id="hashOut" aria-live="polite"></pre></div>`
 };
-showExhibit();
+$("tools").innerHTML = TOOLS.map((t,k)=>`<details class="tool"${k===1?" open":""}><summary>${icon(t.icon)}<span><b>${t.name}</b><span>${t.line}</span></span></summary>
+  <div class="toolbody"><div><h4>The problem</h4><p>${t.problem}</p><h4>How it works</h4><p>${t.how}</p><h4>Limits</h4><p>${t.limits}</p>
+   <h4>What it needs</h4><p>Python 3.9 or later. There is nothing else to install.</p><p><a href="${REPO+t.file}">Read the code on GitHub</a></p></div>
+  <div><p class="io"><span><small>In</small>${t.io[0]}</span><span><small>Out</small>${t.io[1]}</span></p><h4>Run on this case</h4><p class="soft">${t.inp}</p><pre class="cmd">${esc(t.run)}</pre><pre>${esc(t.out)}</pre>${t.note?`<p class="soft">${t.note}</p>`:""}
+  ${t.demo?DEMO[t.demo]:""}</div></div></details>`).join("");
+const out = (id,t) => { $(id).textContent = t; };
+$("psGo").onclick = () => { const v = $("psIn").value.trim(), m = v.match(/-e\w*\s+([A-Za-z0-9+/=]{8,})/i), b = (m?m[1]:v).replace(/\s/g,"");
+  try{ const bin = atob(b); let s = ""; for(let i=0;i+1<bin.length;i+=2) s += String.fromCharCode(bin.charCodeAt(i)|bin.charCodeAt(i+1)<<8); out("psOut",/^[\x09\x0a\x0d\x20-\x7e]+$/.test(s)?s:"That does not decode to readable PowerShell text."); }catch(e){ out("psOut","That is not a valid encoded command."); } };
+$("tsGo").onclick = () => { const v = $("tsIn").value.trim(); if(!/^\d{1,19}$/.test(v)){ out("tsOut","Enter a whole number, using digits only."); return; }
+  const n = BigInt(v), E = 11644473600n, opts = [["Windows FILETIME",Number(n/10000n)-Number(E)*1000],["WebKit, used by Chrome",Number(n/1000n)-Number(E)*1000],["Unix seconds",Number(n)*1000],["Unix milliseconds",Number(n)],["Unix microseconds",Number(n/1000n)]].filter(([,ms])=>ms>946684800000&&ms<2082758400000);
+  out("tsOut",opts.length?opts.map(([k,ms])=>{ const u = new Date(ms).toISOString().slice(0,19).replace("T"," "), e = new Date(ms+108e5).toISOString().slice(0,19).replace("T"," "); return `${k}\n  ${u} UTC\n  ${e} EAT`; }).join("\n"):"No format gives a date between 2000 and 2035."); };
+const digest = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+let base = null; const hashNow = async () => { if(!crypto.subtle){ out("hashOut","This browser only calculates hashes on a secure page."); return; } const h = await digest($("hashIn").value); if(!base) base = h; $("hashOut").innerHTML = `Recorded  ${base}\nNow       ${h}\n<b class="${h===base?"good":"miss"}">${h===base?"No difference":"CHANGED"}</b>`; };
+$("hashIn").oninput = hashNow; hashNow();
+
+// ---------- Reset
+let armed = 0;
+$("reset").onclick = () => { if(!armed){ armed = setTimeout(()=>{ armed = 0; $("reset").textContent = "Restart the case"; },4000); $("reset").textContent = "Press again to clear everything"; return; }
+  clearTimeout(armed); armed = 0; $("reset").textContent = "Restart the case"; calls = {}; draft = {}; choice = null; current = null; unlocked = false; full = false; step = 0; save(); refresh(); showExhibit(); showTactic(); };
+function refresh(){ showBoard(); showProgress(); showTimeline(); drawNet(); showResult(); }
+
+// ---------- Menu: mark the section in view
+const links = [...document.querySelectorAll(".bar nav a[href^='#']")];
+const watch = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) links.forEach(a=>{ const on = a.hash==="#"+e.target.dataset.nav; a.toggleAttribute("data-on",on); if(on) a.parentNode.scrollTo({left:a.offsetLeft-a.parentNode.clientWidth/2+a.offsetWidth/2}); }); }),{rootMargin:"-30% 0px -65% 0px"});
+document.querySelectorAll("[data-nav]").forEach(s=>watch.observe(s));
+refresh(); showExhibit(); showEntity(); showTactic();
 </script>
 </body>
 </html>
